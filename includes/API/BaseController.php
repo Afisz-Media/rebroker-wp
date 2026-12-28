@@ -10,7 +10,6 @@ use function get_the_title;
 use function apply_filters;
 use function get_post_meta;
 use function rest_ensure_response;
-use function wp_json_encode;
 
 abstract class BaseController extends \WP_REST_Controller
 {
@@ -63,23 +62,27 @@ abstract class BaseController extends \WP_REST_Controller
             && get_post_type($id) === $this->post_type && current_user_can($capability, $id);
     }
 
-    protected function findByImportId(string $id): int|\WP_Error
+    protected function findByImportId(string $id, bool $publishedOnly = false): int|\WP_Error
     {
         $key = static::IMPORT_ID_KEY;
         $query = new \WP_Query([
             'post_type' => $this->post_type,
-            'post_status' => ['any', 'trash'],
-            'meta_key' => $key,
-            'meta_value' => $id,
+            'post_status' => $publishedOnly ? 'publish' : ['any', 'trash'],
+            'meta_query' => [['key' => $key, 'value' => $id]],
+            'fields' => 'ids',
             'posts_per_page' => -1,
             'no_found_rows' => true,
             'update_post_term_cache' => false,
         ]);
 
         // A case-insensitive database may also return other text identifiers.
+        if (!$query->posts) {
+            return 0;
+        }
+        update_meta_cache('post', $query->posts);
         $match = 0;
-        foreach ($query->posts as $post) {
-            if (!in_array($id, get_post_meta($post->ID, $key), true)) {
+        foreach ($query->posts as $postId) {
+            if (!in_array($id, get_post_meta($postId, $key), true)) {
                 continue;
             }
             if ($match !== 0) {
@@ -89,7 +92,7 @@ abstract class BaseController extends \WP_REST_Controller
                     ['status' => 409]
                 );
             }
-            $match = $post->ID;
+            $match = (int) $postId;
         }
         return $match;
     }
@@ -142,6 +145,32 @@ abstract class BaseController extends \WP_REST_Controller
     {
         return $this->isAllowedMetaKey(static::IMPORT_ID_KEY)
             && (!$postId || current_user_can('edit_post_meta', $postId, static::IMPORT_ID_KEY));
+    }
+
+    // Validate before creating, restoring or updating a post, including its photos.
+    protected function validateMetaFields(mixed $meta): ?\WP_Error
+    {
+        if ($meta === null) {
+            return null;
+        }
+        if (!is_array($meta)) {
+            return new \WP_Error('invalid_meta', 'Expected a metadata object.', ['status' => 400]);
+        }
+
+        if ($this->post_type === 'agent') {
+            $email = $meta['email'] ?? '';
+            if ($email !== '' && (!is_string($email) || !is_email($email))) {
+                return new \WP_Error('invalid_email', 'Invalid agent email address.', ['status' => 400]);
+            }
+        } elseif ($this->post_type === 'oferta') {
+            foreach (['price', 'pricePM', 'rent'] as $key) {
+                $value = $meta[$key] ?? '';
+                if ($value !== '' && (!is_numeric($value) || !is_finite((float) $value))) {
+                    return new \WP_Error('invalid_price', "Expected a number for $key.", ['status' => 400]);
+                }
+            }
+        }
+        return null;
     }
 
     protected function writableMetaFields(int $postId, array $meta, bool $import = false): array
@@ -216,7 +245,7 @@ abstract class BaseController extends \WP_REST_Controller
             }
         }
 
-        error_log('[Rebroker API] ' . wp_json_encode(['message' => $message, 'context' => $safe]));
+        do_action('rebroker_api_log', $message, $safe);
     }
 
     protected function getDefaultLogContext(): array

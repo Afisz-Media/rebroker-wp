@@ -16,4 +16,4 @@ We investigate reports against the latest stable version and distribute fixes in
 
 - Use HTTPS and a dedicated WordPress user with the Rebroker Integrator role and a separate application password. Revoke that password when disconnecting the integration.
 - Back up files and the database before upgrading. Check which data and images are public and test CRM withdrawal behavior on staging.
-- API diagnostics are off by default. If you enable `REBROKER_DEBUG` temporarily, protect logs from public access and disable diagnostics afterwards.
+- API diagnostics are off by default. As of 2.2.1, setting `REBROKER_DEBUG` to `true` emits the `rebroker_api_log` action. To record events, attach a listener, protect its logs from public access and disable diagnostics after testing.

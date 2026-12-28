@@ -51,6 +51,7 @@ $offerId = $send('add-offer', $offer)['post_id'];
 $agentId = $send('add-agent', $agent)['post_id'];
 $check((bool) wp_trash_post($offerId), 'Nie przeniesiono oferty do kosza.');
 $send('add-offer', ['details' => ['id' => 3201]], 400);
+$send('add-offer', ['details' => ['price' => 'błąd'] + $offer['details']], 400);
 $check(get_post_status($offerId) === 'trash', 'Niepełne dane przywróciły ofertę.');
 $denyRestore = static function ($caps, $cap, $userId, $args) use ($offerId) {
     return $cap === 'delete_post' && ($args[0] ?? 0) === $offerId ? ['do_not_allow'] : $caps;
@@ -86,6 +87,10 @@ update_post_meta($legacy, '_source_url', $image['url']);
 // Sam URL nie świadczy o pochodzeniu pliku z Rebroker.
 $first = $send('media-from-url', $image)['attachment_id'];
 $retained($legacy);
+$check(Rebroker\ImportedImages::findByUrl($offerId, 'https://images.example.invalid/Offer.png') === null,
+    'Pominięto wielkość liter w ścieżce zdjęcia.');
+$send('add-offer', ['details' => ['price' => 'błąd'] + $offer['details']], 400);
+$retained($first);
 $check(get_post_meta($first, '_rebroker_imported', true) === (string) $offerId, 'Nie oznaczono pochodzenia zdjęcia.');
 
 // Po zmianie konta integratora nadal można wymieniać zdjęcia przesłane przez poprzednie konto.

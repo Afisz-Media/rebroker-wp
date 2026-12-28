@@ -8,9 +8,13 @@ version=${3:?Podaj oczekiwaną wersję}
 archive="$dist/rebroker.zip"
 REBROKER_TEST_IMAGE=$(realpath "$(dirname "${BASH_SOURCE[0]}")/../assets/images/rebroker-logo.png")
 export REBROKER_TEST_IMAGE
+wp --path="$site" rewrite structure '/%postname%/'
 wp --path="$site" plugin install "$archive" --activate
 wp --path="$site" plugin is-active rebroker
 EXPECTED_VERSION="$version" wp --path="$site" --user=1 eval '
+    if (getenv("EXPECTED_PHP") && PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION !== getenv("EXPECTED_PHP")) {
+        WP_CLI::error("WP-CLI używa innej wersji PHP niż zaplanowana.");
+    }
     if (!defined("REBROKER_VERSION") || REBROKER_VERSION !== getenv("EXPECTED_VERSION")
         || plugin_basename(REBROKER_PLUGIN_FILE) !== "rebroker/rebroker.php"
         || get_file_data(REBROKER_PLUGIN_FILE, ["uri" => "Update URI"])["uri"] !== ""
@@ -35,6 +39,7 @@ EXPECTED_VERSION="$version" wp --path="$site" --user=1 eval '
     }
 '
 root=$(realpath "$(dirname "${BASH_SOURCE[0]}")/..")
+wp --path="$site" --user=1 eval-file "$root/tests/check-archives.php"
 catalog=$(mktemp -d)
 trap 'rm -rf -- "$catalog"' EXIT
 wp i18n make-pot "$root" "$catalog/rebroker.pot" --include="includes,assets/js,rebroker.php" \

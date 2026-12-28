@@ -150,6 +150,11 @@ class OffersController extends BaseController
 
     public function create_item($request)
     {
+        $error = $this->validateMetaFields($request['meta']);
+        if ($error) {
+            return $error;
+        }
+
         $title = sanitize_text_field($request['title']);
         $content = wp_kses_post($request['content']);
         $meta_keys = !empty($request['meta']) && is_array($request['meta'])
@@ -191,6 +196,11 @@ class OffersController extends BaseController
 
     public function update_item($request)
     {
+        $error = $this->validateMetaFields($request['meta']);
+        if ($error) {
+            return $error;
+        }
+
         $offer_id = (int) $request['id'];
         $meta_keys = !empty($request['meta']) && is_array($request['meta'])
             ? array_keys($request['meta'])
@@ -297,22 +307,9 @@ class OffersController extends BaseController
 
     public function get_items_count(): \WP_REST_Response
     {
-        $args = [
-            'post_type' => $this->post_type,
-            'posts_per_page' => -1,
-            'fields' => 'ids',
-            'post_status' => 'publish',
-        ];
-
-        $query = new \WP_Query($args);
-
-        $this->log('Offer count requested', [
-            'count' => (int) $query->found_posts,
-        ]);
-
-        return rest_ensure_response([
-            'count' => (int) $query->found_posts
-        ]);
+        $count = (int) wp_count_posts($this->post_type)->publish;
+        $this->log('Offer count requested', ['returned_count' => $count]);
+        return rest_ensure_response(['count' => $count]);
     }
 
     public function insert_ad(\WP_REST_Request $request): \WP_REST_Response|\WP_Error
@@ -417,34 +414,34 @@ class OffersController extends BaseController
                 return new \WP_Error('rest_forbidden', 'Cannot assign the offer ID.', ['status' => 403]);
             }
 
-            $meta = array_merge($ad['details'], $ad['energeticCharacteristic'] ?? [], $ad['map'] ?? [], $ad['pois'] ?? []);
+            $meta = $ad['details'];
+            foreach (['energeticCharacteristic', 'map', 'pois'] as $section) {
+                if (!isset($ad[$section])) {
+                    continue;
+                }
+                if (!is_array($ad[$section])) {
+                    return new \WP_Error('invalid_section', "Invalid $section section.", ['status' => 400]);
+                }
+                $meta = array_merge($meta, $ad[$section]);
+            }
+            $error = $this->validateMetaFields($meta);
+            if ($error) {
+                return $error;
+            }
 
-            // Convert idAgent from API ID to WordPress post_id
-            if (isset($meta['idAgent']) && !empty($meta['idAgent'])) {
-                $agent_api_id = $meta['idAgent'];
-                $agent_query = new \WP_Query([
-                    'post_type' => 'agent',
-                    'meta_key' => 'idAgent',
-                    'meta_value' => $agent_api_id,
-                    'fields' => 'ids',
-                    'posts_per_page' => 1,
-                    'no_found_rows' => true,
-                ]);
-
-                $agent_posts = $agent_query->posts;
-
-                if (!empty($agent_posts)) {
-                    // Replace API ID with WordPress post_id
-                    $meta['idAgent'] = (string)$agent_posts[0];
-                    $this->log('Agent linked to offer by converting API ID to post_id', [
-                        'agent_api_id' => $agent_api_id,
-                        'agent_post_id' => $agent_posts[0],
-                    ]);
+            // Resolve the CRM ID against published profiles only, with the same exact match as imports.
+            if (!empty($meta['idAgent'])) {
+                if ((!is_int($meta['idAgent']) && !is_string($meta['idAgent'])) || trim((string) $meta['idAgent']) === '') {
+                    return new \WP_Error('invalid_agent_id', 'Invalid agent ID.', ['status' => 400]);
+                }
+                $agentId = (new AgentsController())->findPublishedAgent(trim((string) $meta['idAgent']));
+                if (is_wp_error($agentId)) {
+                    return $agentId;
+                }
+                if ($agentId) {
+                    $meta['idAgent'] = (string) $agentId;
+                    $this->log('Agent linked to offer', ['agent_id' => $agentId]);
                 } else {
-                    // Agent not found - remove idAgent
-                    $this->log('Agent not found - idAgent removed from offer', [
-                        'agent_api_id' => $agent_api_id,
-                    ]);
                     unset($meta['idAgent']);
                 }
             }
@@ -557,6 +554,10 @@ class OffersController extends BaseController
             return new \WP_Error('rest_forbidden', 'Cannot edit this offer field.', ['status' => 403]);
         }
 
+        $error = $this->validateMetaFields([$meta_key => $meta_value]);
+        if ($error) {
+            return $error;
+        }
         $result = update_post_meta($post_id, $meta_key, $meta_value);
 
         if (false === $result && get_post_meta($post_id, $meta_key, true) !== $meta_value) {

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ab19f49b0a84244f4d825ac747567492",
+    "content-hash": "0f6f2c89c5b36d80b6e12aff9d80f377",
     "packages": [
         {
             "name": "johnbillion/args",
@@ -2610,7 +2610,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.4"
+        "php": ">=8.0"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"

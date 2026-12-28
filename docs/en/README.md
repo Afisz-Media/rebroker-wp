@@ -12,11 +12,7 @@
 
 The editor follows the WordPress user language. Choose Polish or English under **Users → Profile** if the language is installed. Changing the language leaves stored CRM values unchanged.
 
-## Known limitations in 2.2.0
-
-- If listing or agent pages return a 404 after activation, open **Settings → Permalinks** and save without changing the format. Include the trailing slash if your permalink format uses one.
-- The plugin can limit other archives, including categories, tags and authors, to nine posts per page.
-- Validate email addresses and numeric prices before sending them through the REST API. The plugin may accept invalid values.
+As of 2.2.1, Rebroker refreshes permalinks after activation and upgrades from earlier versions. The nine-post page size applies only to the main agent archive. Other archives keep their own settings.
 
 ## CRM exports
 

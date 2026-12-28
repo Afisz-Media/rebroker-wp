@@ -38,6 +38,9 @@ wp --path="$site" core install --url=https://example.invalid --title=Rebroker \
     --admin_email=review@example.invalid --skip-email
 unset MYSQL_PASSWORD admin_password
 bash tests/test-install.sh "$site" "$dist" "$version"
+if [[ ${3:-} == --install-only ]]; then
+    exit 0
+fi
 
 # Przypięte narzędzie i punkt startowy testu migracji. Sprawdzaj sumy przed aktywacją PHP.
 packages=$(mktemp -d "$RUNNER_TEMP/packages.XXXXXXXX")
@@ -62,3 +65,15 @@ else
     echo "0d270e0437b28ac7d420d80159329f1e44b7b34dc54edab3fdce78d67ef65a21  $packages/previous.zip" | sha256sum --check
 fi
 bash tests/test-migration.sh "$site" "$dist" "$version" "$packages/previous.zip"
+
+# Check the last standalone release with the current folder as well as the old one.
+if [[ ${PCP_MODE:-new} == new ]]; then
+    curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+        https://github.com/Afisz-Media/rebroker-wp/releases/download/v2.2.0/rebroker.zip -o "$packages/standalone.zip"
+    echo "e23dae9ff724f0d9088b860c00ef0d5bbabb196afffd7172cdd8175b07188ff2  $packages/standalone.zip" | sha256sum --check
+    wp --path="$site" config set table_prefix standalone_ --type=variable
+    wp --path="$site" core install --url=https://example.invalid --title=Rebroker \
+        --admin_user=review --admin_password="$(openssl rand -hex 32)" \
+        --admin_email=review@example.invalid --skip-email
+    bash tests/test-migration.sh "$site" "$dist" "$version" "$packages/standalone.zip"
+fi
