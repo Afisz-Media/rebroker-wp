@@ -23,6 +23,20 @@ final class Plugin
 {
     public function boot(): void
     {
+        // Core registers the bundled language directory automatically from WordPress 6.8.
+        if (version_compare($GLOBALS['wp_version'], '6.8', '<')) {
+            add_action('init', static function (): void {
+                load_plugin_textdomain('rebroker', false, dirname(plugin_basename(REBROKER_PLUGIN_FILE)) . '/languages');
+            }, 0);
+        }
+        // WordPress stores a role name on creation, including the legacy Polish name.
+        add_filter('gettext_with_context_default', static function ($translated, $text, $context) {
+            if ($context === 'User role' && in_array($text, ['Rebroker Integrator', 'Integrator Rebroker'], true)) {
+                return __('Rebroker Integrator', 'rebroker');
+            }
+            return $translated;
+        }, 10, 3);
+
         (new RebrokerPage())->register();
         (new DeletionSettings())->register();
         (new DeletionActions())->register();
@@ -106,7 +120,7 @@ final class Plugin
         // First register the taxonomy if not already registered elsewhere
         if (!taxonomy_exists('offer_type')) {
             register_taxonomy('offer_type', 'oferta', [
-                'label' => __('Typy ofert', 'rebroker'),
+                'label' => __('Listing types', 'rebroker'),
                 'hierarchical' => false,
                 'show_in_rest' => true,
                 'show_ui' => false,

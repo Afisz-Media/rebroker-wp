@@ -1,89 +1,95 @@
-# Praca nad Rebrokerem
+# Contributing to Rebroker
 
-Przed większą zmianą opisz pomysł w [zgłoszeniu](https://github.com/Afisz-Media/rebroker-wp/issues). Błędy bezpieczeństwa zgłaszaj [prywatnie](SECURITY.md). W publicznych przykładach używaj fikcyjnych danych. Dołączając poprawkę, zgadzasz się na jej udostępnianie na licencji GPL-2.0-or-later.
+**English** · [Polski](CONTRIBUTING.pl.md)
 
-## Przygotowanie środowiska
+Discuss major changes in an [issue](https://github.com/Afisz-Media/rebroker-wp/issues). Report [security issues privately](SECURITY.md). Use fictional examples. By contributing, you agree to publish your contribution under GPL-2.0-or-later.
 
-Używaj PHP 8.4 lub nowszego, Composera 2 i oddzielnej instalacji testowej WordPressa. Jeśli nie masz prawa zapisu, utwórz fork, sklonuj go i otwórz Pull Request do `Afisz-Media/rebroker-wp:main`. W poniższych poleceniach `origin` oznacza Twoją kopię do zapisu.
+## Development
 
-W katalogu źródłowym uruchom `composer install --no-dev --no-plugins --no-scripts`. Do testów w WordPressie używaj jednej aktywnej kopii wtyczki.
+Use PHP 8.4+, Composer 2 and a separate WordPress installation with only one active copy of Rebroker. Switching branches inside `wp-content/plugins` changes the running site immediately. For production dependencies only, run `composer install --no-dev --no-plugins --no-scripts`.
 
-## Codzienna praca z Git
+Fork the repository if you need write access. In this example `origin` is your writable copy. Keep it current with upstream. Check `git status` and finish or save any existing work on its branch first.
 
-Utrzymuj `main` w stanie gotowym do wydania. Dla każdej niezależnej zmiany załóż krótkotrwałą gałąź, np. `fix/filtr-ofert`. W lokalnym katalogu `wp-content/plugins` przełączenie gałęzi od razu zmienia pliki używane przez tę instalację WordPressa. Pracuj na witrynie testowej.
+```bash
+git switch main
+git pull --ff-only origin main
+git switch -c fix/listing-filter
+composer install --no-scripts
+```
 
-1. Sprawdź `git status` i zapisz rozpoczętą pracę na jej gałęzi. Nową poprawkę zacznij od aktualnego `main`.
+Keep each branch focused on one change. Add a regression test, update API documentation as needed and run the checks below. Review the diff before committing. For example, a change to the listing filter might use the following commands.
 
-   ```bash
-   git switch main
-   git pull --ff-only origin main
-   git switch -c fix/filtr-ofert
-   composer install --no-scripts
-   ```
+```bash
+git add -- includes/PostTypes/OfferPostType.php
+git diff --cached
+git commit -m "Rebroker 2.2.1 – popraw filtrowanie ofert"
+git push -u origin fix/listing-filter
+```
 
-2. Wprowadź zmianę, sprawdź jej działanie w WordPressie i uruchom `composer lint`. Przejrzyj `git diff` i dodaj do commitu tylko potrzebne pliki. Przykład dla zmiany w filtrach ofert wygląda następująco.
+Open a pull request against `Afisz-Media/rebroker-wp:main`. Explain the change and how to verify it. Review **Files changed** and **Checks**. Push revisions to the same branch. Never commit customer information, site files, databases, editor settings or secrets.
 
-   ```bash
-   git add -- includes/PostTypes/OfferPostType.php
-   git diff --cached
-   git commit -m "Rebroker 2.2.1 – popraw filtrowanie ofert"
-   git push -u origin fix/filtr-ofert
-   ```
+After checks pass, squash and merge with a descriptive title. Switch back to `main` and pull the merged changes with `git pull --ff-only origin main`. A merge runs quality checks. Several changes can ship together when a maintainer [pushes a release tag](#release).
 
-3. Na GitHubie otwórz **Pull Request** z gałęzi poprawki do `main`. Opisz, co zmienia poprawka i jak ją sprawdzić. Przejrzyj **Files changed** oraz wyniki **Checks**. Kolejne commity wysyłaj przez `git push` na tę samą gałąź.
-4. Po udanej kontroli scal zmianę, np. przez **Squash and merge** z opisowym tytułem. Wróć lokalnie na `main` i wykonaj `git pull --ff-only origin main`. Zakończoną gałąź możesz usunąć na GitHubie. Kolejną zmianę zacznij z aktualnego `main`.
+## Quality checks
 
-Dołącz test regresji dla poprawianego błędu i zaktualizuj opis API, jeśli zmienia się zachowanie integracji. Nie umieszczaj w historii danych klientów, plików z hostingu, baz danych, ustawień edytora ani sekretów.
+Install the tools pinned in `composer.lock` with `composer install --no-scripts`. This also registers WordPress coding standards.
 
-Scalenie uruchamia kontrolę jakości. Możesz połączyć kilka takich poprawek w jednym wydaniu. [Wysłanie tagu wersji](#wydanie) rozpoczyna proces publikacji.
-
-## Kontrola jakości
-
-W kopii roboczej uruchom `composer install --no-scripts`. Composer zainstaluje wersje narzędzi z `composer.lock` i zarejestruje reguły WordPressa. Do sprawdzenia zmian służą poniższe polecenia.
-
-| Polecenie | Zakres |
+| Command | Scope |
 | --- | --- |
-| `composer validate --strict --no-plugins` | Spójność konfiguracji i pliku blokady |
-| `composer audit --locked --no-plugins` | Znane problemy z bibliotekami i narzędziami deweloperskimi |
-| `composer lint` | Obowiązkowe reguły obsługi danych wejściowych, wyjściowych i zapytań SQL w kodzie wtyczki |
-| `composer lint:style` | Informacyjny raport pełnego standardu WordPressa dla wtyczki i testów |
+| `composer validate --strict --no-plugins` | Manifest and lock file |
+| `composer audit --locked --no-plugins` | Known dependency advisories, including development tools |
+| `composer lint` | Required input, output and SQL checks |
+| `composer lint:style` | Informational WordPress style report for plugin and tests |
 
-Szczegóły uwag dla wybranego pliku wyświetlisz np. poleceniem `vendor/bin/phpcs --standard=WordPress -s includes/Plugin.php`. Przed wprowadzeniem wyjątku sprawdź zgłoszenie. Ogranicz wyjątek do konkretnej reguły i wiersza, podając przyczynę w komentarzu. Nowe katalogi z kodem wtyczki uwzględnij w `phpcs.xml.dist` i `lint:style`.
+For details, run `vendor/bin/phpcs --standard=WordPress -s includes/Plugin.php`. Review each finding and explain any narrow, line-specific exception. Add new code directories to `phpcs.xml.dist` and `lint:style`.
 
-GitHub Actions uruchamia [kontrolę jakości](.github/workflows/quality.yml) dla pull requestów, zmian na `main` oraz przed budową wydania. Możesz ją też uruchomić ręcznie. Sprawdza składnię wszystkich plików PHP w Git i wykonuje powyższe kontrole. Uwagi dotyczące stylu nie zatrzymują wydania. Błędy narzędzi, audytu, składni i obowiązkowych reguł zatrzymują proces.
+The [quality workflow](.github/workflows/quality.yml) runs on pull requests, pushes to `main`, manual runs and before release. It checks PHP syntax, dependencies and coding rules. Tool failures, audit failures, required rule violations and Plugin Check errors block publication. Review warnings in the logs and the successful run's `plugin-check.json` artifact.
 
-Każdy przebieg buduje ZIP dwa razy i sprawdza jego sumę, instalację i aktywację w jednorazowym WordPressie z MySQL. Błędy Plugin Check zatrzymują proces. Ostrzeżenia są widoczne w logu i w pliku `plugin-check.json` udanego przebiegu. Obejrzyj zwłaszcza nowe ostrzeżenia. Sprawdzaj czas importu dla dużych katalogów. Zapytanie o użycie miniatur przez inne wpisy wymaga świeżych danych przed usunięciem zdjęć. Wbudowany filtr `the_content` zachowuje nazwę WordPressa, a dziennik API działa tylko po włączeniu `REBROKER_DEBUG`.
+CI builds the ZIP twice, compares checksums and tests installation, activation, imports and migration on disposable WordPress with MySQL. Check performance with large catalogs. The thumbnail reuse query needs current data before deleting images. The core `the_content` hook keeps its original name. API logging requires `REBROKER_DEBUG`.
 
-Skrypty testowe zapisują i usuwają dane. Uruchamiaj je tylko na jednorazowych instalacjach. Do PHPUnit ustaw `WP_TESTS_DIR` na bibliotekę testową WordPressa z osobną bazą i wykonaj `vendor/bin/phpunit`. Wersje ZIP-ów do testów i ich sumy SHA-256 weryfikuj przed zmianą w `tests/ci-install.sh`. W projekcie używamy WP-CLI z plikiem `plugin-check/cli.php`, co włącza również testy w trakcie działania wtyczki.
+Tests write and delete data. Use disposable sites only. For PHPUnit point `WP_TESTS_DIR` at a WordPress test library with its own database and run `vendor/bin/phpunit`. Verify ZIP versions and hashes before updating `tests/ci-install.sh`. WP-CLI loads `plugin-check/cli.php` to include runtime checks.
 
-## Budowa ZIP
+## Translations
 
-Uruchom `bash build-plugin.sh` w środowisku z PHP 8.4+, Composerem 2, zip i unzip. Plik wynikowy to `dist/wordpress-org/rebroker.zip`. Skrypt instaluje zależności produkcyjne z `composer.lock` i dołącza pliki wymienione w tablicy `files`. Nie dodawaj do Git katalogów `dist` i `vendor`.
+Keep English source strings and the `rebroker` domain. Update Polish translations in `languages/rebroker-pl_PL.po`, compile the MO file and update both field references and screenshots when needed. Leave stored values, post type IDs and slugs unchanged. WordPress before 6.8 needs the conditional translation loader for standalone ZIPs. The installation test compares extracted strings, compiled translations and both field guides.
 
-Katalog `.wordpress-org/` zawiera wyłącznie grafiki do SVN, w tym ikony i banery wykorzystujące znak Rebroker. Zrzuty przedstawiają testowe dane. Sprawdza je `php tests/check-assets.php`. Grafiki są oddzielone od plików wtyczki. Zmiana listy materiałów wymaga aktualizacji testu oraz sekcji Screenshots w `readme.txt`.
+```bash
+wp i18n make-pot . /tmp/rebroker.pot --include=includes,assets/js,rebroker.php --domain=rebroker --slug=rebroker --no-location
+msgfmt --check --statistics -o languages/rebroker-pl_PL.mo languages/rebroker-pl_PL.po
+```
 
-## Pierwsze zgłoszenie
+Keep `readme.txt` in English. After acceptance, use the [Polish directory copy](docs/pl/wordpress-org.md) on [translate.wordpress.org](https://translate.wordpress.org/locale/pl/). Committing this Markdown file does not publish the translation.
 
-1. Sprawdź raport Plugin Check oraz wersję w paczce. Z konta właściciela z włączonym 2FA prześlij tylko `rebroker.zip` przez [formularz WordPress.org](https://wordpress.org/plugins/developers/add/). Sprawdź proponowany identyfikator `rebroker`.
-2. Po przyjęciu wtyczki potwierdź przydzielony adres SVN. Jeśli identyfikator jest inny, wstrzymaj wdrożenie i dopasuj katalog ZIP, domenę tłumaczeń, workflow, dokumentację i testy. Do tej chwili pozostaw zmienną `WP_ORG_PUBLISH` nieustawioną.
-3. Na `main` wybierz **Actions → Rebroker – WordPress.org → Run workflow**. Ręczne uruchomienie wykonuje tylko próbę bez sekretów. Akcja pobiera publiczne SVN i pokazuje planowane zmiany. Sprawdź, czy `trunk/` i `tags/2.2.0/` zawierają pliki wtyczki z bibliotekami, a `assets/` tylko grafiki.
-4. Włącz [potwierdzanie wydań](https://developer.wordpress.org/plugins/wordpress-org/release-confirmation-emails/) w panelu WordPress.org, gdy opcja będzie dostępna. Zadbaj o odbiór wiadomości przez właściciela.
-5. W ustawieniach konta WordPress.org wygeneruj [osobne hasło SVN](https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password). W GitHub **Settings → Environments → wordpress-production** dodaj sekrety `SVN_USERNAME` (login z zachowaniem wielkości liter) i `SVN_PASSWORD` (wyłącznie hasło SVN). Nie wklejaj ich do kodu, rozmów ani logów. Środowisko dopuszcza tylko tagi `v*`.
-6. Dopiero po sprawdzeniu próby ustaw zmienną repozytorium `WP_ORG_PUBLISH` na `rebroker` w **Settings → Secrets and variables → Actions → Variables**. Wykonaj pierwsze wydanie zgodnie z instrukcją poniżej.
-7. Kiedy pierwsza paczka będzie rzeczywiście dostępna do pobrania z WordPress.org, ustaw zmienną repozytorium `WP_ORG_LIVE` na `true`. Przełącza to Plugin Check na tryb aktualizacji i test migracji z wersji 2.1.0 na test aktualizacji z ostatniej stabilnej wersji katalogowej. Zaktualizuj odnośnik instalacyjny w README.
+For the optional builder test, install the production ZIP, free ACF and free Elementor on a disposable site. Enable `oferta` and `agent` in Elementor, then run `wp --path=/path/to/test-site --user=1 eval-file tests/check-page-builders.php`. Never point it at a customer site.
 
-## Wydanie
+## Build the ZIP
 
-1. W PR ustaw ten sam numer w nagłówku i stałej `REBROKER_VERSION` w `rebroker.php` oraz w `Stable tag` i nagłówku wpisu Changelog w `readme.txt`. Sprawdź wymagania i pole Tested up to. Scal PR po udanych testach.
-2. Na czystym `main` wykonaj `git pull --ff-only origin main` i sprawdź commit oraz wynik **quality**. Wydanie rozpocznij dopiero po przyznaniu dostępu do katalogu. Zastąp przykładowy numer wersją gotową do publikacji.
+Run `bash build-plugin.sh` with PHP 8.4+, Composer 2, zip and unzip. The script installs production dependencies from `composer.lock` and copies the files in the `files` array to `dist/wordpress-org/rebroker.zip`. Keep `dist` and `vendor` out of Git.
+
+The `.wordpress-org/` directory contains separate SVN assets, including icons, banners and English and Polish screenshots with test data. Check them with `php tests/check-assets.php`. Update the test and the Screenshots section in `readme.txt` if the set changes.
+
+## First submission
+
+1. Review the Plugin Check report and version. Sign in as the owner with 2FA enabled and submit only `rebroker.zip` via the [WordPress.org form](https://wordpress.org/plugins/developers/add/). Check the requested slug `rebroker`.
+2. After approval, verify the assigned SVN address. If the slug differs, stop deployment and adjust the ZIP directory, text domain, workflow, documentation and tests. Leave `WP_ORG_PUBLISH` unset.
+3. On `main`, select **Actions → Rebroker – WordPress.org → Run workflow**. The manual run only previews changes against public SVN without credentials. Check that `trunk/` and `tags/2.2.0/` include the libraries and `assets/` contains only directory images.
+4. Enable [release confirmation](https://developer.wordpress.org/plugins/wordpress-org/release-confirmation-emails/) when available. Ensure the owner receives the messages.
+5. Generate a [dedicated SVN password](https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password). Add `SVN_USERNAME` (case-sensitive) and `SVN_PASSWORD` (SVN password only) as secrets under **Settings → Environments → wordpress-production** in GitHub. Keep them out of source, chat and logs. The environment allows only `v*` tags.
+6. Only after checking the preview, set `WP_ORG_PUBLISH` to `rebroker` under **Settings → Secrets and variables → Actions → Variables**. Follow the release steps below.
+7. Once the first ZIP is downloadable on WordPress.org, set `WP_ORG_LIVE` to `true`. This changes Plugin Check to update mode and replaces the 2.1.0 migration fixture with the latest stable directory release. Update both README installation links.
+
+## Release
+
+1. In a pull request, align the header and `REBROKER_VERSION` in `rebroker.php` with the Stable tag and changelog heading in `readme.txt`. Verify requirements and Tested up to. Merge after checks pass.
+2. On a clean `main`, run `git pull --ff-only origin main`, check the commit and the quality run. Wait for directory access before tagging. Replace the sample version with the approved version.
 
    ```bash
    git tag v2.2.0
    git push origin refs/tags/v2.2.0
    ```
 
-3. Obserwuj [workflow wydania](.github/workflows/release.yml). Sprawdza tag względem `main` przed testami i ponownie przed wysyłką. Zachowaj `main` bez zmian do końca procesu. Akcja 10up umieszcza w SVN wyłącznie zawartość przetestowanego ZIP-a i osobne grafiki. GitHub Release zapisuje historię przekazania do SVN bez kopii paczki aktualizacyjnej.
-4. Sprawdź wersję w SVN i zatwierdź wydanie przez panel WordPress.org po otrzymaniu wiadomości. Sprawdź widoczność i pobierz ZIP z katalogu. Przetestuj instalację, aktualizację, dostęp do API oraz import na kopii strony.
-5. Jeśli workflow przerwie się po wysłaniu do SVN, najpierw sprawdź stan tagu i potwierdzenia. Nie nadpisuj opublikowanych tagów. Poprawki wypuszczaj z kolejnym numerem. Aby wstrzymać kolejne publikacje, usuń zmienną `WP_ORG_PUBLISH`.
+3. Watch the [release workflow](.github/workflows/release.yml). Keep `main` unchanged until it finishes. It checks the tag against `main` before testing and again before deployment. The 10up action sends the tested ZIP contents and separate images to SVN. GitHub Releases records the SVN handoff without a duplicate update package.
+4. Check the version in SVN and confirm the release through WordPress.org when prompted. Verify the listing and download. Test installation, upgrade, API access and imports on staging.
+5. After a partial failure, inspect SVN tags and confirmation status before retrying. Never overwrite published tags. Ship fixes with a new number. Unset `WP_ORG_PUBLISH` to suspend deployments.
 
-Akcje GitHuba przypinamy do pełnych identyfikatorów commitów. Weryfikuj zmiany źródła i aktualizuj obie instancje akcji 10up razem. Zadania testujące nie potrzebują sekretów SVN.
+Pin actions to full commit hashes. Review upstream changes and update both references to the 10up action together. Test jobs do not need SVN secrets.

@@ -13,6 +13,8 @@ $expected = [
     'icon-256x256.png' => [256, 256],
     'screenshot-1.png' => null,
     'screenshot-2.png' => null,
+    'screenshot-1-pl.png' => null,
+    'screenshot-2-pl.png' => null,
 ];
 $dir = dirname(__DIR__) . '/.wordpress-org';
 $actual = array_diff(scandir($dir), ['.', '..']);

@@ -39,7 +39,7 @@ final class RebrokerPage
             }
         }
         add_menu_page('Rebroker', 'Rebroker', $capability, self::SLUG, '', 'dashicons-building', 26);
-        $hook = add_submenu_page(self::SLUG, 'Rebroker', __('Kokpit', 'rebroker'), self::CAPABILITY, self::SLUG, [$this, 'render'], 0);
+        $hook = add_submenu_page(self::SLUG, 'Rebroker', __('Dashboard', 'rebroker'), self::CAPABILITY, self::SLUG, [$this, 'render'], 0);
         if (!$hook) {
             return;
         }
@@ -54,7 +54,7 @@ final class RebrokerPage
     {
         if (current_user_can(self::CAPABILITY)) {
             $url = admin_url('admin.php?page=' . self::SLUG);
-            $links[] = '<a href="' . esc_url($url) . '">' . esc_html__('Kokpit Rebroker', 'rebroker') . '</a>';
+            $links[] = '<a href="' . esc_url($url) . '">' . esc_html__('Rebroker dashboard', 'rebroker') . '</a>';
         }
         return $links;
     }
@@ -66,8 +66,8 @@ final class RebrokerPage
         }
 
         $types = [
-            'oferta' => [__('Oferty', 'rebroker'), 'admin-home', __('Dodaj ofertę', 'rebroker')],
-            'agent' => [__('Agenci', 'rebroker'), 'groups', __('Dodaj agenta', 'rebroker')],
+            'oferta' => [__('Listings', 'rebroker'), 'admin-home', __('Add listing', 'rebroker')],
+            'agent' => [__('Agents', 'rebroker'), 'groups', __('Add agent', 'rebroker')],
         ];
         $contact = 'https://rebroker.pl/kontakt/';
         ?>
@@ -101,12 +101,12 @@ final class RebrokerPage
                             <span class="rb-counts">
                                 <?php
                                 // translators: %s: Number of published posts.
-                                echo esc_html(sprintf(__('Opublikowane: %s', 'rebroker'), number_format_i18n((int) $count->publish)));
+                                echo esc_html(sprintf(__('Published: %s', 'rebroker'), number_format_i18n((int) $count->publish)));
                                 ?>
                                 <span>
                                     <?php
                                     // translators: %s: Number of draft posts.
-                                    echo esc_html(sprintf(__('Szkice: %s', 'rebroker'), number_format_i18n((int) $count->draft)));
+                                    echo esc_html(sprintf(__('Drafts: %s', 'rebroker'), number_format_i18n((int) $count->draft)));
                                     ?>
                                 </span>
                             </span>
@@ -118,16 +118,16 @@ final class RebrokerPage
 
             <section class="rb-panel rb-import">
                 <div class="rb-header">
-                    <h2><?php esc_html_e('Automatyczny import z CRM', 'rebroker'); ?></h2>
-                    <a class="rb-link" rel="noreferrer" href="<?php echo esc_url($contact); ?>"><?php esc_html_e('Zapytaj o integrację', 'rebroker'); ?> <span class="dashicons dashicons-external" aria-hidden="true"></span></a>
+                    <h2><?php esc_html_e('Automatic CRM import', 'rebroker'); ?></h2>
+                    <a class="rb-link" rel="noreferrer" href="<?php echo esc_url($contact); ?>"><?php esc_html_e('Ask about integration', 'rebroker'); ?> <span class="dashicons dashicons-external" aria-hidden="true"></span></a>
                 </div>
-                <p><?php esc_html_e('Możesz podłączyć własny system przez REST API lub zamówić płatną integrację Rebroker z EstiCRM, ASARI lub innym systemem obsługującym format Domy.pl albo Nieruchomosci-online.pl.', 'rebroker'); ?></p>
-                <label for="rb-api"><?php esc_html_e('Adres API dla integratora', 'rebroker'); ?></label>
+                <p><?php esc_html_e('Connect your own system using the REST API or choose the paid Rebroker service to import listings and photos from a compatible CRM, such as EstiCRM, ASARI or IMO.', 'rebroker'); ?></p>
+                <label for="rb-api"><?php esc_html_e('API address for your integration', 'rebroker'); ?></label>
                 <div class="rb-copy">
                     <input type="text" id="rb-api" value="<?php echo esc_attr(rest_url('rebroker/v1/')); ?>" readonly>
-                    <button class="button hide-if-no-js" type="button" data-clipboard-target="#rb-api" data-success="<?php esc_attr_e('Skopiowano', 'rebroker'); ?>" data-error="<?php esc_attr_e('Skopiuj zaznaczony adres ręcznie.', 'rebroker'); ?>">
+                    <button class="button hide-if-no-js" type="button" data-clipboard-target="#rb-api" data-success="<?php esc_attr_e('Copied', 'rebroker'); ?>" data-error="<?php esc_attr_e('Select and copy the address manually.', 'rebroker'); ?>">
                         <span class="dashicons dashicons-admin-page" aria-hidden="true"></span>
-                        <span role="status"><?php esc_html_e('Kopiuj adres', 'rebroker'); ?></span>
+                        <span role="status"><?php esc_html_e('Copy address', 'rebroker'); ?></span>
                     </button>
                 </div>
             </section>

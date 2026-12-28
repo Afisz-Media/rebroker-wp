@@ -31,7 +31,7 @@ final class Capabilities
             }
         }
 
-        add_role(self::ROLE, __('Integrator Rebroker', 'rebroker'), $caps + [
+        add_role(self::ROLE, 'Rebroker Integrator', $caps + [
             'read' => true,
             self::IMAGES => true,
         ]);
