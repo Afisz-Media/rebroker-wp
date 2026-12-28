@@ -43,7 +43,9 @@ class OfferPostType
         add_action('add_meta_boxes', [$this, 'register_meta_boxes']);
         add_action('save_post_' . self::POST_TYPE, [$this, 'save_meta_fields'], 10, 1);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_styles']);
-    }    private function register_post_type(): void
+    }
+
+    private function register_post_type(): void
     {
         // Check if theme name contains "rebroker"
         $current_theme = wp_get_theme();
@@ -70,7 +72,9 @@ class OfferPostType
         if ($is_rebroker_theme) {
             $admin_cols['offer_location'] = [
                 'title' => 'Lokalizacja',
-                'function' => 'rebroker_get_offer_location_for_admin_column',
+                'function' => static function (\WP_Post $post): void {
+                    echo esc_html(\Rebroker\rebroker_get_offer_location_for_admin_column($post));
+                },
             ];
         }
 

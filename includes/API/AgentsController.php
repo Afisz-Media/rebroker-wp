@@ -62,12 +62,11 @@ class AgentsController extends BaseController {
     public function get_items($request)
     {
         $page = isset($request['page']) ? (int) $request['page'] : 1;
-        $meta_key = null;
-        $meta_value = null;
 
         $args = [
             'post_type' => $this->post_type,
             'posts_per_page' => 10,
+            'no_found_rows' => true,
             'paged' => $page,
         ];
 
@@ -87,14 +86,8 @@ class AgentsController extends BaseController {
             ];
         }
 
-        $this->log('Fetching agent collection', [
-            'page' => $page,
-            'meta_key' => $meta_key,
-            'has_meta_value' => $meta_value !== null && $meta_value !== '',
-        ]);
-
         $query = new \WP_Query($args);
-        $posts = $query->get_posts();
+        $posts = $query->posts;
 
         $items = [];
         foreach ($posts as $post) {
@@ -106,7 +99,6 @@ class AgentsController extends BaseController {
         $this->log('Agent collection prepared', [
             'returned_count' => count($items),
             'queried_posts' => count($posts),
-            'found_posts' => property_exists($query, 'found_posts') ? (int) $query->found_posts : null,
         ]);
 
         return rest_ensure_response($items);

@@ -17,7 +17,7 @@ $send = static function (string $route, array $data, int $status = 200) use ($ch
     return $response->get_data();
 };
 
-$png = file_get_contents(REBROKER_PLUGIN_DIR . 'assets/images/rebroker-logo.png');
+$png = file_get_contents(getenv('REBROKER_TEST_IMAGE'));
 $download = static function ($response, $args, $url) use ($png) {
     if (!str_starts_with($url, 'https://images.example.invalid/')) {
         return $response;

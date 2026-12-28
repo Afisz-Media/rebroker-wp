@@ -105,6 +105,7 @@ class OffersController extends BaseController
         $args = [
             'post_type' => $this->post_type,
             'posts_per_page' => 10,
+            'no_found_rows' => true,
             'paged' => $page,
         ];
 
@@ -113,7 +114,7 @@ class OffersController extends BaseController
         ]);
 
         $query = new \WP_Query($args);
-        $posts = $query->get_posts();
+        $posts = $query->posts;
 
         $items = [];
         foreach ($posts as $post) {
@@ -125,7 +126,6 @@ class OffersController extends BaseController
         $this->log('Offers collection prepared', [
             'returned_count' => count($items),
             'queried_posts' => count($posts),
-            'found_posts' => property_exists($query, 'found_posts') ? (int) $query->found_posts : null,
         ]);
 
         return rest_ensure_response($items);
@@ -428,9 +428,10 @@ class OffersController extends BaseController
                     'meta_value' => $agent_api_id,
                     'fields' => 'ids',
                     'posts_per_page' => 1,
+                    'no_found_rows' => true,
                 ]);
 
-                $agent_posts = $agent_query->get_posts();
+                $agent_posts = $agent_query->posts;
 
                 if (!empty($agent_posts)) {
                     // Replace API ID with WordPress post_id
@@ -561,14 +562,12 @@ class OffersController extends BaseController
         if (false === $result && get_post_meta($post_id, $meta_key, true) !== $meta_value) {
             $this->log('Update offer meta failed', [
                 'post_id' => $post_id,
-                'meta_key' => $meta_key,
             ]);
             return new \WP_Error('update_failed', 'Failed to update offer meta', ['status' => 500]);
         }
 
         $this->log('Offer meta updated successfully', [
             'post_id' => $post_id,
-            'meta_key' => $meta_key,
         ]);
 
         return rest_ensure_response([

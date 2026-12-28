@@ -43,6 +43,7 @@ final class DeletionActions
         $actions['delete'] = sprintf(
             '<a class="submitdelete" href="%s" aria-label="%s">%s</a>',
             esc_url(self::confirmationUrl($post)),
+            // translators: %s: Post title.
             esc_attr(sprintf(__('Usuń trwale wpis „%s”', 'rebroker'), $post->post_title)),
             esc_html__('Usuń trwale', 'rebroker')
         );

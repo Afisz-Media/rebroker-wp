@@ -9,18 +9,18 @@
     color: var(--rb-ink);
 }
 
-.rebroker-page :is(.rb-header, .rb-actions, .rb-copy, h1, h3, .rb-summary) {
+.rebroker-page :is(.rb-header, .rb-actions, .rb-copy, h1, .rb-summary) {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.rebroker-page :is(.rb-header, .rb-actions, h3) {
+.rebroker-page :is(.rb-header, .rb-actions) {
     flex-wrap: wrap;
     justify-content: space-between;
 }
 
-.rebroker-page :is(h1, h2, h3),
+.rebroker-page :is(h1, h2),
 .rebroker-page .rb-summary strong {
     margin: 0;
     padding: 0;
@@ -36,7 +36,7 @@
     padding: 0;
 }
 
-.rebroker-page :is(.rb-version, .rb-price) {
+.rebroker-page .rb-version {
     padding: 4px 9px;
     border-radius: 6px;
     font-size: 12px;
@@ -44,11 +44,6 @@
     background: #e2e7ec;
     color: #43536a;
     white-space: nowrap;
-}
-
-.rebroker-page .rb-price {
-    background: #eaf2ff;
-    color: #1c519d;
 }
 
 .wp-core-ui .rebroker-page .button {
@@ -65,6 +60,7 @@
 }
 
 .rebroker-page :is(.button, .rb-link) .dashicons {
+    line-height: 1;
     width: 16px;
     height: 16px;
     font-size: 16px;
@@ -194,85 +190,6 @@
     font-size: 13px;
     min-height: 38px;
     margin: 0;
-}
-
-.rebroker-page .rb-services-title {
-    margin-top: 26px;
-    font-size: 19px;
-}
-
-.rebroker-page .rb-service {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.rebroker-page .rb-banner {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    aspect-ratio: 3.6;
-    background: radial-gradient(ellipse at 86% 85%, #739be0, transparent 56%), linear-gradient(110deg, #102247, #214b99);
-}
-
-.rebroker-page .rb-sads {
-    background: radial-gradient(ellipse at 83% 75%, #36a888, transparent 60%), linear-gradient(110deg, #062c32, #006659);
-}
-
-.rebroker-page .rb-banner::before {
-    content: "";
-    position: absolute;
-    width: 60%;
-    aspect-ratio: 1;
-    right: -5%;
-    top: -55%;
-    border: 1px solid #ffffff26;
-    border-radius: 50%;
-    box-shadow: 0 0 0 32px #ffffff09, 0 0 0 64px #ffffff09;
-}
-
-.rebroker-page .rb-brand {
-    position: absolute;
-    width: 35%;
-    top: 50%;
-    left: 7%;
-    transform: translateY(-50%);
-}
-
-.rebroker-page .rb-product {
-    position: absolute;
-    height: 97%;
-    right: 10%;
-    top: 1.5%;
-}
-
-.rebroker-page .rb-sads .rb-brand {
-    width: 26%;
-    left: 9%;
-}
-
-.rebroker-page .rb-sads .rb-product {
-    width: 59%;
-    height: auto;
-    right: 0;
-    top: -53%;
-}
-
-.rebroker-page .rb-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: var(--rb-pad);
-}
-
-.rebroker-page .rb-body h3 {
-    width: 100%;
-    min-height: 25px;
-}
-
-.rebroker-page .rb-body .rb-link {
-    margin-top: auto;
 }
 
 @media (max-width: 782px) {

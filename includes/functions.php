@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Rebroker;
 
+defined('ABSPATH') || exit;
+
 /**
  * Get formatted location data for display in admin column
  *

@@ -1,19 +1,28 @@
-name: Rebroker ZIP
+name: Rebroker – WordPress.org
 
 on:
+  workflow_dispatch: # Tylko próba, bez sekretów i zapisu do SVN.
   push:
     tags: ['v*']
 
 permissions:
   contents: read
 
+concurrency:
+  group: wordpress-release
+  cancel-in-progress: false
+
 jobs:
   verify-tag:
-    if: github.event.deleted == false
+    if: >-
+      github.repository == 'Afisz-Media/rebroker-wp' &&
+      ((github.event_name == 'push' && github.event.deleted == false) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
       - &check-release-tag
+        if: github.event_name == 'push'
         name: Sprawdź, czy tag i main wskazują commit tego uruchomienia
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,96 +42,86 @@ jobs:
             exit 1
           fi
 
+      - name: Sprawdź zgodę na publikowanie w przyznanym katalogu
+        if: github.event_name == 'push'
+        env:
+          ENABLED_SLUG: ${{ vars.WP_ORG_PUBLISH }}
+        run: |
+          if [[ "$ENABLED_SLUG" != rebroker ]]; then
+            echo "::error::Publikacja wyłączona. Potwierdź dostęp do SVN i wykonaj próbę przed ustawieniem WP_ORG_PUBLISH."
+            exit 1
+          fi
+
   quality:
     needs: verify-tag
     uses: ./.github/workflows/quality.yml
 
-  build:
+  preview:
     needs: quality
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    outputs:
-      artifact: rebroker-zip-${{ github.run_attempt }}
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - &download
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          persist-credentials: false
-
-      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
-        with:
-          php-version: '8.4'
-          tools: composer:2.11.4, wp-cli
-          coverage: none
-
-      - name: Sprawdź wersję i zbuduj paczkę
-        env:
-          VISIBILITY: ${{ github.event.repository.visibility }}
+          artifact-ids: ${{ needs.quality.outputs.artifact }}
+          merge-multiple: true
+      - &unpack
+        name: Rozpakuj wyłącznie przetestowany ZIP
         run: |
           set -euo pipefail
-          version=$(awk '/^ \* Version:/ {print $3}' rebroker.php)
-          [[ "$GITHUB_REF_NAME" == "v$version" ]] || { echo "Tag nie pasuje do rebroker.php"; exit 1; }
-          if [[ "$VISIBILITY" == public ]]; then
-            bash build-plugin.sh --public-repo "$GITHUB_REPOSITORY"
-            echo "DIST=dist/public" >> "$GITHUB_ENV"
-          else
-            bash build-plugin.sh
-            echo "DIST=dist/local" >> "$GITHUB_ENV"
+          unzip -q rebroker.zip
+          test -s rebroker/vendor/autoload.php
+          test -s artwork/icon-256x256.png
+          version=$(awk '/^ \* Version:/ {print $3}' rebroker/rebroker.php)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            [[ "$GITHUB_REF_NAME" == "v$version" ]]
           fi
-
-      - name: Zweryfikuj podpis publicznej aktualizacji z adnotacji tagu
-        if: github.event.repository.visibility == 'public'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          tag_object=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$GITHUB_REF_NAME" --jq 'select(.object.type == "tag") | .object.sha')
-          [[ -n "$tag_object" ]] || { echo "::error::Brak tagu z podpisem Rebrokera."; exit 1; }
-          gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_object" --jq '.message' \
-            | sed -n 's/^Rebroker-Signature: //p' \
-            | php tools/sign-update.php verify "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME"
-
-      - name: Zainstaluj i włącz gotowy ZIP w czystym WordPressie
-        run: |
-          set -euo pipefail
-          bash tests/ci-install.sh "$DIST" "${GITHUB_REF_NAME#v}"
-
-      - name: Przekaż przetestowaną paczkę do publikacji
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Porównaj paczkę z SVN bez zapisu
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
         with:
-          name: rebroker-zip-${{ github.run_attempt }}
-          path: |
-            ${{ env.DIST }}/rebroker-plugin*.zip
-            ${{ env.DIST }}/rebroker-update.json
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 1
+          dry-run: true
+        env:
+          BUILD_DIR: rebroker
+          ASSETS_DIR: artwork
+          SLUG: rebroker
+          # Wersja 2.3.0 sprawdza obecność zmiennych także w trybie próbnym.
+          SVN_USERNAME: dry-run
+          SVN_PASSWORD: dry-run
 
-  publish:
-    needs: build
+  deploy:
+    needs: [verify-tag, quality]
+    if: github.event_name == 'push'
+    environment: wordpress-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - *download
+      - *unpack
+      - *check-release-tag
+      - name: Wyślij kod i grafiki do WordPress.org
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        env:
+          BUILD_DIR: rebroker
+          ASSETS_DIR: artwork
+          SLUG: rebroker
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+
+  history:
+    needs: deploy
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
-      - name: Pobierz paczkę z bieżącego uruchomienia
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ${{ needs.build.outputs.artifact }}
-          path: dist
-
-      # W trakcie budowania paczki tag lub main mogły się zmienić.
-      - *check-release-tag
-
-      - name: Dołącz paczkę do wydania w tym repozytorium
+      - name: Odnotuj przekazanie wersji do SVN
         env:
           GH_TOKEN: ${{ github.token }}
-          VISIBILITY: ${{ github.event.repository.visibility }}
         run: |
-          set -euo pipefail
-          assets=("dist/rebroker-plugin.zip" "dist/rebroker-plugin-${GITHUB_REF_NAME#v}.zip")
-          if [[ "$VISIBILITY" == public ]]; then
-            assets+=("dist/rebroker-update.json")
-          fi
-          gh release create "$GITHUB_REF_NAME" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --verify-tag \
-            --title "Rebroker $GITHUB_REF_NAME" --generate-notes \
-            --notes 'Do instalacji w WordPressie pobierz **rebroker-plugin.zip** z sekcji Assets. Pliki Source code są przeznaczone dla programistów.'
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Rebroker $GITHUB_REF_NAME" --generate-notes --latest=false \
+            --notes 'Wersja przekazana do SVN. Po zatwierdzeniu będzie dostępna w katalogu https://wordpress.org/plugins/rebroker/. Archiwa źródeł GitHub nie zawierają bibliotek produkcyjnych.'

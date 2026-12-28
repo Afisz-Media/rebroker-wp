@@ -2,7 +2,7 @@
 # Uruchamiaj na jednorazowym runnerze GitHub Actions z Dockerem i WP-CLI.
 set -euo pipefail
 
-dist=${1:?Podaj katalog z ZIP-em}
+dist=$(realpath "${1:?Podaj katalog z ZIP-em}")
 version=${2:?Podaj wersję wtyczki}
 site=$(mktemp -d "${RUNNER_TEMP:?}/wordpress.XXXXXXXX")
 container="rebroker-${GITHUB_RUN_ID:?}-${GITHUB_RUN_ATTEMPT:?}"
@@ -38,3 +38,27 @@ wp --path="$site" core install --url=https://example.invalid --title=Rebroker \
     --admin_email=review@example.invalid --skip-email
 unset MYSQL_PASSWORD admin_password
 bash tests/test-install.sh "$site" "$dist" "$version"
+
+# Przypięte narzędzie i punkt startowy testu migracji. Sprawdzaj sumy przed aktywacją PHP.
+packages=$(mktemp -d "$RUNNER_TEMP/packages.XXXXXXXX")
+curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+    https://downloads.wordpress.org/plugin/plugin-check.2.2.0.zip -o "$packages/pcp.zip"
+echo "c9d26a644c4be2f7eb6223e837b2b38a9780a7873e7db30f49507412d541243b  $packages/pcp.zip" | sha256sum --check
+wp --path="$site" plugin install "$packages/pcp.zip" --activate
+bash tests/plugin-check.sh "$site" "$dist/plugin-check.json" "${PCP_MODE:-new}"
+
+# Osobne tabele dla próby migracji bez danych z testów świeżej instalacji.
+wp --path="$site" config set table_prefix migration_ --type=variable
+wp --path="$site" core install --url=https://example.invalid --title=Rebroker \
+    --admin_user=review --admin_password="$(openssl rand -hex 32)" \
+    --admin_email=review@example.invalid --skip-email
+if [[ ${PCP_MODE:-new} == update ]]; then
+    # Po pierwszej publikacji testuj ostatnią stabilną wersję z katalogu.
+    curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+        https://downloads.wordpress.org/plugin/rebroker.latest-stable.zip -o "$packages/previous.zip"
+else
+    curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+        https://github.com/Afisz-Media/rebroker-wp/releases/download/v2.1.0/rebroker-plugin-2.1.0.zip -o "$packages/previous.zip"
+    echo "0d270e0437b28ac7d420d80159329f1e44b7b34dc54edab3fdce78d67ef65a21  $packages/previous.zip" | sha256sum --check
+fi
+bash tests/test-migration.sh "$site" "$dist" "$version" "$packages/previous.zip"

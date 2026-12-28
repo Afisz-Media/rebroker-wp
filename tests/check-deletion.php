@@ -18,7 +18,7 @@ $create = static function (string $type): int {
     return $id;
 };
 $file = static function (int $parent, bool $imported) use ($check): int {
-    $upload = wp_upload_bits('test.png', null, file_get_contents(REBROKER_PLUGIN_DIR . 'assets/images/rebroker-logo.png'));
+    $upload = wp_upload_bits('test.png', null, file_get_contents(getenv('REBROKER_TEST_IMAGE')));
     $check(!$upload['error'], 'Nie zapisano zdjęcia testowego.');
     $id = wp_insert_attachment(['post_mime_type' => 'image/png', 'post_status' => 'inherit'], $upload['file'], $parent, true);
     $check(!is_wp_error($id), 'Nie dodano załącznika.');
