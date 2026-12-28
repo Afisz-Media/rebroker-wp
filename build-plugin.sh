@@ -39,6 +39,7 @@ plugin="$stage/rebroker"
 mkdir "$plugin"
 files=(
     rebroker.php index.php readme.txt LICENSE
+    languages/rebroker-pl_PL.po languages/rebroker-pl_PL.mo
     assets/css/admin.css assets/css/rebroker-page.css
     assets/js/rebroker-page.js assets/js/rebroker-delete.js
     includes/Plugin.php includes/Capabilities.php includes/ImportedImages.php includes/functions.php

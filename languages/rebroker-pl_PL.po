@@ -1,0 +1,818 @@
+# Copyright (C) 2026 Afisz Media
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Polish\n"
+"Last-Translator: Afisz Media\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-28 12:00+0000\n"
+"POT-Creation-Date: 2026-12-28T12:20:36+00:00\n"
+"Project-Id-Version: Rebroker 2.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rebroker\n"
+"Language: pl_PL\n"
+"X-Domain: rebroker\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+msgid "Rebroker"
+msgstr "Rebroker"
+
+#. Description of the plugin
+msgid "Manage property listings, photos and agent profiles for real estate agencies and property developers in Poland. Connect a CRM via the REST API."
+msgstr "Zarządzaj ofertami, zdjęciami i profilami agentów biura nieruchomości lub dewelopera w Polsce. Połącz CRM przez REST API."
+
+#. Author of the plugin
+msgid "Afisz Media"
+msgstr "Afisz Media"
+
+#. Author URI of the plugin
+msgid "https://afiszmedia.pl"
+msgstr "https://afiszmedia.pl"
+
+msgid "Delete permanently"
+msgstr "Usuń trwale"
+
+#. translators: %s: Post title.
+#, php-format
+msgid "Permanently delete “%s”"
+msgstr "Usuń trwale wpis „%s”"
+
+msgid "Deletion settings have changed. Refresh the list of posts."
+msgstr "Ustawienia usuwania uległy zmianie. Odśwież listę wpisów."
+
+msgid "The selected posts cannot be deleted."
+msgstr "Nie można usunąć wybranych wpisów."
+
+msgid "Someone else is editing one of these posts. Try again later."
+msgstr "Inna osoba edytuje jeden z wybranych wpisów. Spróbuj ponownie później."
+
+msgid "Untitled"
+msgstr "Bez tytułu"
+
+msgid "Some posts could not be deleted. Check the list before trying again."
+msgstr "Nie udało się usunąć wszystkich wpisów. Sprawdź listę przed ponowieniem operacji."
+
+msgid "Confirm permanent deletion"
+msgstr "Potwierdź trwałe usunięcie"
+
+msgid "The selected posts and their imported photos will be deleted permanently. This action cannot be undone."
+msgstr "Wybrane wpisy oraz ich zdjęcia z importu zostaną usunięte z pominięciem kosza. Tej operacji nie można cofnąć."
+
+msgid "Cancel"
+msgstr "Anuluj"
+
+msgid "Rebroker settings"
+msgstr "Ustawienia Rebroker"
+
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "Permanently delete listings (skip the Trash)"
+msgstr "Usuwaj oferty trwale (pomiń kosz)"
+
+msgid "Permanently delete agents (skip the Trash)"
+msgstr "Usuwaj agentów trwale (pomiń kosz)"
+
+msgid "Deleting posts in the WordPress admin area"
+msgstr "Usuwanie w panelu WordPressa"
+
+msgid "When this option is enabled, WordPress asks for confirmation. You cannot restore the post or its imported photos from the Trash."
+msgstr "Po zaznaczeniu opcji WordPress poprosi o potwierdzenie. Usuniętego wpisu i jego zdjęć z importu nie będzie można przywrócić z kosza."
+
+msgid "The Trash is disabled in WordPress. Both post types will be deleted permanently."
+msgstr "Kosz jest wyłączony w konfiguracji WordPressa. Oba rodzaje wpisów są usuwane trwale."
+
+msgid "Manually uploaded files stay in the Media Library. Changing these settings does not empty the Trash."
+msgstr "Pliki dodane ręcznie pozostają w bibliotece mediów. Zmiana ustawień nie opróżnia kosza."
+
+msgid "Deletion through the Rebroker API is always permanent, regardless of these settings."
+msgstr "Usunięcie przez API Rebroker zawsze jest trwałe, niezależnie od tych ustawień."
+
+msgid "Save changes"
+msgstr "Zapisz zmiany"
+
+msgid "Dashboard"
+msgstr "Kokpit"
+
+msgid "Rebroker dashboard"
+msgstr "Kokpit Rebroker"
+
+msgid "Listings"
+msgstr "Oferty"
+
+msgid "Add listing"
+msgstr "Dodaj ofertę"
+
+msgid "Agents"
+msgstr "Agenci"
+
+msgid "Add agent"
+msgstr "Dodaj agenta"
+
+#. translators: %s: Number of published posts.
+#, php-format
+msgid "Published: %s"
+msgstr "Opublikowane: %s"
+
+#. translators: %s: Number of draft posts.
+#, php-format
+msgid "Drafts: %s"
+msgstr "Szkice: %s"
+
+msgid "Automatic CRM import"
+msgstr "Automatyczny import z CRM"
+
+msgid "Ask about integration"
+msgstr "Zapytaj o integrację"
+
+msgid "Connect your own system using the REST API or choose the paid Rebroker service to import listings and photos from a compatible CRM, such as EstiCRM, ASARI or IMO."
+msgstr "Podłącz własny system przez REST API lub zamów płatną usługę Rebroker, aby importować oferty i zdjęcia ze zgodnego programu CRM, np. EstiCRM, ASARI lub IMO."
+
+msgid "API address for your integration"
+msgstr "Adres API dla integratora"
+
+msgid "Copied"
+msgstr "Skopiowano"
+
+msgid "Select and copy the address manually."
+msgstr "Skopiuj zaznaczony adres ręcznie."
+
+msgid "Copy address"
+msgstr "Kopiuj adres"
+
+msgid "Rebroker Integrator"
+msgstr "Integrator Rebroker"
+
+msgid "Listing types"
+msgstr "Typy ofert"
+
+msgid "Add new agent"
+msgstr "Dodaj nowego agenta"
+
+msgid "Edit agent"
+msgstr "Edytuj agenta"
+
+msgid "New agent"
+msgstr "Nowy agent"
+
+msgid "View agent"
+msgstr "Zobacz agenta"
+
+msgid "View agents"
+msgstr "Zobacz agentów"
+
+msgid "Search agents"
+msgstr "Szukaj agentów"
+
+msgid "No agents found"
+msgstr "Nie znaleziono agentów"
+
+msgid "No agents found in Trash"
+msgstr "Nie znaleziono agentów w koszu"
+
+msgid "Agent archives"
+msgstr "Archiwum agentów"
+
+msgid "Agent attributes"
+msgstr "Atrybuty agenta"
+
+msgid "Insert into agent"
+msgstr "Wstaw do agenta"
+
+msgid "Uploaded to this agent"
+msgstr "Przesłane do tego agenta"
+
+msgid "Agent photo"
+msgstr "Zdjęcie agenta"
+
+msgid "Set agent photo"
+msgstr "Ustaw zdjęcie agenta"
+
+msgid "Remove agent photo"
+msgstr "Usuń zdjęcie agenta"
+
+msgid "Use as agent photo"
+msgstr "Użyj jako zdjęcie agenta"
+
+msgid "Filter agents"
+msgstr "Filtruj listę agentów"
+
+msgid "Filter by date"
+msgstr "Filtruj według daty"
+
+msgid "Agents list navigation"
+msgstr "Nawigacja po liście agentów"
+
+msgid "Agents list"
+msgstr "Lista agentów"
+
+msgid "Agent published"
+msgstr "Agent opublikowany"
+
+msgid "Agent published privately"
+msgstr "Agent opublikowany prywatnie"
+
+msgid "Agent reverted to draft"
+msgstr "Agent przywrócony do szkicu"
+
+msgid "Agent moved to Trash"
+msgstr "Agent przeniesiony do kosza"
+
+msgid "Agent scheduled"
+msgstr "Agent zaplanowany"
+
+msgid "Agent updated"
+msgstr "Agent zaktualizowany"
+
+msgid "Agent link"
+msgstr "Link do agenta"
+
+msgid "Photo"
+msgstr "Zdjęcie"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Agent"
+msgstr "Agent"
+
+msgid "Basic details"
+msgstr "Informacje podstawowe"
+
+msgid "API identifier"
+msgstr "Identyfikator API"
+
+msgid "Contact details"
+msgstr "Dane kontaktowe"
+
+msgid "Professional details"
+msgstr "Informacje zawodowe"
+
+msgid "First name"
+msgstr "Imię"
+
+msgid "Last name"
+msgstr "Nazwisko"
+
+msgid "Agent ID (Rebroker API)"
+msgstr "ID Agenta (API Rebroker)"
+
+msgid "Read-only Rebroker identifier assigned automatically via the API."
+msgstr "UID Rebroker. Pole tylko do odczytu, ustawiane automatycznie przez API."
+
+msgid "Phone 2"
+msgstr "Telefon 2"
+
+msgid "Phone 3"
+msgstr "Telefon 3"
+
+msgid "Job title"
+msgstr "Stanowisko"
+
+msgid "Basic information"
+msgstr "Podstawowe informacje"
+
+msgid "Listing assignment"
+msgstr "Przypisanie oferty"
+
+msgid "Location"
+msgstr "Lokalizacja"
+
+msgid "Pricing"
+msgstr "Informacje cenowe"
+
+msgid "Property details"
+msgstr "Szczegóły nieruchomości"
+
+msgid "Building information"
+msgstr "Informacje o budynku"
+
+msgid "Amenities and utilities"
+msgstr "Udogodnienia i media"
+
+msgid "Parking details"
+msgstr "Szczegóły parkingu"
+
+msgid "Ownership and availability"
+msgstr "Własność i dostępność"
+
+msgid "Building specifications"
+msgstr "Informacje techniczne budynku"
+
+msgid "Rental details"
+msgstr "Szczegóły wynajmu"
+
+msgid "Land details"
+msgstr "Informacje o działce"
+
+msgid "Additional information"
+msgstr "Informacje dodatkowe"
+
+msgid "Other information"
+msgstr "Inne informacje"
+
+msgid "Reference number"
+msgstr "Sygnatura"
+
+msgid "Property category"
+msgstr "Kategoria nieruchomości"
+
+msgid "Apartment"
+msgstr "Mieszkanie"
+
+msgid "House"
+msgstr "Dom"
+
+msgid "Plot"
+msgstr "Działka"
+
+msgid "Commercial unit"
+msgstr "Lokal użytkowy"
+
+msgid "Commercial building"
+msgstr "Budynek użytkowy"
+
+msgid "Transaction type"
+msgstr "Rodzaj transakcji"
+
+msgid "For sale"
+msgstr "Sprzedaż"
+
+msgid "For rent"
+msgstr "Wynajem"
+
+msgid "Market type"
+msgstr "Typ rynku"
+
+msgid "New construction"
+msgstr "Pierwotny"
+
+msgid "Resale"
+msgstr "Wtórny"
+
+msgid "Assigned agent"
+msgstr "Agent prowadzący"
+
+msgid "Province"
+msgstr "Województwo"
+
+msgid "County"
+msgstr "Powiat"
+
+msgid "Municipality"
+msgstr "Gmina"
+
+msgid "City or town"
+msgstr "Miejscowość"
+
+msgid "District or neighborhood"
+msgstr "Dzielnica/Osiedle"
+
+msgid "Street"
+msgstr "Ulica"
+
+msgid "Latitude"
+msgstr "Szerokość geograficzna"
+
+msgid "Longitude"
+msgstr "Długość geograficzna"
+
+msgid "Price"
+msgstr "Cena"
+
+msgid "Currency"
+msgstr "Waluta"
+
+msgid "Price per m²"
+msgstr "Cena za m²"
+
+msgid "Price type"
+msgstr "Typ ceny"
+
+msgid "Rent"
+msgstr "Czynsz"
+
+msgid "Total area (m²)"
+msgstr "Powierzchnia całkowita (m²)"
+
+msgid "Usable area (m²)"
+msgstr "Powierzchnia użytkowa (m²)"
+
+msgid "Number of rooms"
+msgstr "Liczba pokoi"
+
+msgid "Bedrooms"
+msgstr "Liczba sypialni"
+
+msgid "Bathrooms"
+msgstr "Liczba łazienek"
+
+msgid "Floor"
+msgstr "Piętro"
+
+msgid "Number of levels"
+msgstr "Liczba poziomów"
+
+msgid "Possible alterations"
+msgstr "Opis możliwych zmian"
+
+msgid "Floor plan"
+msgstr "Plan mieszkania"
+
+msgid "Kitchen"
+msgstr "Kuchnia"
+
+msgid "Equipment"
+msgstr "Wyposażenie"
+
+msgid "Bathroom"
+msgstr "Łazienka"
+
+msgid "Alterations possible"
+msgstr "Możliwość zmiany"
+
+msgid "Suitable for office use"
+msgstr "Możliwość prowadzenia biura"
+
+msgid "Furnished"
+msgstr "Umeblowane"
+
+msgid "Attic"
+msgstr "Poddasze"
+
+msgid "Loft"
+msgstr "Strych"
+
+msgid "Building type"
+msgstr "Rodzaj budynku"
+
+msgid "Building use"
+msgstr "Przeznaczenie budynku"
+
+msgid "Entrance type"
+msgstr "Typ wejścia"
+
+msgid "Year built"
+msgstr "Rok budowy"
+
+msgid "Number of floors"
+msgstr "Liczba pięter"
+
+msgid "Condition"
+msgstr "Stan"
+
+msgid "Shop window"
+msgstr "Witryna"
+
+msgid "Balcony type"
+msgstr "Typ balkonu"
+
+msgid "Balcony area (m²)"
+msgstr "Powierzchnia balkonu (m²)"
+
+msgid "Basement area (m²)"
+msgstr "Powierzchnia piwnicy (m²)"
+
+msgid "Garden area (m²)"
+msgstr "Powierzchnia ogródka (m²)"
+
+msgid "Water supply type"
+msgstr "Typ wody"
+
+msgid "Sewage system type"
+msgstr "Typ kanalizacji"
+
+msgid "Security"
+msgstr "Bezpieczeństwo"
+
+msgid "Elevator"
+msgstr "Winda"
+
+msgid "Balcony"
+msgstr "Balkon"
+
+msgid "Enclosed balcony"
+msgstr "Balkon zabudowany"
+
+msgid "Basement"
+msgstr "Piwnica"
+
+msgid "Garden"
+msgstr "Ogródek"
+
+msgid "Parking space"
+msgstr "Miejsce parkingowe"
+
+msgid "Water"
+msgstr "Woda"
+
+msgid "Sewage"
+msgstr "Kanalizacja"
+
+msgid "Gas"
+msgstr "Gaz"
+
+msgid "Electricity"
+msgstr "Prąd"
+
+msgid "Three-phase power"
+msgstr "Prąd trójfazowy"
+
+msgid "Heat meter"
+msgstr "Licznik ciepła"
+
+msgid "Water meter"
+msgstr "Licznik wody"
+
+msgid "Air conditioning"
+msgstr "Klimatyzacja"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Cable TV"
+msgstr "TV kablowa"
+
+msgid "Accessible for people with disabilities"
+msgstr "Przystosowane dla niepełnosprawnych"
+
+msgid "Garage type"
+msgstr "Typ garażu"
+
+msgid "Number of garage spaces"
+msgstr "Liczba miejsc garażowych"
+
+msgid "Parking space available for purchase"
+msgstr "Możliwość dokupienia miejsca"
+
+msgid "Guarded parking nearby"
+msgstr "Strzeżony parking w pobliżu"
+
+msgid "Street parking"
+msgstr "Parking na ulicy"
+
+msgid "Private garage space"
+msgstr "Własne miejsce garażowe"
+
+msgid "Available from"
+msgstr "Dostępność od"
+
+msgid "Year available"
+msgstr "Rok dostępności"
+
+msgid "Month available"
+msgstr "Miesiąc dostępności"
+
+msgid "Ownership type"
+msgstr "Typ własności"
+
+msgid "Custom ownership type"
+msgstr "Własny typ własności"
+
+msgid "Land and mortgage register"
+msgstr "Księga wieczysta"
+
+msgid "Construction method"
+msgstr "Technika budowy"
+
+msgid "Custom construction method"
+msgstr "Własna technika budowy"
+
+msgid "Building material"
+msgstr "Materiał konstrukcyjny"
+
+msgid "Custom building material"
+msgstr "Własny materiał konstrukcyjny"
+
+msgid "Roof type"
+msgstr "Typ dachu"
+
+msgid "Custom roof type"
+msgstr "Własny typ dachu"
+
+msgid "Condition of installations"
+msgstr "Stan instalacji"
+
+msgid "Windows"
+msgstr "Okna"
+
+msgid "Heating type"
+msgstr "Typ ogrzewania"
+
+msgid "Custom heating type"
+msgstr "Własny typ ogrzewania"
+
+msgid "Energy audit completed"
+msgstr "Sporządzono audyt energetyczny"
+
+msgid "Security deposit"
+msgstr "Kaucja"
+
+msgid "Deposit type"
+msgstr "Typ kaucji"
+
+msgid "Additional fees"
+msgstr "Dodatkowe opłaty"
+
+msgid "Preferred tenant occupation"
+msgstr "Preferowany zawód najemcy"
+
+msgid "Preferred tenant gender"
+msgstr "Preferowana płeć najemcy"
+
+msgid "Room capacity"
+msgstr "Pojemność pokoju"
+
+msgid "Listing author"
+msgstr "Twórca ogłoszenia"
+
+msgid "Bed in a shared room"
+msgstr "Miejsce w pokoju"
+
+msgid "Owner lives on site"
+msgstr "Właściciel w domu"
+
+msgid "Plot area (m²)"
+msgstr "Powierzchnia działki (m²)"
+
+msgid "Plot length"
+msgstr "Długość działki"
+
+msgid "Plot width"
+msgstr "Szerokość działki"
+
+msgid "Fence type"
+msgstr "Typ ogrodzenia"
+
+msgid "Plot location"
+msgstr "Położenie działki"
+
+msgid "Plot type"
+msgstr "Typ działki"
+
+msgid "Custom plot type"
+msgstr "Własny typ działki"
+
+msgid "Road access type"
+msgstr "Typ dostępu do działki"
+
+msgid "Plot shape"
+msgstr "Kształt działki"
+
+msgid "Access to plot"
+msgstr "Dostęp do działki"
+
+msgid "Virtual tour URL"
+msgstr "Link do wirtualnej wizyty"
+
+msgid "Video tour URL"
+msgstr "Link do prezentacji video"
+
+msgid "Surrounding development type"
+msgstr "Typ zabudowy sąsiedniej"
+
+msgid "Noise level"
+msgstr "Poziom hałasu"
+
+msgid "Surroundings"
+msgstr "Rodzaj otoczenia"
+
+msgid "No commission"
+msgstr "0% prowizji"
+
+msgid "Approximate location"
+msgstr "Lokalizacja przybliżona"
+
+msgid "Separate toilet"
+msgstr "Oddzielne WC"
+
+msgid "Smoking allowed"
+msgstr "Dla palących"
+
+msgid "Exclusive listing"
+msgstr "Oferta na wyłączność"
+
+msgid "Online viewing available"
+msgstr "Dostępna prezentacja online"
+
+msgid "Zoning decision issued"
+msgstr "Określone warunki zabudowy"
+
+msgid "Fenced"
+msgstr "Ogrodzenie"
+
+msgid "Title"
+msgstr "Tytuł"
+
+msgid "Listing number"
+msgstr "Numer oferty"
+
+msgid "Area"
+msgstr "Powierzchnia"
+
+msgid "Add new listing"
+msgstr "Dodaj nową ofertę"
+
+msgid "Edit listing"
+msgstr "Edytuj ofertę"
+
+msgid "New listing"
+msgstr "Nowa oferta"
+
+msgid "View listing"
+msgstr "Zobacz ofertę"
+
+msgid "View listings"
+msgstr "Zobacz oferty"
+
+msgid "Search listings"
+msgstr "Szukaj ofert"
+
+msgid "No listings found"
+msgstr "Nie znaleziono ofert"
+
+msgid "No listings found in Trash"
+msgstr "Nie znaleziono ofert w koszu"
+
+msgid "Listing archives"
+msgstr "Archiwum ofert"
+
+msgid "Listing attributes"
+msgstr "Atrybuty oferty"
+
+msgid "Insert into listing"
+msgstr "Wstaw do oferty"
+
+msgid "Uploaded to this listing"
+msgstr "Przesłane do tej oferty"
+
+msgid "Listing photo"
+msgstr "Zdjęcie oferty"
+
+msgid "Set listing photo"
+msgstr "Ustaw zdjęcie oferty"
+
+msgid "Remove listing photo"
+msgstr "Usuń zdjęcie oferty"
+
+msgid "Use as listing photo"
+msgstr "Użyj jako zdjęcie oferty"
+
+msgid "Filter listings"
+msgstr "Filtruj listę ofert"
+
+msgid "Listings list navigation"
+msgstr "Nawigacja po liście ofert"
+
+msgid "Listings list"
+msgstr "Lista ofert"
+
+msgid "Listing published"
+msgstr "Oferta opublikowana"
+
+msgid "Listing published privately"
+msgstr "Oferta opublikowana prywatnie"
+
+msgid "Listing reverted to draft"
+msgstr "Oferta przywrócona do szkicu"
+
+msgid "Listing moved to Trash"
+msgstr "Oferta przeniesiona do kosza"
+
+msgid "Listing scheduled"
+msgstr "Oferta zaplanowana"
+
+msgid "Listing updated"
+msgstr "Oferta zaktualizowana"
+
+msgid "Listing link"
+msgstr "Link do oferty"
+
+msgid "Property type"
+msgstr "Typ nieruchomości"
+
+msgid "Listing"
+msgstr "Oferta"
+
+msgid "Select an agent"
+msgstr "Wybierz agenta"
+
+msgid "Rebroker requires PHP 8.4 or later. Change the PHP version in your hosting panel to activate the plugin."
+msgstr "Rebroker wymaga PHP 8.4 lub nowszego. Zmień wersję PHP w panelu hostingu, aby uruchomić wtyczkę."
+
+msgid "Another copy of Rebroker is active. Deactivate it before activating this version."
+msgstr "Inna kopia Rebroker jest już aktywna. Wyłącz ją przed włączeniem tej wersji."
+
+msgid "Required Rebroker libraries are missing. Install the complete rebroker.zip package or run composer install --no-dev in the source directory."
+msgstr "Brakuje wymaganych bibliotek Rebroker. Zainstaluj pełną paczkę rebroker.zip lub uruchom composer install --no-dev w katalogu źródłowym."
+
+msgid "Rebroker could not be activated"
+msgstr "Nie udało się włączyć wtyczki Rebroker"
+
+msgid "Return to the plugins list"
+msgstr "Wróć do listy wtyczek"

@@ -34,6 +34,12 @@ EXPECTED_VERSION="$version" wp --path="$site" --user=1 eval '
         }
     }
 '
+root=$(realpath "$(dirname "${BASH_SOURCE[0]}")/..")
+catalog=$(mktemp -d)
+trap 'rm -rf -- "$catalog"' EXIT
+wp i18n make-pot "$root" "$catalog/rebroker.pot" --include="includes,assets/js,rebroker.php" \
+    --domain=rebroker --slug=rebroker --no-location
+wp --path="$site" --user=1 eval-file "$root/tests/check-localization.php" "$catalog/rebroker.pot" "$root/docs"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-admin-fields.php"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-api-fields.php"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-agent-import.php"

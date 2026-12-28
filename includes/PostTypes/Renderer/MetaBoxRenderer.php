@@ -171,7 +171,7 @@ class MetaBoxRenderer
         $options = [
             sprintf(
                 '<option value="">%s</option>',
-                esc_html__('Wybierz agenta', 'rebroker')
+                esc_html__('Select an agent', 'rebroker')
             )
         ];
 

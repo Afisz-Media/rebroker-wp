@@ -55,15 +55,15 @@ class OfferPostType
         // Build admin columns array
         $admin_cols = [
             'offer_photo' => [
-                'title' => 'Zdjęcie',
+                'title' => __('Photo', 'rebroker'),
                 'featured_image' => 'thumbnail',
                 'width' => 180,
             ],
             'title' => [
-                'title' => 'Tytuł',
+                'title' => __('Title', 'rebroker'),
             ],
             'offer_sign' => [
-                'title' => 'Numer oferty',
+                'title' => __('Listing number', 'rebroker'),
                 'meta_key' => 'sign',
             ],
         ];
@@ -71,7 +71,7 @@ class OfferPostType
         // Add offer_location column only if rebroker theme is active
         if ($is_rebroker_theme) {
             $admin_cols['offer_location'] = [
-                'title' => 'Lokalizacja',
+                'title' => __('Location', 'rebroker'),
                 'function' => static function (\WP_Post $post): void {
                     echo esc_html(\Rebroker\rebroker_get_offer_location_for_admin_column($post));
                 },
@@ -80,11 +80,11 @@ class OfferPostType
 
         // Add remaining columns
         $admin_cols['offer_price'] = [
-            'title' => 'Cena',
+            'title' => __('Price', 'rebroker'),
             'meta_key' => 'price',
         ];
         $admin_cols['offer_area'] = [
-            'title' => 'Powierzchnia',
+            'title' => __('Area', 'rebroker'),
             'meta_key' => 'area',
         ];
 
@@ -99,52 +99,52 @@ class OfferPostType
                 'permastruct' => '/oferty/%offer_type%/%postname%_%post_id%',
             ],
             'labels' => [
-                'add_new' => 'Dodaj nową ofertę',
-                'add_new_item' => 'Dodaj nową ofertę',
-                'edit_item' => 'Edytuj ofertę',
-                'new_item' => 'Nowa oferta',
-                'view_item' => 'Zobacz ofertę',
-                'view_items' => 'Zobacz oferty',
-                'search_items' => 'Szukaj ofert',
-                'not_found' => 'Nie znaleziono ofert',
-                'not_found_in_trash' => 'Nie znaleziono ofert w koszu',
-                'all_items' => 'Oferty',
-                'archives' => 'Archiwum ofert',
-                'attributes' => 'Atrybuty oferty',
-                'insert_into_item' => 'Wstaw do oferty',
-                'uploaded_to_this_item' => 'Przesłane do tej oferty',
-                'featured_image' => 'Zdjęcie oferty',
-                'set_featured_image' => 'Ustaw zdjęcie oferty',
-                'remove_featured_image' => 'Usuń zdjęcie oferty',
-                'use_featured_image' => 'Użyj jako zdjęcie oferty',
-                'filter_items_list' => 'Filtruj listę ofert',
-                'filter_by_date' => 'Filtruj według daty',
-                'items_list_navigation' => 'Nawigacja po liście ofert',
-                'items_list' => 'Lista ofert',
-                'item_published' => 'Oferta opublikowana',
-                'item_published_privately' => 'Oferta opublikowana prywatnie',
-                'item_reverted_to_draft' => 'Oferta przywrócona do szkicu',
-                'item_trashed' => 'Oferta przeniesiona do kosza',
-                'item_scheduled' => 'Oferta zaplanowana',
-                'item_updated' => 'Oferta zaktualizowana',
-                'item_link' => 'Link do oferty',
-                'item_link_description' => 'Link do oferty',
+                'add_new' => __('Add new listing', 'rebroker'),
+                'add_new_item' => __('Add new listing', 'rebroker'),
+                'edit_item' => __('Edit listing', 'rebroker'),
+                'new_item' => __('New listing', 'rebroker'),
+                'view_item' => __('View listing', 'rebroker'),
+                'view_items' => __('View listings', 'rebroker'),
+                'search_items' => __('Search listings', 'rebroker'),
+                'not_found' => __('No listings found', 'rebroker'),
+                'not_found_in_trash' => __('No listings found in Trash', 'rebroker'),
+                'all_items' => __('Listings', 'rebroker'),
+                'archives' => __('Listing archives', 'rebroker'),
+                'attributes' => __('Listing attributes', 'rebroker'),
+                'insert_into_item' => __('Insert into listing', 'rebroker'),
+                'uploaded_to_this_item' => __('Uploaded to this listing', 'rebroker'),
+                'featured_image' => __('Listing photo', 'rebroker'),
+                'set_featured_image' => __('Set listing photo', 'rebroker'),
+                'remove_featured_image' => __('Remove listing photo', 'rebroker'),
+                'use_featured_image' => __('Use as listing photo', 'rebroker'),
+                'filter_items_list' => __('Filter listings', 'rebroker'),
+                'filter_by_date' => __('Filter by date', 'rebroker'),
+                'items_list_navigation' => __('Listings list navigation', 'rebroker'),
+                'items_list' => __('Listings list', 'rebroker'),
+                'item_published' => __('Listing published', 'rebroker'),
+                'item_published_privately' => __('Listing published privately', 'rebroker'),
+                'item_reverted_to_draft' => __('Listing reverted to draft', 'rebroker'),
+                'item_trashed' => __('Listing moved to Trash', 'rebroker'),
+                'item_scheduled' => __('Listing scheduled', 'rebroker'),
+                'item_updated' => __('Listing updated', 'rebroker'),
+                'item_link' => __('Listing link', 'rebroker'),
+                'item_link_description' => __('Listing link', 'rebroker'),
             ],
             'admin_cols' => $admin_cols,
             'admin_filters' => [
                 'offer_type' => [
-                    'title' => 'Typ nieruchomości',
+                    'title' => __('Property type', 'rebroker'),
                     'taxonomy' => 'offer_type',
                 ],
                 'offer_sign' => [
-                    'title' => 'Numer oferty',
+                    'title' => __('Listing number', 'rebroker'),
                     'meta_search_key' => 'sign',
                 ],
 
             ],
         ], [
-            'singular' => 'Oferta',
-            'plural' => 'Oferty',
+            'singular' => __('Listing', 'rebroker'),
+            'plural' => __('Listings', 'rebroker'),
             'slug' => 'oferty',
 
         ]);

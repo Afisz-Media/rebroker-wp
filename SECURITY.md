@@ -1,17 +1,19 @@
-# Bezpieczeństwo Rebroker
+# Rebroker security
 
-## Zgłaszanie problemów
+**English** · [Polski](SECURITY.pl.md)
 
-Użyj [prywatnego zgłoszenia na GitHubie](https://github.com/Afisz-Media/rebroker-wp/security/advisories/new) lub [formularza kontaktowego Rebroker](https://rebroker.pl/kontakt/). Unikaj publicznego Issues i komentarzy w PR, dopóki problem nie zostanie rozwiązany.
+## Reporting a vulnerability
 
-Podaj wersje wtyczki, WordPressa i PHP, oczekiwane zachowanie, zaobserwowany skutek oraz sposób odtworzenia na danych testowych. Usuń hasła, tokeny, prywatne adresy URL, dane agentów i klientów. Nie załączaj pełnych logów, eksportów z CRM ani kopii witryny.
+Use a [private GitHub report](https://github.com/Afisz-Media/rebroker-wp/security/advisories/new) or the [Rebroker contact form](https://rebroker.pl/kontakt/). Keep the issue out of public discussions and pull requests until resolved.
 
-## Aktualizacje
+Include the plugin, WordPress and PHP versions, expected behavior, observed impact and steps to reproduce with fictional data. Remove credentials, tokens, private URLs and personal information. Do not send full logs, CRM exports or site backups.
 
-Zgłoszenia sprawdzamy dla najnowszego stabilnego wydania. Poprawki publikujemy w nowych wersjach. Od wersji 2.2.0 wydania są przygotowywane dla WordPress.org. Do czasu publikacji w katalogu korzystaj ze sprawdzonej paczki testowej zgodnie z [instrukcją](README.md). Historyczne wydanie GitHub 2.1.0 wymaga ręcznego przejścia na nowy katalog.
+## Updates
 
-## Konfiguracja
+We investigate reports against the latest stable version and distribute fixes in new releases. Starting with 2.2.0 we are preparing releases for WordPress.org. Until the plugin is listed, use a verified [test build](README.md#installation). The old GitHub release 2.1.0 requires a manual [folder migration](docs/en/README.md#migration).
 
-- Do importu użyj HTTPS, osobnego użytkownika z rolą Integrator Rebroker i osobnego hasła aplikacji. Po zakończeniu współpracy unieważnij to hasło.
-- Przed aktualizacją wykonaj kopię bazy i plików. Sprawdź na kopii strony, które dane i zdjęcia są publiczne i jakie skutki ma wycofanie oferty w CRM.
-- Diagnostyka API jest domyślnie wyłączona. Jeśli włączysz `REBROKER_DEBUG` na czas testu, zabezpiecz logi przed publicznym odczytem i wyłącz diagnostykę po zakończeniu.
+## Configuration
+
+- Use HTTPS and a dedicated WordPress user with the Rebroker Integrator role and a separate application password. Revoke that password when disconnecting the integration.
+- Back up files and the database before upgrading. Check which data and images are public and test CRM withdrawal behavior on staging.
+- API diagnostics are off by default. If you enable `REBROKER_DEBUG` temporarily, protect logs from public access and disable diagnostics afterwards.

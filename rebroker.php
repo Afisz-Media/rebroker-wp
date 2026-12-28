@@ -1,10 +1,11 @@
 <?php
 /**
  * Plugin Name:     Rebroker
- * Description:     Manage real estate listings and agent profiles in WordPress. Publish manually or connect a CRM through the REST API.
+ * Description:     Manage property listings, photos and agent profiles for real estate agencies and property developers in Poland. Connect a CRM via the REST API.
  * Author:          Afisz Media
  * Author URI:      https://afiszmedia.pl
  * Text Domain:     rebroker
+ * Domain Path:     /languages
  * Version:         2.2.0
  * Requires PHP:    8.4
  * Requires at least: 6.0
@@ -24,21 +25,21 @@ $rebrokerPhpTooOld = PHP_VERSION_ID < 80400;
 if ($rebrokerPhpTooOld || defined('REBROKER_PLUGIN_FILE') || !is_readable(__DIR__ . '/vendor/autoload.php')) {
     $rebrokerNotice = static function () use ($rebrokerPhpTooOld): string {
         if ($rebrokerPhpTooOld) {
-            return '<p>' . esc_html__('Rebroker wymaga PHP 8.4 lub nowszego. Zmień wersję PHP w panelu hostingu, aby uruchomić wtyczkę.', 'rebroker') . '</p>';
+            return '<p>' . esc_html__('Rebroker requires PHP 8.4 or later. Change the PHP version in your hosting panel to activate the plugin.', 'rebroker') . '</p>';
         }
 
         if (defined('REBROKER_PLUGIN_FILE')) {
-            return '<p>' . esc_html__('Inna kopia Rebroker jest już aktywna. Wyłącz ją przed włączeniem tej wersji.', 'rebroker') . '</p>';
+            return '<p>' . esc_html__('Another copy of Rebroker is active. Deactivate it before activating this version.', 'rebroker') . '</p>';
         }
 
-        return '<p>' . esc_html__('Brakuje wymaganych bibliotek Rebroker. Zainstaluj pełną paczkę rebroker.zip lub uruchom composer install --no-dev w katalogu źródłowym.', 'rebroker') . '</p>';
+        return '<p>' . esc_html__('Required Rebroker libraries are missing. Install the complete rebroker.zip package or run composer install --no-dev in the source directory.', 'rebroker') . '</p>';
     };
     if (defined('WP_SANDBOX_SCRAPING') && WP_SANDBOX_SCRAPING) {
-        $title = __('Nie udało się włączyć wtyczki Rebroker', 'rebroker');
+        $title = __('Rebroker could not be activated', 'rebroker');
         wp_die('<h1>' . esc_html($title) . '</h1>' . wp_kses_post($rebrokerNotice()), esc_html($title), [
             'response' => 400,
             'link_url' => esc_url(self_admin_url('plugins.php')),
-            'link_text' => esc_html__('Wróć do listy wtyczek', 'rebroker'),
+            'link_text' => esc_html__('Return to the plugins list', 'rebroker'),
         ]);
     }
     add_action('all_admin_notices', static function () use ($rebrokerNotice): void {

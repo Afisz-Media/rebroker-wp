@@ -45,7 +45,7 @@ final class DeletionSettings
     public function addPage(): void
     {
         $hook = add_submenu_page(
-            RebrokerPage::SLUG, __('Ustawienia Rebroker', 'rebroker'), __('Ustawienia', 'rebroker'),
+            RebrokerPage::SLUG, __('Rebroker settings', 'rebroker'), __('Settings', 'rebroker'),
             'manage_options', 'rebroker-settings', [$this, 'render']
         );
         if ($hook) {
@@ -62,21 +62,21 @@ final class DeletionSettings
         }
 
         $labels = [
-            'oferta' => __('Usuwaj oferty trwale (pomiń kosz)', 'rebroker'),
-            'agent' => __('Usuwaj agentów trwale (pomiń kosz)', 'rebroker'),
+            'oferta' => __('Permanently delete listings (skip the Trash)', 'rebroker'),
+            'agent' => __('Permanently delete agents (skip the Trash)', 'rebroker'),
         ];
         ?>
         <div class="wrap rebroker-page rb-settings">
-            <h1><?php esc_html_e('Ustawienia Rebroker', 'rebroker'); ?></h1>
+            <h1><?php esc_html_e('Rebroker settings', 'rebroker'); ?></h1>
             <hr class="wp-header-end">
             <?php settings_errors(); ?>
             <form method="post" action="<?php echo esc_url(admin_url('options.php')); ?>">
                 <?php settings_fields(self::OPTION); ?>
                 <section class="rb-panel">
-                    <h2><?php esc_html_e('Usuwanie w panelu WordPressa', 'rebroker'); ?></h2>
-                    <p><?php esc_html_e('Po zaznaczeniu opcji WordPress poprosi o potwierdzenie. Usuniętego wpisu i jego zdjęć z importu nie będzie można przywrócić z kosza.', 'rebroker'); ?></p>
+                    <h2><?php esc_html_e('Deleting posts in the WordPress admin area', 'rebroker'); ?></h2>
+                    <p><?php esc_html_e('When this option is enabled, WordPress asks for confirmation. You cannot restore the post or its imported photos from the Trash.', 'rebroker'); ?></p>
                     <?php if (!EMPTY_TRASH_DAYS) : ?>
-                        <p class="notice notice-warning inline"><?php esc_html_e('Kosz jest wyłączony w konfiguracji WordPressa. Oba rodzaje wpisów są usuwane trwale.', 'rebroker'); ?></p>
+                        <p class="notice notice-warning inline"><?php esc_html_e('The Trash is disabled in WordPress. Both post types will be deleted permanently.', 'rebroker'); ?></p>
                     <?php endif; ?>
                     <?php foreach ($labels as $type => $label) : ?>
                         <label>
@@ -85,10 +85,10 @@ final class DeletionSettings
                             <?php echo esc_html($label); ?>
                         </label>
                     <?php endforeach; ?>
-                    <p class="description"><?php esc_html_e('Pliki dodane ręcznie pozostają w bibliotece mediów. Zmiana ustawień nie opróżnia kosza.', 'rebroker'); ?></p>
-                    <p class="description"><?php esc_html_e('Usunięcie przez API Rebroker zawsze jest trwałe, niezależnie od tych ustawień.', 'rebroker'); ?></p>
+                    <p class="description"><?php esc_html_e('Manually uploaded files stay in the Media Library. Changing these settings does not empty the Trash.', 'rebroker'); ?></p>
+                    <p class="description"><?php esc_html_e('Deletion through the Rebroker API is always permanent, regardless of these settings.', 'rebroker'); ?></p>
                 </section>
-                <?php if (EMPTY_TRASH_DAYS) { submit_button(__('Zapisz zmiany', 'rebroker')); } ?>
+                <?php if (EMPTY_TRASH_DAYS) { submit_button(__('Save changes', 'rebroker')); } ?>
             </form>
         </div>
         <?php

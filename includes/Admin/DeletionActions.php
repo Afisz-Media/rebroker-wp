@@ -15,7 +15,7 @@ final class DeletionActions
             add_filter("bulk_actions-edit-$type", function (array $actions) use ($type): array {
                 if ((isset($actions['trash']) || isset($actions['delete'])) && DeletionSettings::bypassTrash($type)) {
                     unset($actions['trash'], $actions['delete']);
-                    $actions[self::ACTION] = __('Usuń trwale', 'rebroker');
+                    $actions[self::ACTION] = __('Delete permanently', 'rebroker');
                 }
                 return $actions;
             });
@@ -44,8 +44,8 @@ final class DeletionActions
             '<a class="submitdelete" href="%s" aria-label="%s">%s</a>',
             esc_url(self::confirmationUrl($post)),
             // translators: %s: Post title.
-            esc_attr(sprintf(__('Usuń trwale wpis „%s”', 'rebroker'), $post->post_title)),
-            esc_html__('Usuń trwale', 'rebroker')
+            esc_attr(sprintf(__('Permanently delete “%s”', 'rebroker'), $post->post_title)),
+            esc_html__('Delete permanently', 'rebroker')
         );
         return $actions;
     }
@@ -63,7 +63,7 @@ final class DeletionActions
             wp_enqueue_script('rebroker-delete', REBROKER_PLUGIN_URL . 'assets/js/rebroker-delete.js', ['wp-hooks'], REBROKER_VERSION, true);
             wp_localize_script('rebroker-delete', 'rebrokerDelete', [
                 'url' => $url,
-                'label' => __('Usuń trwale', 'rebroker'),
+                'label' => __('Delete permanently', 'rebroker'),
             ]);
             return;
         }
@@ -75,7 +75,7 @@ final class DeletionActions
         }, 10, 2);
         add_filter('gettext', static function ($translation, $text, $domain) {
             if ($domain === 'default' && $text === 'Move to Trash') {
-                return __('Usuń trwale', 'rebroker');
+                return __('Delete permanently', 'rebroker');
             }
             return $translation;
         }, 10, 3);
@@ -92,7 +92,7 @@ final class DeletionActions
         $ids = wp_parse_id_list($items);
         $list = add_query_arg('post_type', $type, admin_url('edit.php'));
         if (!$ids || !DeletionSettings::bypassTrash($type)) {
-            wp_die(esc_html__('Ustawienia usuwania uległy zmianie. Odśwież listę wpisów.', 'rebroker'), 409);
+            wp_die(esc_html__('Deletion settings have changed. Refresh the list of posts.', 'rebroker'), 409);
         }
 
         $nonceAction = self::ACTION . '-' . $type . '-' . implode(',', $ids);
@@ -106,30 +106,30 @@ final class DeletionActions
         foreach ($ids as $id) {
             $item = $id ? get_post($id) : null;
             if (!$item || $item->post_type !== $type || !current_user_can('delete_post', $id)) {
-                wp_die(esc_html__('Nie można usunąć wybranych wpisów.', 'rebroker'), 403);
+                wp_die(esc_html__('The selected posts cannot be deleted.', 'rebroker'), 403);
             }
             if (wp_check_post_lock($id)) {
-                wp_die(esc_html__('Inna osoba edytuje jeden z wybranych wpisów. Spróbuj ponownie później.', 'rebroker'), 409);
+                wp_die(esc_html__('Someone else is editing one of these posts. Try again later.', 'rebroker'), 409);
             }
-            $titles[$id] = $item->post_title ?: __('Bez tytułu', 'rebroker');
+            $titles[$id] = $item->post_title ?: __('Untitled', 'rebroker');
         }
 
         if ($confirmed) {
             foreach ($ids as $id) {
                 if (!wp_delete_post($id, true)) {
-                    wp_die(esc_html__('Nie udało się usunąć wszystkich wpisów. Sprawdź listę przed ponowieniem operacji.', 'rebroker'), 500);
+                    wp_die(esc_html__('Some posts could not be deleted. Check the list before trying again.', 'rebroker'), 500);
                 }
             }
             return add_query_arg('deleted', count($ids), $list);
         }
 
         global $title;
-        $title = __('Potwierdź trwałe usunięcie', 'rebroker');
+        $title = __('Confirm permanent deletion', 'rebroker');
         require ABSPATH . 'wp-admin/admin-header.php';
         ?>
         <div class="wrap">
             <h1><?php echo esc_html($title); ?></h1>
-            <p><?php esc_html_e('Wybrane wpisy oraz ich zdjęcia z importu zostaną usunięte z pominięciem kosza. Tej operacji nie można cofnąć.', 'rebroker'); ?></p>
+            <p><?php esc_html_e('The selected posts and their imported photos will be deleted permanently. This action cannot be undone.', 'rebroker'); ?></p>
             <ul class="ul-disc">
                 <?php foreach ($titles as $id => $itemTitle) : ?>
                     <li><strong><?php echo esc_html($itemTitle); ?></strong> (ID <?php echo (int) $id; ?>)</li>
@@ -140,8 +140,8 @@ final class DeletionActions
                 <input type="hidden" name="ids" value="<?php echo esc_attr(implode(',', $ids)); ?>">
                 <?php wp_nonce_field('bulk-posts', '_wpnonce', false); ?>
                 <?php wp_nonce_field($nonceAction, 'rebroker_confirm', false); ?>
-                <a class="button" href="<?php echo esc_url($list); ?>"><?php esc_html_e('Anuluj', 'rebroker'); ?></a>
-                <button class="button button-primary" type="submit"><?php esc_html_e('Usuń trwale', 'rebroker'); ?></button>
+                <a class="button" href="<?php echo esc_url($list); ?>"><?php esc_html_e('Cancel', 'rebroker'); ?></a>
+                <button class="button button-primary" type="submit"><?php esc_html_e('Delete permanently', 'rebroker'); ?></button>
             </form>
         </div>
         <?php

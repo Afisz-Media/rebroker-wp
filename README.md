@@ -1,53 +1,36 @@
-# Rebroker dla WordPressa
+# Rebroker for WordPress
 
-Bezpłatna wtyczka Afisz Media do publikacji ofert nieruchomości i profili agentów. Działa z własnym motywem i udostępnia REST API dla integracji z CRM. Płatna usługa synchronizacji Rebroker jest opcjonalna.
+**English** · [Polski](README.pl.md)
 
-**Wymagania** — WordPress 6.0+ oraz PHP 8.4+. Zalecamy aktualne wydanie WordPressa.
+Publish real estate listings, photos and agent profiles on your own WordPress site. Rebroker is built for **real estate agencies, independent agents and property developers in Poland**. Present individual units in a development or build a searchable catalog with your own theme.
 
-[Instrukcja i prywatność](DOKUMENTACJA.md) · [Kontakt z Rebroker](https://rebroker.pl/kontakt/) · [Licencja GPL-2.0-or-later](LICENSE)
+| Included in the free plugin | Optional managed CRM import |
+| --- | --- |
+| Add properties and agents in WordPress, assign agents and manage photos. | Update listings, agents and photos from your CRM on its export schedule. |
+| Use your own design or connect a system through the REST API. No Rebroker account required. | Rebroker receives and processes export archives off site. Afisz Media supports the integration and adapts it to changes in supported formats. |
 
-## Instalacja
+[Getting started](docs/en/README.md) · [REST API](docs/en/api.md) · [Field reference](docs/en/fields.md) · [Templates and filters](docs/en/developers.md) · [Pricing](https://rebroker.pl/cennik/)
 
-Wersję 2.2.0 przygotowujemy do katalogu WordPress.org. Wydanie GitHub 2.1.0 to starsza wersja testowa. Archiwa **Code → Download ZIP** i **Source code** nie zawierają bibliotek potrzebnych do uruchomienia wtyczki.
+## Installation
 
-1. Do testów [zbuduj paczkę](CONTRIBUTING.md#budowa-zip) lub pobierz artefakt z udanej kontroli jakości na gałęzi `main` i rozpakuj zewnętrzne archiwum. Właściwy plik to **rebroker.zip**.
-2. Prześlij `rebroker.zip` przez **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**. Aktywuj wtyczkę. Na hostingu nie musisz instalować Composera.
-3. W **Rebroker → Agenci** dodaj agenta, a następnie w **Rebroker → Oferty** utwórz ofertę. W **Rebroker → Kokpit** administrator może sprawdzić liczbę publikacji i szkiców, dodać wpisy i skopiować adres API.
+Requires WordPress 6.0+ and PHP 8.4+. Use a current WordPress release [compatible with your PHP version](https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/).
 
-Ręczne wprowadzanie danych nie wymaga zakupu motywu ani integracji. Automatyczny import wymaga zewnętrznej usługi. Po jej zamówieniu otrzymasz host i dane do konfiguracji eksportu w EstiCRM, ASARI lub innym programie. Integrator przesyła przetworzone dane do REST API Twojego WordPressa. Nie umieszczaj danych dostępowych w kodzie ani w repozytorium.
+Version 2.2.0 is being prepared for WordPress.org. GitHub release 2.1.0 is an older test version. GitHub source archives, including **Code → Download ZIP**, omit the production dependencies.
 
-## Przed aktualizacją
+1. [Build the ZIP](CONTRIBUTING.md#build-the-zip) or download the artifact of a successful [quality check](https://github.com/Afisz-Media/rebroker-wp/actions/workflows/quality.yml) on `main`. Extract the outer artifact to find **rebroker.zip**.
+2. On a test site, go to **Plugins → Add New → Upload Plugin**, select `rebroker.zip` and activate it. The ZIP includes the libraries, so the web host does not need Composer.
+3. In **Rebroker → Agents**, add a profile. Open **Rebroker → Listings**, create a listing and assign the agent. Administrators can find the REST API address under **Rebroker → Dashboard**.
 
-Jeśli przechodzisz z katalogu `rebroker_plugin` na `rebroker`, najpierw wstrzymaj import i wykonaj kopię bazy oraz plików. Na kopii testowej wyłącz starą wtyczkę, zainstaluj nową i włącz ją. Nie uruchamiaj obu kopii jednocześnie. Sprawdź oferty, zdjęcia, adresy, role, ustawienia oraz ponowną synchronizację. Usuń nieaktywną kopię dopiero po weryfikacji. Jeśli poprzednia wersja miała włączone automatyczne aktualizacje, sprawdź to ustawienie dla nowego katalogu.
+![Dashboard showing listing and agent totals and the REST API address](.wordpress-org/screenshot-1.png)
 
-Po przyjęciu wtyczki do katalogu instalacje i aktualizacje będą obsługiwane przez WordPress.org. Automatyczne aktualizacje będzie można włączyć na liście wtyczek.
+**Upgrading from `rebroker_plugin`?** Back up the site, pause imports and deactivate the old copy before activating `rebroker`. Follow the [migration checklist](docs/en/README.md#migration). Admin deletion of listings is permanent by default. REST API deletion is always permanent.
 
-Sprawdź wersję PHP w **Narzędzia → Stan witryny → Informacje → Serwer**. [WordPress obsługuje PHP 8.4 od wersji 6.7, a PHP 8.5 od wersji 6.9](https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/). Jeśli korzystasz ze starszego PHP, najpierw sprawdź zgodność WordPressa, motywu i pozostałych wtyczek. Po zmianie PHP na hostingu sprawdź działanie witryny, a następnie zaktualizuj Rebroker.
+## CRM connections
 
-Po aktualizacji na kopii strony przypisz osobnemu kontu do synchronizacji rolę **Integrator Rebroker**. Sprawdź import agenta, oferty ze zdjęciem i ponowną synchronizację. Administrator i redaktor otrzymują uprawnienia do obu typów wpisów. Jeżeli używasz własnych ról, nadaj im [uprawnienia Rebroker](DOKUMENTACJA.md) przed wznowieniem importu. Same prawa do wpisów lub stron już nie wystarczą.
+The managed service supports EstiCRM, IMO, Agencja5000, MediaRent, LocumNet, ASARI and Galactica Virgo with a [compatible export](docs/en/README.md#crm-exports). The annual fee depends on active listing count. WordPress needs storage for the published data, images and thumbnails. The export archives and conversion scripts stay on Rebroker servers.
 
-Wtyczka dodaje rolę przy aktywacji lub pierwszym uruchomieniu po aktualizacji. Nie tworzy użytkowników ani nie zmienia ich przypisania do ról. Odczyt przez `rebroker/v1` wymaga uwierzytelnienia. Publiczne strony opublikowanych wpisów są nadal dostępne.
+## Project
 
-Sprawdź, czy integracja korzysta z dodatkowych pól spoza Rebroker. API pomija je przy odczycie i imporcie. Przy próbie zmiany pojedynczego niedozwolonego pola przez `/update-offer-meta` otrzymasz HTTP 400. Identyfikatory CRM przypisuj przez `/add-agent` i `/add-offer`. [Instrukcja API](DOKUMENTACJA.md) opisuje zakres pól oraz reguły zapisu i filtrowania.
+[Directory description and changelog](readme.txt) · [Contributing and releases](CONTRIBUTING.md) · [Security reports](SECURITY.md) · [Contact Afisz Media](https://rebroker.pl/kontakt/)
 
-Jeżeli własny kod odczytuje pola po imporcie z CRM, użyj akcji `wp_after_insert_post`. W przypadku nowego wpisu podczas `save_post` dostępny jest już identyfikator z CRM. Pozostałe pola wtyczka zapisuje po sprawdzeniu uprawnień do utworzonego wpisu.
-
-Sprawdź też pliki z CRM. Import zdjęć przez `/media-from-url` dopuszcza do 10 MiB i 40 megapikseli na obraz. Format musi odpowiadać rozszerzeniu. Przykładowo zdjęcie 8000 × 6000 pikseli wymaga zmniejszenia przed importem, nawet gdy zajmuje tylko 8 MiB.
-
-**Zrób kopię zapasową.** Przy synchronizacji Rebroker usuwa tylko zdjęcia oznaczone przez importer dla danego wpisu. Pliki dodane ręcznie i starsze zdjęcia bez oznaczenia pozostają w bibliotece. Po pierwszej synchronizacji sprawdź, czy w galerii nie pojawiły się duplikaty.
-
-W **Rebroker → Ustawienia** administrator osobno wybiera sposób usuwania ofert i agentów w panelu. Domyślnie oferty są usuwane trwale po potwierdzeniu, a agenci trafiają do kosza. Usuwanie przez API Rebroker zawsze jest trwałe.
-
-Jeśli CRM ponownie wyśle dane wpisu z kosza o tym samym identyfikatorze, Rebroker przywróci wpis i zaktualizuje go. Oferta wróci do publikacji. Agent zachowa poprzedni status i opis. Żeby wpis nie wrócił po synchronizacji, wyłącz jego eksport w CRM.
-
-## Dla programistów
-
-Wtyczka rejestruje typy wpisów `oferta` i `agent`. Przykładowo cenę pobierzesz przez `get_post_meta( $post_id, 'price', true )`. Własne pola zapisuj pod innymi nazwami niż pola importu.
-
-- [Pola ofert](includes/PostTypes/Config/OfferMetaFields.php) i [pola agentów](includes/PostTypes/Config/AgentMetaFields.php)
-- [Konfiguracja API, uprawnienia i prywatność](DOKUMENTACJA.md)
-- [Opis katalogowy i historia zmian](readme.txt)
-- [Rozwój, testy i wydawanie wersji](CONTRIBUTING.md)
-- [Prywatne zgłaszanie problemów z bezpieczeństwem](SECURITY.md)
-
-Kod i grafiki są udostępniane na licencji [GPL-2.0-or-later](LICENSE). Paczka zawiera także biblioteki [Extended CPTs](https://github.com/johnbillion/extended-cpts) i [Args](https://github.com/johnbillion/args) z ich plikami licencji.
+Code and graphics are licensed under [GPL-2.0-or-later](LICENSE). The ZIP ships [Extended CPTs](https://github.com/johnbillion/extended-cpts) and [Args](https://github.com/johnbillion/args) with their licenses.

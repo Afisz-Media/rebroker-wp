@@ -43,7 +43,7 @@ final class RebrokerAccessTest extends WP_UnitTestCase
         ob_start();
         $page->render();
         $html = ob_get_clean();
-        foreach (['REST API', 'EstiCRM', 'ASARI', 'Domy.pl', 'Nieruchomosci-online.pl',
+        foreach (['REST API', 'EstiCRM', 'ASARI', 'IMO',
                   'post-new.php?post_type=agent', 'post-new.php?post_type=oferta', esc_attr(rest_url('rebroker/v1/'))] as $text) {
             $this->assertStringContainsString($text, $html);
         }

@@ -9,22 +9,22 @@ class AgentMetaFields
     {
         return [
             'basic_info' => [
-                'title' => __('Informacje podstawowe', 'rebroker'),
+                'title' => __('Basic details', 'rebroker'),
                 'context' => 'normal',
                 'priority' => 'high'
             ],
             'api_info' => [
-                'title' => __('Identyfikator API', 'rebroker'),
+                'title' => __('API identifier', 'rebroker'),
                 'context' => 'side',
                 'priority' => 'high'
             ],
             'contact_info' => [
-                'title' => __('Dane kontaktowe', 'rebroker'),
+                'title' => __('Contact details', 'rebroker'),
                 'context' => 'normal',
                 'priority' => 'high'
             ],
             'professional_info' => [
-                'title' => __('Informacje zawodowe', 'rebroker'),
+                'title' => __('Professional details', 'rebroker'),
                 'context' => 'normal',
                 'priority' => 'default'
             ]
@@ -36,21 +36,21 @@ class AgentMetaFields
         return [
             'basic_info' => [
                 'name' => [
-                    'label' => __('Imię', 'rebroker'),
+                    'label' => __('First name', 'rebroker'),
                     'type' => 'text',
                     'required' => true
                 ],
                 'surname' => [
-                    'label' => __('Nazwisko', 'rebroker'),
+                    'label' => __('Last name', 'rebroker'),
                     'type' => 'text',
                     'required' => true
                 ]
             ],
             'api_info' => [
                 'idAgent' => [
-                    'label' => __('ID Agenta (API Rebroker)', 'rebroker'),
+                    'label' => __('Agent ID (Rebroker API)', 'rebroker'),
                     'type' => 'text',
-                    'description' => __('UID Rebroker. Pole tylko do odczytu, ustawiane automatycznie przez API.', 'rebroker'),
+                    'description' => __('Read-only Rebroker identifier assigned automatically via the API.', 'rebroker'),
                     'required' => false,
                     'attributes' => [
                         'readonly' => 'readonly'
@@ -59,16 +59,16 @@ class AgentMetaFields
             ],
             'contact_info' => [
                 'phone' => [
-                    'label' => __('Telefon', 'rebroker'),
+                    'label' => __('Phone', 'rebroker'),
                     'type' => 'text',
                     'required' => true
                 ],
                 'phone2' => [
-                    'label' => __('Telefon 2', 'rebroker'),
+                    'label' => __('Phone 2', 'rebroker'),
                     'type' => 'text'
                 ],
                 'phone3' => [
-                    'label' => __('Telefon 3', 'rebroker'),
+                    'label' => __('Phone 3', 'rebroker'),
                     'type' => 'text'
                 ],
                 'email' => [
@@ -79,13 +79,9 @@ class AgentMetaFields
             ],
             'professional_info' => [
                 'position' => [
-                    'label' => __('Stanowisko', 'rebroker'),
+                    'label' => __('Job title', 'rebroker'),
                     'type' => 'text',
                 ],
-                // 'isProAgentDeclaration' => [
-                //     'label' => __('Chęć przystąpienia do programu Profesjonalny Agent', 'rebroker'),
-                //     'type' => 'checkbox'
-                // ]
             ]
         ];
     }
