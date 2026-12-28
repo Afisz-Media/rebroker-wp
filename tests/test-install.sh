@@ -5,14 +5,15 @@ set -euo pipefail
 site=${1:?Podaj katalog testowego WordPressa}
 dist=${2:?Podaj katalog z gotowymi paczkami}
 version=${3:?Podaj oczekiwaną wersję}
-archive="$dist/rebroker-plugin.zip"
-cmp "$archive" "$dist/rebroker-plugin-$version.zip"
+archive="$dist/rebroker.zip"
+REBROKER_TEST_IMAGE=$(realpath "$(dirname "${BASH_SOURCE[0]}")/../assets/images/rebroker-logo.png")
+export REBROKER_TEST_IMAGE
 wp --path="$site" plugin install "$archive" --activate
-wp --path="$site" plugin is-active rebroker_plugin
-wp --path="$site" --skip-plugins=rebroker_plugin eval-file "$(dirname "${BASH_SOURCE[0]}")/check-signed-updates.php"
+wp --path="$site" plugin is-active rebroker
 EXPECTED_VERSION="$version" wp --path="$site" --user=1 eval '
     if (!defined("REBROKER_VERSION") || REBROKER_VERSION !== getenv("EXPECTED_VERSION")
-        || plugin_basename(REBROKER_PLUGIN_FILE) !== "rebroker_plugin/rebroker.php"
+        || plugin_basename(REBROKER_PLUGIN_FILE) !== "rebroker/rebroker.php"
+        || get_file_data(REBROKER_PLUGIN_FILE, ["uri" => "Update URI"])["uri"] !== ""
         || !post_type_exists("agent") || !post_type_exists("oferta")) {
         WP_CLI::error("Wtyczka nie uruchomiła się poprawnie po instalacji ZIP.");
     }
@@ -27,8 +28,7 @@ EXPECTED_VERSION="$version" wp --path="$site" --user=1 eval '
     if (!str_contains($html, esc_attr(rest_url("rebroker/v1/")))) {
         WP_CLI::error("Brak adresu API w kokpicie Rebroker.");
     }
-    foreach (["js/rebroker-page.js", "js/rebroker-delete.js", "css/rebroker-page.css", "images/rebroker-theme.png",
-              "images/rebroker-logo.png", "images/sads-house.png", "images/sads-logo.webp"] as $asset) {
+    foreach (["js/rebroker-page.js", "js/rebroker-delete.js", "css/rebroker-page.css", "css/admin.css"] as $asset) {
         if (!is_readable(REBROKER_PLUGIN_DIR . "assets/" . $asset)) {
             WP_CLI::error("Brak pliku kokpitu w ZIP: " . $asset);
         }

@@ -12,7 +12,7 @@ use function media_handle_sideload;
 use function sanitize_file_name;
 use function wp_check_filetype;
 use function get_post;
-use function unlink;
+use function wp_delete_file;
 use function wp_get_attachment_url;
 use function wp_get_attachment_image_src;
 use function set_post_thumbnail;
@@ -202,7 +202,7 @@ class MediaController extends BaseController
                         'cropped_file' => $cropped_file,
                     ]);
 
-                    @unlink($temp_file);
+                    wp_delete_file($temp_file);
                     $temp_file = $cropped_file;
                 } else {
                     $this->log('Logo crop failed', [
@@ -396,25 +396,12 @@ class MediaController extends BaseController
             if (($options['filename'] ?? null) !== $file || !empty($options['redirected'])) {
                 return;
             }
-            $curl = false;
-            $options['hooks']->register('curl.before_send', static function ($handle) use (&$curl, &$exceeded): void {
-                $progress = static function ($handle, $total, $received) use (&$exceeded): int {
-                    if ($total > self::MAX_IMAGE_BYTES || $received > self::MAX_IMAGE_BYTES) {
-                        $exceeded = true;
-                    }
-                    return (int) $exceeded;
-                };
-                $option = defined('CURLOPT_XFERINFOFUNCTION') ? CURLOPT_XFERINFOFUNCTION : CURLOPT_PROGRESSFUNCTION;
-                $curl = curl_setopt($handle, $option, $progress) && curl_setopt($handle, CURLOPT_NOPROGRESS, false);
-            });
-            $options['hooks']->register('request.progress', static function ($chunk, $received) use (&$exceeded, &$curl): void {
+            // Requests dispatches this hook before writing each chunk for both HTTP transports.
+            $options['hooks']->register('request.progress', static function ($chunk, $received) use (&$exceeded): void {
                 if ($received + strlen($chunk) <= self::MAX_IMAGE_BYTES) {
                     return;
                 }
                 $exceeded = true;
-                if ($curl) {
-                    return; // cURL aborts via the progress callback, not a write error (which Requests retries).
-                }
                 // WordPress catches its bundled Requests exception and restores the HTTP context.
                 $exception = class_exists(\WpOrg\Requests\Exception::class)
                     ? \WpOrg\Requests\Exception::class : \Requests_Exception::class;
@@ -543,7 +530,7 @@ class MediaController extends BaseController
         if (is_wp_error($result)) {
             // Cleanup in case of error
             if (file_exists($dst_file)) {
-                @unlink($dst_file);
+                wp_delete_file($dst_file);
             }
             $this->log('wp_crop_image returned WP_Error', ['error' => $result]);
             return false;
@@ -553,7 +540,7 @@ class MediaController extends BaseController
         if (file_exists($result)) {
             $new_size = @getimagesize($result);
             if (!$new_size) {
-                @unlink($result);
+                wp_delete_file($result);
                 $this->log('Cropped image validation failed - getimagesize', [
                     'result' => $result,
                 ]);
@@ -564,7 +551,7 @@ class MediaController extends BaseController
 
             // Verify dimensions actually changed
             if ($new_height >= $image_height || $new_width != $dst_w || $new_height != $dst_h) {
-                @unlink($result);
+                wp_delete_file($result);
                 $this->log('Cropped image validation failed - dimensions mismatch', [
                     'new_width' => $new_width,
                     'new_height' => $new_height,
@@ -612,7 +599,7 @@ class MediaController extends BaseController
 
         foreach ($this->temp_files as $file) {
             if (file_exists($file)) {
-                @unlink($file);
+                wp_delete_file($file);
                 if ($shouldLog) {
                     $this->log('Removed temporary file', [
                         'file_path' => $file,

@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
   workflow_call:
+    outputs:
+      artifact:
+        description: Przetestowana paczka i grafiki katalogu
+        value: ${{ jobs.quality.outputs.artifact }}
   workflow_dispatch:
 
 permissions:
@@ -13,7 +17,9 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
+    outputs:
+      artifact: ${{ steps.bundle.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,12 +48,33 @@ jobs:
       - name: Sprawdź obsługę danych i zapytań SQL
         run: composer lint
 
-      - name: Sprawdź powtarzalność ZIP-a i podpis aktualizacji z kluczem testowym
-        run: bash tests/test-release-signature.sh
-
-      - name: Zainstaluj lokalną paczkę na czystym WordPressie
-        if: github.ref_type != 'tag'
+      - name: Zbuduj paczkę i sprawdź powtarzalność
         run: |
+          set -euo pipefail
           bash build-plugin.sh
+          sha256sum dist/wordpress-org/rebroker.zip > "$RUNNER_TEMP/zip.sha256"
+          bash build-plugin.sh
+          sha256sum --check "$RUNNER_TEMP/zip.sha256"
+          php tests/check-assets.php
+
+      - name: Instalacja, testy integracji, Plugin Check i migracja
+        env:
+          PCP_MODE: ${{ vars.WP_ORG_LIVE == 'true' && 'update' || 'new' }}
+        run: |
+          set -euo pipefail
           version=$(awk '/^ \* Version:/ {print $3}' rebroker.php)
-          bash tests/ci-install.sh dist/local "$version"
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Numer wersji nie pasuje do tagu"
+            exit 1
+          fi
+          bash tests/ci-install.sh dist/wordpress-org "$version"
+          cp -R .wordpress-org dist/wordpress-org/artwork
+
+      - name: Zachowaj sprawdzoną paczkę i raport bez danych środowiska
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: bundle
+        with:
+          name: rebroker-${{ github.run_attempt }}
+          path: dist/wordpress-org
+          if-no-files-found: error
+          retention-days: 7

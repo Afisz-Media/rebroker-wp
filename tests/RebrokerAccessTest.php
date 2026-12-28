@@ -29,7 +29,7 @@ final class RebrokerAccessTest extends WP_UnitTestCase
         $this->assertSame(403, rest_do_request(new WP_REST_Request('DELETE', '/rebroker/v1/delete-all-offers'))->get_status());
     }
 
-    public function test_services_are_only_visible_to_administrators(): void
+    public function test_dashboard_is_only_visible_to_administrators(): void
     {
         $page = new RebrokerPage();
         wp_set_current_user(self::factory()->user->create(['role' => 'editor']));
@@ -43,9 +43,8 @@ final class RebrokerAccessTest extends WP_UnitTestCase
         ob_start();
         $page->render();
         $html = ob_get_clean();
-        foreach (['https://sads.pl/', '999 zł netto', 'EstiCRM', 'ASARI', 'Domy.pl', 'Nieruchomosci-online.pl',
-                  'post-new.php?post_type=agent', 'post-new.php?post_type=oferta', esc_attr(rest_url('rebroker/v1/')),
-                  'assets/images/rebroker-theme.png', 'assets/images/sads-house.png'] as $text) {
+        foreach (['REST API', 'EstiCRM', 'ASARI', 'Domy.pl', 'Nieruchomosci-online.pl',
+                  'post-new.php?post_type=agent', 'post-new.php?post_type=oferta', esc_attr(rest_url('rebroker/v1/'))] as $text) {
             $this->assertStringContainsString($text, $html);
         }
     }

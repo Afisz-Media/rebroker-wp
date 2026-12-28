@@ -9,7 +9,7 @@ $check = static function (bool $ok, string $message): void {
 };
 $postId = wp_insert_post(['post_type' => 'oferta', 'post_status' => 'publish', 'post_title' => 'Limity zdjęć']);
 $limit = 10 * 1024 * 1024;
-$png = file_get_contents(REBROKER_PLUGIN_DIR . 'assets/images/rebroker-logo.png');
+$png = file_get_contents(getenv('REBROKER_TEST_IMAGE'));
 $base = 'https://images.example.invalid/';
 $media = new Rebroker\API\MediaController();
 $check($media->validate_image_url($base . 'ok.jpg'), 'Odrzucono publiczny adres zdjęcia.');

@@ -6,7 +6,6 @@ namespace Rebroker;
 use Rebroker\Admin\DeletionActions;
 use Rebroker\Admin\DeletionSettings;
 use Rebroker\Admin\RebrokerPage;
-use Rebroker\Updates\GitHubUpdates;
 use Rebroker\API\AgentsController;
 use Rebroker\API\OffersController;
 use Rebroker\API\MediaController;
@@ -27,9 +26,6 @@ final class Plugin
         (new RebrokerPage())->register();
         (new DeletionSettings())->register();
         (new DeletionActions())->register();
-        if (is_admin() || wp_doing_cron() || defined('WP_CLI')) {
-            GitHubUpdates::register();
-        }
         add_action('init', [Capabilities::class, 'install'], 1);
         add_action('init', [$this, 'registerPostTypes']);
         add_action('rest_api_init', [$this, 'registerRestApi']);
@@ -110,7 +106,7 @@ final class Plugin
         // First register the taxonomy if not already registered elsewhere
         if (!taxonomy_exists('offer_type')) {
             register_taxonomy('offer_type', 'oferta', [
-                'label' => __('Offer Types', 'noe_importer'),
+                'label' => __('Typy ofert', 'rebroker'),
                 'hierarchical' => false,
                 'show_in_rest' => true,
                 'show_ui' => false,

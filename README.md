@@ -1,36 +1,34 @@
 # Rebroker dla WordPressa
 
-**[⬇ Pobierz Rebroker do WordPressa (.zip)](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker-plugin.zip)**
-
-> **Code → Download ZIP** i **Source code** to archiwa dla programistów. Brakuje w nich bibliotek wymaganych do aktywacji.
-
 Bezpłatna wtyczka Afisz Media do publikacji ofert nieruchomości i profili agentów. Działa z własnym motywem i udostępnia REST API dla integracji z CRM. Płatna usługa synchronizacji Rebroker jest opcjonalna.
 
-**Wymagania** — WordPress 6.0+, PHP 8.4+ oraz rozszerzenie Sodium do weryfikacji aktualizacji. Zalecamy aktualne wydanie WordPressa.
+**Wymagania** — WordPress 6.0+ oraz PHP 8.4+. Zalecamy aktualne wydanie WordPressa.
 
-[Instrukcja i prywatność](readme.txt) · [Kontakt z Rebroker](https://rebroker.pl/kontakt/) · [Licencja GPL-2.0-or-later](LICENSE)
+[Instrukcja i prywatność](DOKUMENTACJA.md) · [Kontakt z Rebroker](https://rebroker.pl/kontakt/) · [Licencja GPL-2.0-or-later](LICENSE)
 
 ## Instalacja
 
-1. Pobierz `rebroker-plugin.zip` z linku powyżej albo wybierz paczkę `rebroker-plugin-<wersja>.zip` w sekcji **Releases → Assets**. Oba pliki w danym wydaniu mają identyczną zawartość.
-2. Prześlij paczkę w panelu WordPress przez **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer** i aktywuj ją. Paczka zachowuje katalog `rebroker_plugin` z dotychczasowych instalacji.
-3. W **Rebroker → Agenci** dodaj agenta, a następnie w **Rebroker → Oferty** utwórz ofertę. W **Rebroker → Kokpit** administrator może sprawdzić liczbę publikacji i szkiców, dodać wpisy i skopiować adres API.
+Wersję 2.2.0 przygotowujemy do katalogu WordPress.org. Wydanie GitHub 2.1.0 to starsza wersja testowa. Archiwa **Code → Download ZIP** i **Source code** nie zawierają bibliotek potrzebnych do uruchomienia wtyczki.
 
-Jeśli po wgraniu archiwum ze źródłami widzisz komunikat o brakujących plikach, wróć do listy wtyczek. Usuń tylko nieaktywną kopię ze źródłami (np. `rebroker-wp-main`) i wgraj paczkę instalacyjną bez rozpakowywania. Nie musisz instalować Composera na hostingu.
+1. Do testów [zbuduj paczkę](CONTRIBUTING.md#budowa-zip) lub pobierz artefakt z udanej kontroli jakości na gałęzi `main` i rozpakuj zewnętrzne archiwum. Właściwy plik to **rebroker.zip**.
+2. Prześlij `rebroker.zip` przez **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**. Aktywuj wtyczkę. Na hostingu nie musisz instalować Composera.
+3. W **Rebroker → Agenci** dodaj agenta, a następnie w **Rebroker → Oferty** utwórz ofertę. W **Rebroker → Kokpit** administrator może sprawdzić liczbę publikacji i szkiców, dodać wpisy i skopiować adres API.
 
 Ręczne wprowadzanie danych nie wymaga zakupu motywu ani integracji. Automatyczny import wymaga zewnętrznej usługi. Po jej zamówieniu otrzymasz host i dane do konfiguracji eksportu w EstiCRM, ASARI lub innym programie. Integrator przesyła przetworzone dane do REST API Twojego WordPressa. Nie umieszczaj danych dostępowych w kodzie ani w repozytorium.
 
 ## Przed aktualizacją
 
-Jeśli masz wersję 2.0.x, po wykonaniu kopii zapasowej wgraj pierwszy publiczny ZIP ręcznie. WordPress zaproponuje zastąpienie obecnej wersji, jeśli wtyczka jest w katalogu `rebroker_plugin`. Kolejne aktualizacje aktywnej wtyczki pojawią się w panelu. Możesz włączyć ich automatyczną instalację. [Szczegóły w sekcji „Aktualizacje”](readme.txt).
+Jeśli przechodzisz z katalogu `rebroker_plugin` na `rebroker`, najpierw wstrzymaj import i wykonaj kopię bazy oraz plików. Na kopii testowej wyłącz starą wtyczkę, zainstaluj nową i włącz ją. Nie uruchamiaj obu kopii jednocześnie. Sprawdź oferty, zdjęcia, adresy, role, ustawienia oraz ponowną synchronizację. Usuń nieaktywną kopię dopiero po weryfikacji. Jeśli poprzednia wersja miała włączone automatyczne aktualizacje, sprawdź to ustawienie dla nowego katalogu.
+
+Po przyjęciu wtyczki do katalogu instalacje i aktualizacje będą obsługiwane przez WordPress.org. Automatyczne aktualizacje będzie można włączyć na liście wtyczek.
 
 Sprawdź wersję PHP w **Narzędzia → Stan witryny → Informacje → Serwer**. [WordPress obsługuje PHP 8.4 od wersji 6.7, a PHP 8.5 od wersji 6.9](https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/). Jeśli korzystasz ze starszego PHP, najpierw sprawdź zgodność WordPressa, motywu i pozostałych wtyczek. Po zmianie PHP na hostingu sprawdź działanie witryny, a następnie zaktualizuj Rebroker.
 
-Po aktualizacji na kopii strony przypisz osobnemu kontu do synchronizacji rolę **Integrator Rebroker**. Sprawdź import agenta, oferty ze zdjęciem i ponowną synchronizację. Administrator i redaktor otrzymują uprawnienia do obu typów wpisów. Jeżeli używasz własnych ról, nadaj im [uprawnienia Rebroker](readme.txt) przed wznowieniem importu. Same prawa do wpisów lub stron już nie wystarczą.
+Po aktualizacji na kopii strony przypisz osobnemu kontu do synchronizacji rolę **Integrator Rebroker**. Sprawdź import agenta, oferty ze zdjęciem i ponowną synchronizację. Administrator i redaktor otrzymują uprawnienia do obu typów wpisów. Jeżeli używasz własnych ról, nadaj im [uprawnienia Rebroker](DOKUMENTACJA.md) przed wznowieniem importu. Same prawa do wpisów lub stron już nie wystarczą.
 
 Wtyczka dodaje rolę przy aktywacji lub pierwszym uruchomieniu po aktualizacji. Nie tworzy użytkowników ani nie zmienia ich przypisania do ról. Odczyt przez `rebroker/v1` wymaga uwierzytelnienia. Publiczne strony opublikowanych wpisów są nadal dostępne.
 
-Sprawdź, czy integracja korzysta z dodatkowych pól spoza Rebroker. API pomija je przy odczycie i imporcie. Przy próbie zmiany pojedynczego niedozwolonego pola przez `/update-offer-meta` otrzymasz HTTP 400. Identyfikatory CRM przypisuj przez `/add-agent` i `/add-offer`. [Instrukcja API](readme.txt) opisuje zakres pól oraz reguły zapisu i filtrowania.
+Sprawdź, czy integracja korzysta z dodatkowych pól spoza Rebroker. API pomija je przy odczycie i imporcie. Przy próbie zmiany pojedynczego niedozwolonego pola przez `/update-offer-meta` otrzymasz HTTP 400. Identyfikatory CRM przypisuj przez `/add-agent` i `/add-offer`. [Instrukcja API](DOKUMENTACJA.md) opisuje zakres pól oraz reguły zapisu i filtrowania.
 
 Jeżeli własny kod odczytuje pola po imporcie z CRM, użyj akcji `wp_after_insert_post`. W przypadku nowego wpisu podczas `save_post` dostępny jest już identyfikator z CRM. Pozostałe pola wtyczka zapisuje po sprawdzeniu uprawnień do utworzonego wpisu.
 
@@ -47,7 +45,8 @@ Jeśli CRM ponownie wyśle dane wpisu z kosza o tym samym identyfikatorze, Rebro
 Wtyczka rejestruje typy wpisów `oferta` i `agent`. Przykładowo cenę pobierzesz przez `get_post_meta( $post_id, 'price', true )`. Własne pola zapisuj pod innymi nazwami niż pola importu.
 
 - [Pola ofert](includes/PostTypes/Config/OfferMetaFields.php) i [pola agentów](includes/PostTypes/Config/AgentMetaFields.php)
-- [Konfiguracja API, uprawnienia, prywatność i historia zmian](readme.txt)
+- [Konfiguracja API, uprawnienia i prywatność](DOKUMENTACJA.md)
+- [Opis katalogowy i historia zmian](readme.txt)
 - [Rozwój, testy i wydawanie wersji](CONTRIBUTING.md)
 - [Prywatne zgłaszanie problemów z bezpieczeństwem](SECURITY.md)
 
