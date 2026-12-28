@@ -30,8 +30,8 @@ Agencje interaktywne i programiści mogą tworzyć własne szablony dla typów w
 
 # Instalacja
 
-1. Zainstaluj Rebroker z katalogu wtyczek lub prześlij pełną paczkę rebroker.zip w sekcji Wtyczki → Dodaj wtyczkę.
-2. Włącz wtyczkę. Przed przejściem ze starszej, samodzielnej wersji zrób kopię plików i bazy danych oraz wyłącz poprzednią kopię.
+1. W panelu WordPressa wybierz Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer i wskaż plik rebroker.zip.
+2. Zainstaluj i włącz wtyczkę.
 3. Dodaj agenta w sekcji Rebroker → Agenci, a następnie ofertę w sekcji Rebroker → Oferty.
 4. Przed importem lub usuwaniem ofert sprawdź opcje w sekcji Rebroker → Ustawienia.
 

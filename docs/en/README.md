@@ -12,6 +12,12 @@
 
 The editor follows the WordPress user language. Choose Polish or English under **Users → Profile** if the language is installed. Changing the language leaves stored CRM values unchanged.
 
+## Known limitations in 2.2.0
+
+- If listing or agent pages return a 404 after activation, open **Settings → Permalinks** and save without changing the format. Include the trailing slash if your permalink format uses one.
+- The plugin can limit other archives, including categories, tags and authors, to nine posts per page.
+- Validate email addresses and numeric prices before sending them through the REST API. The plugin may accept invalid values.
+
 ## CRM exports
 
 Manual publishing and the [REST API](api.md) are free. Use your own integration or order automatic imports from Afisz Media. The service is billed annually by active listing count, either to the client commissioning the site or to the developer building it. [Pricing](https://rebroker.pl/cennik/) · [Request setup](https://rebroker.pl/kontakt/)

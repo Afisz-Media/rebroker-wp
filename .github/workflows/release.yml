@@ -1,4 +1,4 @@
-name: Rebroker – WordPress.org
+name: Rebroker – GitHub i WordPress.org
 
 on:
   workflow_dispatch: # Tylko próba, bez sekretów i zapisu do SVN.
@@ -42,16 +42,6 @@ jobs:
             exit 1
           fi
 
-      - name: Sprawdź zgodę na publikowanie w przyznanym katalogu
-        if: github.event_name == 'push'
-        env:
-          ENABLED_SLUG: ${{ vars.WP_ORG_PUBLISH }}
-        run: |
-          if [[ "$ENABLED_SLUG" != rebroker ]]; then
-            echo "::error::Publikacja wyłączona. Potwierdź dostęp do SVN i wykonaj próbę przed ustawieniem WP_ORG_PUBLISH."
-            exit 1
-          fi
-
   quality:
     needs: verify-tag
     uses: ./.github/workflows/quality.yml
@@ -92,9 +82,40 @@ jobs:
           SVN_USERNAME: dry-run
           SVN_PASSWORD: dry-run
 
-  deploy:
-    needs: [verify-tag, quality]
+  github-release:
+    needs: quality
     if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - *download
+      - *unpack
+      - *check-release-tag
+      - name: Opublikuj sprawdzoną paczkę na GitHubie
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          docs="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs"
+          {
+            echo 'Download **rebroker.zip** below and install it via **Plugins → Add New → Upload Plugin**. The source archives omit required libraries.'
+            echo
+            echo "[User guide and known limitations]($docs/en/README.md) · [Instrukcja i znane ograniczenia]($docs/pl/README.md)"
+            echo
+            awk -v heading="= $VERSION =" '
+              $0 == heading { found = 1; next }
+              found && /^=/ { exit }
+              found { print }
+            ' rebroker/readme.txt
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" rebroker.zip --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --latest --title "Rebroker $VERSION" --notes-file notes.md
+
+  deploy:
+    needs: [github-release, quality]
+    if: github.event_name == 'push' && vars.WP_ORG_PUBLISH == 'rebroker'
     environment: wordpress-production
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -110,18 +131,3 @@ jobs:
           SLUG: rebroker
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-
-  history:
-    needs: deploy
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      - name: Odnotuj przekazanie wersji do SVN
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
-            --title "Rebroker $GITHUB_REF_NAME" --generate-notes --latest=false \
-            --notes 'Wersja przekazana do SVN. Po zatwierdzeniu będzie dostępna w katalogu https://wordpress.org/plugins/rebroker/. Archiwa źródeł GitHub nie zawierają bibliotek produkcyjnych.'
