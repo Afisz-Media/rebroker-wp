@@ -10,7 +10,7 @@ Podaj wersje wtyczki, WordPressa i PHP, oczekiwane zachowanie, zaobserwowany sku
 
 ## Aktualizacje
 
-Zgłoszenia sprawdzamy dla najnowszego stabilnego wydania. Poprawki publikujemy w nowych wersjach. Od wersji 2.2.0 wydania są przygotowywane dla WordPress.org. Do czasu publikacji w katalogu korzystaj ze sprawdzonej paczki testowej zgodnie z [instrukcją](README.pl.md). Historyczne wydanie GitHub 2.1.0 wymaga ręcznego przejścia na nowy katalog.
+Zgłoszenia sprawdzamy dla najnowszego stabilnego wydania. Poprawki publikujemy w nowych wersjach. Pobierz plik `rebroker.zip` z [GitHub Releases](https://github.com/Afisz-Media/rebroker-wp/releases/latest). Przy aktualizacji z wersji 2.1.0 skorzystaj z [instrukcji migracji](docs/pl/README.md#migracja).
 
 ## Konfiguracja
 

@@ -12,6 +12,12 @@
 
 Język panelu zależy od języka użytkownika WordPressa. W **Użytkownicy → Profil** wybierz polski lub angielski, jeśli język jest zainstalowany. Zmiana języka nie zmienia wartości zapisanych z CRM.
 
+## Znane ograniczenia wersji 2.2.0
+
+- Jeśli po aktywacji strony ofert lub agentów zwracają błąd 404, otwórz **Ustawienia → Bezpośrednie odnośniki** i zapisz zmiany bez zmiany formatu. Używaj adresów z końcowym ukośnikiem, jeśli wymaga go wybrany format.
+- Wtyczka może ograniczać do dziewięciu liczbę wpisów na stronie również w archiwach kategorii, tagów i autorów.
+- Przed wysłaniem danych przez REST API sprawdź format adresów e-mail i upewnij się, że ceny są liczbami. Wtyczka może przyjąć nieprawidłowe wartości.
+
 ## Eksport z CRM
 
 Ręczne dodawanie ofert i [REST API](api.md) są bezpłatne. Możesz podłączyć własną integrację albo zamówić automatyczny import w Afisz Media. Opłata roczna zależy od liczby aktywnych ofert. Możemy rozliczać się z zamawiającym stronę lub z jej wykonawcą. [Cennik](https://rebroker.pl/cennik/) · [Zamów konfigurację](https://rebroker.pl/kontakt/)

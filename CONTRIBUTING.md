@@ -72,24 +72,24 @@ The `.wordpress-org/` directory contains separate SVN assets, including icons, b
 
 1. Review the Plugin Check report and version. Sign in as the owner with 2FA enabled and submit only `rebroker.zip` via the [WordPress.org form](https://wordpress.org/plugins/developers/add/). Check the requested slug `rebroker`.
 2. After approval, verify the assigned SVN address. If the slug differs, stop deployment and adjust the ZIP directory, text domain, workflow, documentation and tests. Leave `WP_ORG_PUBLISH` unset.
-3. On `main`, select **Actions → Rebroker – WordPress.org → Run workflow**. The manual run only previews changes against public SVN without credentials. Check that `trunk/` and `tags/2.2.0/` include the libraries and `assets/` contains only directory images.
+3. On `main`, select **Actions → Rebroker – GitHub i WordPress.org → Run workflow**. The manual run only previews changes against public SVN without credentials. Check that `trunk/` and `tags/2.2.0/` include the libraries and `assets/` contains only directory images.
 4. Enable [release confirmation](https://developer.wordpress.org/plugins/wordpress-org/release-confirmation-emails/) when available. Ensure the owner receives the messages.
 5. Generate a [dedicated SVN password](https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password). Add `SVN_USERNAME` (case-sensitive) and `SVN_PASSWORD` (SVN password only) as secrets under **Settings → Environments → wordpress-production** in GitHub. Keep them out of source, chat and logs. The environment allows only `v*` tags.
-6. Only after checking the preview, set `WP_ORG_PUBLISH` to `rebroker` under **Settings → Secrets and variables → Actions → Variables**. Follow the release steps below.
+6. Only after checking the preview, set `WP_ORG_PUBLISH` to `rebroker` under **Settings → Secrets and variables → Actions → Variables**. This enables SVN uploads for future release tags. If a version is already on GitHub, use a new version number for the next release.
 7. Once the first ZIP is downloadable on WordPress.org, set `WP_ORG_LIVE` to `true`. This changes Plugin Check to update mode and replaces the 2.1.0 migration fixture with the latest stable directory release. Update both README installation links.
 
 ## Release
 
 1. In a pull request, align the header and `REBROKER_VERSION` in `rebroker.php` with the Stable tag and changelog heading in `readme.txt`. Verify requirements and Tested up to. Merge after checks pass.
-2. On a clean `main`, run `git pull --ff-only origin main`, check the commit and the quality run. Wait for directory access before tagging. Replace the sample version with the approved version.
+2. On a clean `main`, run `git pull --ff-only origin main`, check the commit and the quality run. Replace the sample version with the approved version.
 
    ```bash
    git tag v2.2.0
    git push origin refs/tags/v2.2.0
    ```
 
-3. Watch the [release workflow](.github/workflows/release.yml). Keep `main` unchanged until it finishes. It checks the tag against `main` before testing and again before deployment. The 10up action sends the tested ZIP contents and separate images to SVN. GitHub Releases records the SVN handoff without a duplicate update package.
-4. Check the version in SVN and confirm the release through WordPress.org when prompted. Verify the listing and download. Test installation, upgrade, API access and imports on staging.
-5. After a partial failure, inspect SVN tags and confirmation status before retrying. Never overwrite published tags. Ship fixes with a new number. Unset `WP_ORG_PUBLISH` to suspend deployments.
+3. Watch the [release workflow](.github/workflows/release.yml). Keep `main` unchanged until it finishes. After testing and rechecking the tag against `main`, the workflow publishes the tested `rebroker.zip` as the latest GitHub release. Check the [download link](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip).
+4. Only when `WP_ORG_PUBLISH=rebroker` is set, the next job sends the contents of the same ZIP and separate artwork to SVN. Check the version and confirm the release through WordPress.org. Test installation, upgrade, API access and imports on staging.
+5. After a partial failure, check both channels and rerun only failed jobs. Never overwrite published tags or files. Ship fixes with a new number. Unsetting `WP_ORG_PUBLISH` suspends only SVN deployments.
 
 Pin actions to full commit hashes. Review upstream changes and update both references to the 10up action together. Test jobs do not need SVN secrets.

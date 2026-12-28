@@ -10,7 +10,7 @@ Include the plugin, WordPress and PHP versions, expected behavior, observed impa
 
 ## Updates
 
-We investigate reports against the latest stable version and distribute fixes in new releases. Starting with 2.2.0 we are preparing releases for WordPress.org. Until the plugin is listed, use a verified [test build](README.md#installation). The old GitHub release 2.1.0 requires a manual [folder migration](docs/en/README.md#migration).
+We investigate reports against the latest stable version and distribute fixes in new releases. Download `rebroker.zip` from [GitHub Releases](https://github.com/Afisz-Media/rebroker-wp/releases/latest). When upgrading from 2.1.0, follow the [migration guide](docs/en/README.md#migration).
 
 ## Configuration
 

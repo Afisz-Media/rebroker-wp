@@ -38,8 +38,8 @@ Web agencies and developers can build custom templates for the `oferta` and `age
 
 == Installation ==
 
-1. Install Rebroker from the plugin directory or upload the complete rebroker.zip file under Plugins > Add New.
-2. Activate the plugin. If migrating from an older standalone copy, back up your files and database and deactivate that copy first.
+1. In WordPress, open Plugins > Add New > Upload Plugin and select rebroker.zip.
+2. Install and activate Rebroker.
 3. Open Rebroker > Agents to create an agent. Open Rebroker > Listings to add a property.
 4. Review the deletion settings under Rebroker > Settings before importing or removing listings.
 
