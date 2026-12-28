@@ -5,6 +5,7 @@ namespace Rebroker\PostTypes;
 
 use Rebroker\PostTypes\Config\AgentMetaFields;
 use Rebroker\PostTypes\Renderer\MetaBoxRenderer;
+use Rebroker\PostTypes\Renderer\MetaColumn;
 use Rebroker\PostTypes\Sanitizer\MetaFieldSanitizer;
 
 use function register_extended_post_type;
@@ -92,14 +93,8 @@ class AgentPostType
                     'featured_image' => 'thumbnail',
                     'width' => 60,
                 ],
-                'agent_phone' => [
-                    'title' => __('Phone', 'rebroker'),
-                    'meta_key' => 'phone',
-                ],
-                'agent_email' => [
-                    'title' => __('Email', 'rebroker'),
-                    'meta_key' => 'email',
-                ],
+                'agent_phone' => MetaColumn::sortable(__('Phone', 'rebroker'), 'phone'),
+                'agent_email' => MetaColumn::sortable(__('Email', 'rebroker'), 'email'),
             ],
         ], [
             'singular' => __('Agent', 'rebroker'),

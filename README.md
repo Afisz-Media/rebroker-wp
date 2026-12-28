@@ -17,7 +17,7 @@ Publish real estate listings, photos and agent profiles on your own WordPress si
 
 ## Installation
 
-Requires WordPress 6.0+ and PHP 8.4+. Use a current WordPress release [compatible with your PHP version](https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/).
+Rebroker 2.2.1 requires WordPress 6.0+ and PHP 8.0+. The 2.2.0 ZIP requires PHP 8.4+. We recommend a supported PHP release (8.3 or later) and a current WordPress release [compatible with your PHP version](https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/).
 
 1. [Download rebroker.zip](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip). This package includes all required libraries. **Code → Download ZIP** contains only the source code.
 2. In WordPress, go to **Plugins → Add New → Upload Plugin**. Select the ZIP, install the plugin and activate it.

@@ -69,20 +69,25 @@ final class ImportedImages
             return [];
         }
 
-        // WordPress and other importers also set _source_url. It cannot prove ownership.
-        $meta = [['key' => self::OWNER_META, 'value' => (string) $postId]];
-        if ($url !== null) {
-            $meta[] = ['key' => '_source_url', 'value' => $url];
-        }
         $ids = get_posts([
             'post_type' => 'attachment',
             'post_status' => 'inherit',
             'post_parent' => $postId,
             'post_mime_type' => 'image',
-            'meta_query' => $meta,
             'posts_per_page' => -1,
             'fields' => 'ids',
         ]);
+        if (!$ids) {
+            return [];
+        }
+
+        // Limit the lookup by parent first. A source URL alone cannot prove ownership.
+        // Match paths exactly even when the database collation ignores case.
+        update_meta_cache('post', $ids);
+        $ids = array_filter($ids, static fn($id) =>
+            get_post_meta($id, self::OWNER_META, true) === (string) $postId
+            && ($url === null || get_post_meta($id, '_source_url', true) === $url)
+        );
         if (!$ids) {
             return [];
         }

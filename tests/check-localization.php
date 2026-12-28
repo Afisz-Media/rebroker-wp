@@ -24,6 +24,10 @@ foreach (['en_US' => 'Listings', 'pl_PL' => 'Oferty'] as $locale => $label) {
     $filter = static fn() => $locale;
     add_filter('pre_determine_locale', $filter);
     unload_textdomain('rebroker', true);
+    if (version_compare($GLOBALS['wp_version'], '6.1', '<')) {
+        // WP 6.0 has no reloadable flag on unload_textdomain().
+        load_plugin_textdomain('rebroker', false, 'rebroker/languages');
+    }
     $fields = OfferMetaFields::getFields()['basic_info'];
     ob_start();
     (new Rebroker\Admin\RebrokerPage())->render();

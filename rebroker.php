@@ -6,8 +6,8 @@
  * Author URI:      https://afiszmedia.pl
  * Text Domain:     rebroker
  * Domain Path:     /languages
- * Version:         2.2.0
- * Requires PHP:    8.4
+ * Version:         2.2.1
+ * Requires PHP:    8.0
  * Requires at least: 6.0
  * License:         GPL v2 or later
  * License URI:     https://www.gnu.org/licenses/gpl-2.0.html
@@ -21,11 +21,11 @@ if (!defined('ABSPATH')) {
 }
 
 // A manual upload or a PHP downgrade can bypass WordPress's compatibility check.
-$rebrokerPhpTooOld = PHP_VERSION_ID < 80400;
+$rebrokerPhpTooOld = PHP_VERSION_ID < 80000;
 if ($rebrokerPhpTooOld || defined('REBROKER_PLUGIN_FILE') || !is_readable(__DIR__ . '/vendor/autoload.php')) {
     $rebrokerNotice = static function () use ($rebrokerPhpTooOld): string {
         if ($rebrokerPhpTooOld) {
-            return '<p>' . esc_html__('Rebroker requires PHP 8.4 or later. Change the PHP version in your hosting panel to activate the plugin.', 'rebroker') . '</p>';
+            return '<p>' . esc_html__('Rebroker requires PHP 8.0 or later. Change the PHP version in your hosting panel to activate the plugin.', 'rebroker') . '</p>';
         }
 
         if (defined('REBROKER_PLUGIN_FILE')) {
@@ -52,7 +52,7 @@ if ($rebrokerPhpTooOld || defined('REBROKER_PLUGIN_FILE') || !is_readable(__DIR_
 }
 unset($rebrokerPhpTooOld);
 
-define('REBROKER_VERSION', '2.2.0');
+define('REBROKER_VERSION', '2.2.1');
 define('REBROKER_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('REBROKER_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('REBROKER_PLUGIN_FILE', __FILE__);

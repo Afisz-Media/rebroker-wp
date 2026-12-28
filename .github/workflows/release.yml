@@ -102,7 +102,7 @@ jobs:
           {
             echo 'Download **rebroker.zip** below and install it via **Plugins → Add New → Upload Plugin**. The source archives omit required libraries.'
             echo
-            echo "[User guide and known limitations]($docs/en/README.md) · [Instrukcja i znane ograniczenia]($docs/pl/README.md)"
+            echo "[User guide]($docs/en/README.md) · [Instrukcja]($docs/pl/README.md)"
             echo
             awk -v heading="= $VERSION =" '
               $0 == heading { found = 1; next }

@@ -56,6 +56,8 @@ if ($args[0] === 'before') {
 [$agent, $offer, $integrator, $before] = get_option('rebroker_test_migration');
 $check(REBROKER_VERSION === getenv('EXPECTED_VERSION'), 'Po migracji działa inna wersja.');
 $check($before === $snapshot($agent, $offer), 'Migracja zmieniła dane, ustawienia, zdjęcie albo adresy.');
+$check(url_to_postid(get_permalink($offer)) === $offer && url_to_postid(get_permalink($agent)) === $agent,
+    'Po migracji oferta lub agent nie są dostępne pod wcześniejszymi adresami.');
 wp_set_current_user($integrator);
 $check(current_user_can('edit_post', $offer) && current_user_can('edit_post', $agent)
     && !current_user_can('manage_options'), 'Zmienione uprawnienia integratora.');

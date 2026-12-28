@@ -47,7 +47,7 @@ files=(
     includes/API/{Base,Agents,Offers,Media}Controller.php
     includes/PostTypes/{Agent,Offer}PostType.php includes/PostTypes/SavesMetaFields.php
     includes/PostTypes/Config/{Agent,Offer}MetaFields.php
-    includes/PostTypes/Renderer/MetaBoxRenderer.php
+    includes/PostTypes/Renderer/{MetaBoxRenderer,MetaColumn}.php
     includes/PostTypes/Sanitizer/MetaFieldSanitizer.php
 )
 for file in "${files[@]}" composer.json composer.lock; do

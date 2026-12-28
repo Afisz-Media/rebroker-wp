@@ -121,6 +121,11 @@ class AgentsController extends BaseController {
     }
 
     public function create_item($request) {
+        $error = $this->validateMetaFields($request['meta']);
+        if ($error) {
+            return $error;
+        }
+
         $title = sanitize_text_field($request['title']);
         $content = wp_kses_post($request['content']);
         $meta_keys = !empty($request['meta']) && is_array($request['meta'])
@@ -163,6 +168,11 @@ class AgentsController extends BaseController {
     }
 
     public function update_item($request) {
+        $error = $this->validateMetaFields($request['meta']);
+        if ($error) {
+            return $error;
+        }
+
         $agent_id = (int) $request['id'];
         $meta_keys = !empty($request['meta']) && is_array($request['meta'])
             ? array_keys($request['meta'])
@@ -261,6 +271,11 @@ class AgentsController extends BaseController {
         }
     }
 
+    public function findPublishedAgent(string $id): int|\WP_Error
+    {
+        return $this->findByImportId($id, publishedOnly: true);
+    }
+
     private function findAgentForImport(string $id, ?string $fullName): int|\WP_Error
     {
         $match = $this->findByImportId($id);
@@ -301,6 +316,10 @@ class AgentsController extends BaseController {
         $id = $agent['idAgent'] ?? null;
         if ((!is_int($id) && !is_string($id)) || trim((string) $id) === '') {
             return new \WP_Error('insert_failed', 'Missing required idAgent field', ['status' => 400]);
+        }
+        $error = $this->validateMetaFields($agent);
+        if ($error) {
+            return $error;
         }
         $agent['idAgent'] = trim((string) $id);
         $name = is_string($agent['name'] ?? null) ? trim($agent['name']) : '';

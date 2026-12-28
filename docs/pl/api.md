@@ -79,7 +79,9 @@ Listę agentów możesz filtrować po udostępnionych polach, np. `GET /agents?m
 
 Import przez `/add-agent` i `/add-offer` oraz zapis obiektu `meta` przez `/agents` i `/offers` pomijają nieznane pola, pola innego typu wpisu oraz pola chronione. Pozostałe dane są zapisywane zgodnie z uprawnieniami konta. Przy imporcie wtyczka łączy elementy tablicy w jeden tekst, rozdzielając je znakiem `|`. Wartości pominiętych pól pozostają bez zmian. Sukces importu nie gwarantuje zapisania dodatkowych pól z CRM.
 
-Identyfikator agenta z CRM (`idAgent` w profilu) ustawia tylko `/add-agent`, a identyfikator oferty (`details.id`) ustawia tylko `/add-offer`. Jeśli nie można przypisać wymaganego identyfikatora, import zwraca HTTP 403. W ofercie `idAgent` oznacza powiązanie z agentem. Przy imporcie wtyczka przelicza ID agenta z CRM na ID jego profilu w WordPressie.
+Od wersji 2.2.1 pola `price`, `pricePM` i `rent` przyjmują skończone liczby lub ich zapis tekstowy. Ułamki zapisuj z kropką. Zero jest prawidłową wartością. W polu `email` agenta podaj poprawny adres e-mail. Aby wyczyścić pole, wyślij pusty ciąg znaków. Błędna wartość powoduje zwrot HTTP 400 przed zmianą wpisu lub jego zdjęć.
+
+Identyfikator agenta z CRM (`idAgent` w profilu) ustawia tylko `/add-agent`, a identyfikator oferty (`details.id`) ustawia tylko `/add-offer`. Jeśli nie można przypisać wymaganego identyfikatora, import zwraca HTTP 403. W ofercie `idAgent` oznacza powiązanie z agentem. Przy imporcie wtyczka przelicza ID agenta z CRM na ID jego profilu w WordPressie. Przy przypisywaniu oferty sprawdza tylko opublikowane profile i rozróżnia wielkość liter w ID. Kilka opublikowanych profili o tym samym ID powoduje zwrot HTTP 409.
 
 Przy aktualizacji pojedynczego pola przez `POST /update-offer-meta` podaj dokładną nazwę pola z zachowaniem wielkości liter. Niedozwolona nazwa zwraca HTTP 400, a brak uprawnienia do edycji dozwolonego pola zwraca HTTP 403.
 

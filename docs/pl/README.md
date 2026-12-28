@@ -12,11 +12,7 @@
 
 Język panelu zależy od języka użytkownika WordPressa. W **Użytkownicy → Profil** wybierz polski lub angielski, jeśli język jest zainstalowany. Zmiana języka nie zmienia wartości zapisanych z CRM.
 
-## Znane ograniczenia wersji 2.2.0
-
-- Jeśli po aktywacji strony ofert lub agentów zwracają błąd 404, otwórz **Ustawienia → Bezpośrednie odnośniki** i zapisz zmiany bez zmiany formatu. Używaj adresów z końcowym ukośnikiem, jeśli wymaga go wybrany format.
-- Wtyczka może ograniczać do dziewięciu liczbę wpisów na stronie również w archiwach kategorii, tagów i autorów.
-- Przed wysłaniem danych przez REST API sprawdź format adresów e-mail i upewnij się, że ceny są liczbami. Wtyczka może przyjąć nieprawidłowe wartości.
+Od wersji 2.2.1 Rebroker odświeża bezpośrednie odnośniki po aktywacji i aktualizacji z poprzednich wersji. Limit dziewięciu wpisów na stronę dotyczy tylko głównego archiwum agentów. Pozostałe archiwa zachowują własne ustawienia.
 
 ## Eksport z CRM
 

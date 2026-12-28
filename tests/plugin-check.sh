@@ -18,7 +18,7 @@ php -r '
         $raw = "[]";
     }
     $results = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
-    if (!is_array($results) || !array_is_list($results)) {
+    if (!is_array($results) || array_values($results) !== $results) {
         throw new RuntimeException("Niepoprawny raport Plugin Check");
     }
     $errors = 0;

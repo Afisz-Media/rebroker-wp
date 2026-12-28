@@ -21,6 +21,9 @@ use function in_array;
 
 final class Plugin
 {
+    private const REWRITE_VERSION = '1';
+    private const REWRITE_OPTION = 'rebroker_rewrite_version';
+
     public function boot(): void
     {
         // Core registers the bundled language directory automatically from WordPress 6.8.
@@ -46,8 +49,10 @@ final class Plugin
         add_action('before_delete_post', [ImportedImages::class, 'deleteForPost']);
         add_action('init', [$this, 'rebroker_register_taxonomies']);
 
-        add_filter('pre_get_posts', [$this, 'rebroker_oferta_search_query']);
-        add_filter('pre_get_posts', [$this, 'num_posts_archive_agents']);
+        // On activation WordPress may have already fired init. Wait for the next full registration.
+        add_action('wp_loaded', [$this, 'refreshPermalinks'], 20);
+        add_action('pre_get_posts', [$this, 'rebroker_oferta_search_query']);
+        add_action('pre_get_posts', [$this, 'num_posts_archive_agents']);
         add_filter('wpseo_breadcrumb_links', function ($links) {
 
             if ((get_post_type() == 'oferta')) {
@@ -82,21 +87,6 @@ final class Plugin
 
             return $links;
         });
-
-        add_filter('redirect_canonical', static function ($redirect_url, $requested_url) {
-            if (!in_array(get_post_type(), ['oferta', 'agent'], true)) {
-                return $redirect_url;
-            }
-
-            if ($redirect_url !== $requested_url) {
-                global $wp_query;
-                $wp_query->set_404();
-                status_header(404);
-                nocache_headers();
-            }
-
-            return false;
-        }, 10, 2);
 
         register_activation_hook(\REBROKER_PLUGIN_FILE, [$this, 'activate']);
         register_deactivation_hook(\REBROKER_PLUGIN_FILE, [$this, 'deactivate']);
@@ -162,7 +152,7 @@ final class Plugin
 
     public function num_posts_archive_agents($query)
     {
-        if (!is_admin() && $query->is_archive('agent') && $query->is_main_query()) {
+        if (!is_admin() && $query->is_post_type_archive('agent') && $query->is_main_query()) {
             $query->set('posts_per_page', 9);
         }
         return $query;
@@ -171,11 +161,21 @@ final class Plugin
     public function activate(): void
     {
         Capabilities::install();
-        flush_rewrite_rules();
+        delete_option(self::REWRITE_OPTION);
+    }
+
+    public function refreshPermalinks(): void
+    {
+        if (get_option(self::REWRITE_OPTION) !== self::REWRITE_VERSION) {
+            flush_rewrite_rules(false);
+            update_option(self::REWRITE_OPTION, self::REWRITE_VERSION);
+        }
     }
 
     public function deactivate(): void
     {
-        flush_rewrite_rules();
+        // Core regenerates the rules on the next request, after our post types are gone.
+        delete_option(self::REWRITE_OPTION);
+        delete_option('rewrite_rules');
     }
 }

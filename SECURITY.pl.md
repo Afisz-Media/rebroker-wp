@@ -16,4 +16,4 @@ Zgłoszenia sprawdzamy dla najnowszego stabilnego wydania. Poprawki publikujemy 
 
 - Do importu użyj HTTPS, osobnego użytkownika z rolą Integrator Rebroker i osobnego hasła aplikacji. Po zakończeniu współpracy unieważnij to hasło.
 - Przed aktualizacją wykonaj kopię bazy i plików. Sprawdź na kopii strony, które dane i zdjęcia są publiczne i jakie skutki ma wycofanie oferty w CRM.
-- Diagnostyka API jest domyślnie wyłączona. Jeśli włączysz `REBROKER_DEBUG` na czas testu, zabezpiecz logi przed publicznym odczytem i wyłącz diagnostykę po zakończeniu.
+- Diagnostyka API jest domyślnie wyłączona. Od wersji 2.2.1 ustawienie `REBROKER_DEBUG` na `true` włącza akcję `rebroker_api_log`. Aby zapisywać zdarzenia, podłącz własną funkcję do tej akcji. Zabezpiecz logi przed publicznym odczytem i wyłącz diagnostykę po teście.

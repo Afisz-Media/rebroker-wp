@@ -54,7 +54,9 @@ Szczegóły uwag dla wybranego pliku wyświetlisz np. poleceniem `vendor/bin/php
 
 GitHub Actions uruchamia [kontrolę jakości](.github/workflows/quality.yml) dla pull requestów, zmian na `main` oraz przed budową wydania. Możesz ją też uruchomić ręcznie. Sprawdza składnię wszystkich plików PHP w Git i wykonuje powyższe kontrole. Uwagi dotyczące stylu nie zatrzymują wydania. Błędy narzędzi, audytu, składni i obowiązkowych reguł zatrzymują proces.
 
-Każdy przebieg buduje ZIP dwa razy i sprawdza jego sumę, instalację i aktywację w jednorazowym WordPressie z MySQL. Błędy Plugin Check zatrzymują proces. Ostrzeżenia są widoczne w logu i w pliku `plugin-check.json` udanego przebiegu. Obejrzyj zwłaszcza nowe ostrzeżenia. Sprawdzaj czas importu dla dużych katalogów. Zapytanie o użycie miniatur przez inne wpisy wymaga świeżych danych przed usunięciem zdjęć. Wbudowany filtr `the_content` zachowuje nazwę WordPressa, a dziennik API działa tylko po włączeniu `REBROKER_DEBUG`.
+Kod wtyczki musi działać na PHP 8.0. Narzędzia deweloperskie w CI działają na PHP 8.4. Każdy przebieg buduje ZIP dwa razy, porównuje sumy kontrolne i testuje tę samą paczkę na każdej wersji PHP od 8.0 do 8.6 w jednorazowym WordPressie z MySQL. Zadanie dla PHP 8.4 uruchamia też Plugin Check i do pierwszego wydania w katalogu sprawdza migracje z 2.1.0 i 2.2.0. Wymagana kontrola `quality` zależy od powodzenia wszystkich tych zadań.
+
+Błędy Plugin Check zatrzymują proces. Ostrzeżenia są widoczne w logu i w pliku `plugin-check.json` udanego przebiegu. Obejrzyj zwłaszcza nowe ostrzeżenia. Sprawdzaj czas importu dla dużych katalogów. Zapytanie o użycie miniatur przez inne wpisy wymaga świeżych danych przed usunięciem zdjęć. Wbudowany filtr `the_content` zachowuje nazwę WordPressa. Po włączeniu `REBROKER_DEBUG` funkcja podłączona do akcji `rebroker_api_log` otrzymuje komunikat i przefiltrowany kontekst. Wtyczka nie zapisuje ich automatycznie w logu PHP.
 
 Skrypty testowe zapisują i usuwają dane. Uruchamiaj je tylko na jednorazowych instalacjach. Do PHPUnit ustaw `WP_TESTS_DIR` na bibliotekę testową WordPressa z osobną bazą i wykonaj `vendor/bin/phpunit`. Wersje ZIP-ów do testów i ich sumy SHA-256 weryfikuj przed zmianą w `tests/ci-install.sh`. W projekcie używamy WP-CLI z plikiem `plugin-check/cli.php`, co włącza również testy w trakcie działania wtyczki.
 
@@ -81,7 +83,7 @@ Katalog `.wordpress-org/` zawiera wyłącznie grafiki do SVN, w tym ikony i bane
 
 1. Sprawdź raport Plugin Check oraz wersję w paczce. Z konta właściciela z włączonym 2FA prześlij tylko `rebroker.zip` przez [formularz WordPress.org](https://wordpress.org/plugins/developers/add/). Sprawdź proponowany identyfikator `rebroker`.
 2. Po przyjęciu wtyczki potwierdź przydzielony adres SVN. Jeśli identyfikator jest inny, wstrzymaj wdrożenie i dopasuj katalog ZIP, domenę tłumaczeń, workflow, dokumentację i testy. Do tej chwili pozostaw zmienną `WP_ORG_PUBLISH` nieustawioną.
-3. Na `main` wybierz **Actions → Rebroker – GitHub i WordPress.org → Run workflow**. Ręczne uruchomienie wykonuje tylko próbę bez sekretów. Akcja pobiera publiczne SVN i pokazuje planowane zmiany. Sprawdź, czy `trunk/` i `tags/2.2.0/` zawierają pliki wtyczki z bibliotekami, a `assets/` tylko grafiki.
+3. Na `main` wybierz **Actions → Rebroker – GitHub i WordPress.org → Run workflow**. Ręczne uruchomienie wykonuje tylko próbę bez sekretów. Akcja pobiera publiczne SVN i pokazuje planowane zmiany. Sprawdź, czy `trunk/` i `tags/2.2.1/` zawierają pliki wtyczki z bibliotekami, a `assets/` tylko grafiki.
 4. Włącz [potwierdzanie wydań](https://developer.wordpress.org/plugins/wordpress-org/release-confirmation-emails/) w panelu WordPress.org, gdy opcja będzie dostępna. Zadbaj o odbiór wiadomości przez właściciela.
 5. W ustawieniach konta WordPress.org wygeneruj [osobne hasło SVN](https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password). W GitHub **Settings → Environments → wordpress-production** dodaj sekrety `SVN_USERNAME` (login z zachowaniem wielkości liter) i `SVN_PASSWORD` (wyłącznie hasło SVN). Nie wklejaj ich do kodu, rozmów ani logów. Środowisko dopuszcza tylko tagi `v*`.
 6. Dopiero po sprawdzeniu próby ustaw zmienną repozytorium `WP_ORG_PUBLISH` na `rebroker` w **Settings → Secrets and variables → Actions → Variables**. Ta zmienna włącza wysyłkę do SVN dla kolejnych tagów. Jeśli wersja jest już na GitHubie, przygotuj kolejne wydanie z nowym numerem.
@@ -93,8 +95,8 @@ Katalog `.wordpress-org/` zawiera wyłącznie grafiki do SVN, w tym ikony i bane
 2. Na czystym `main` wykonaj `git pull --ff-only origin main` i sprawdź commit oraz wynik **quality**. Zastąp przykładowy numer wersją gotową do publikacji.
 
    ```bash
-   git tag v2.2.0
-   git push origin refs/tags/v2.2.0
+   git tag v2.2.1
+   git push origin refs/tags/v2.2.1
    ```
 
 3. Obserwuj [przebieg wydania](.github/workflows/release.yml). Zachowaj `main` bez zmian do końca procesu. Po testach i ponownym porównaniu tagu z `main` GitHub Releases publikuje przetestowany plik `rebroker.zip` jako najnowsze wydanie. Sprawdź [przycisk pobierania](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip).

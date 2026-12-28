@@ -3,8 +3,8 @@ Contributors: michalmal
 Tags: real estate, property, listings, agents, crm
 Requires at least: 6.0
 Tested up to: 7.2
-Requires PHP: 8.4
-Stable tag: 2.2.0
+Requires PHP: 8.0
+Stable tag: 2.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,8 @@ EstiCRM, IMO, Agencja5000, MediaRent and LocumNet support integration via NOE v2
 Web agencies and developers can build custom templates for the `oferta` and `agent` post types. Use `get_post_meta()` to read fields such as `price`, `area`, `rooms` and `cityName`. Your theme controls the public layout. [API, fields and examples in English](https://github.com/Afisz-Media/rebroker-wp/tree/main/docs/en) | [Documentation in Polish](https://github.com/Afisz-Media/rebroker-wp/tree/main/docs/pl)
 
 == Installation ==
+
+Minimum PHP 8.0. We recommend a supported PHP release, version 8.3 or later, compatible with your WordPress version.
 
 1. In WordPress, open Plugins > Add New > Upload Plugin and select rebroker.zip.
 2. Install and activate Rebroker.
@@ -83,6 +85,14 @@ When an authorized integration requests an image import, your server fetches the
 2. Administrators can configure deletion separately for listings and agents.
 
 == Changelog ==
+
+= 2.2.1 =
+
+* Support PHP 8.0 and later. We recommend PHP 8.3 or newer.
+* Refresh listing and agent permalinks after activation and respect the site’s archive page size.
+* Validate prices and email addresses before saving changes through the REST API.
+* Reduce repeated work during imports and preserve shared images.
+* Route optional API diagnostics through the `rebroker_api_log` action.
 
 = 2.2.0 =
 

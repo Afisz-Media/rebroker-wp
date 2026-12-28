@@ -141,6 +141,48 @@ $check(get_post_meta($offerId, 'price', true) === '0', 'Zmieniono cenę pomimo b
 $request('update-offer-meta', $single + ['meta_key' => 'price'], 200, 'POST');
 $check(get_post_meta($offerId, 'price', true) === '199', 'Pojedynczy zapis nie zmienił ceny.');
 
+// Niepoprawny zapis nie może częściowo zmienić wpisu ani utworzyć kolejnego.
+foreach (['offers' => ['price' => 'nowa cena'], 'agents' => ['email' => 'brak adresu']] as $path => $invalid) {
+    $id = $ids[$path];
+    $before = $request("$path/$id");
+    $count = wp_count_posts($cases[$path][0])->publish;
+    $body = ['title' => 'Nie zapisuj', 'content' => 'Nowa treść', 'meta' => $invalid];
+    $request($path, $body, 400, 'POST');
+    $request("$path/$id", $body, 400, 'PUT');
+    $check($request("$path/$id") === $before, "Błędna aktualizacja zmieniła wpis $path.");
+    $check(wp_count_posts($cases[$path][0])->publish === $count, "Błędny zapis utworzył wpis $path.");
+}
+$check($request('offers/count')['count'] === (int) wp_count_posts('oferta')->publish, 'Niepoprawna liczba ofert.');
+$request('add-agent', ['email' => 'brak adresu', 'phone' => 'inny'] + $agent, 400, 'POST');
+$check(get_post_meta($ids['agents'], 'phone', true) === '789', 'Błędny e-mail zmienił telefon agenta.');
+$request('add-offer', ['map' => ['price' => '1e9999']] + $offer, 400, 'POST');
+$request('add-offer', ['pois' => 'błąd'] + $offer, 400, 'POST');
+foreach (['price' => 'nowa cena', 'rent' => false, 'pricePM' => ['1']] as $key => $value) {
+    $request('update-offer-meta', ['meta_key' => $key, 'meta_value' => $value] + $single, 400, 'POST');
+}
+$check(get_post_meta($offerId, 'price', true) === '199', 'Błędna cena zmieniła ofertę.');
+$request("offers/$offerId", ['meta' => ['pricePM' => '123.45', 'rent' => 0]], 200, 'PUT');
+$check(get_post_meta($offerId, 'pricePM', true) === '123.45' && get_post_meta($offerId, 'rent', true) === '0',
+    'Nie zapisano poprawnych kwot.');
+$request("offers/$offerId", ['meta' => ['pricePM' => '']], 200, 'PUT');
+$check(get_post_meta($offerId, 'pricePM', true) === '', 'Nie wyczyszczono pola ceny.');
+
+$duplicate = wp_insert_post([
+    'post_type' => 'agent', 'post_status' => 'publish', 'post_title' => 'Inny agent',
+    'meta_input' => ['idAgent' => 'A-6'],
+]);
+$request('add-offer', $offer, 409, 'POST');
+$check(get_post_meta($offerId, 'price', true) === '199', 'Niejednoznaczny agent zmienił ofertę.');
+wp_update_post(['ID' => $duplicate, 'post_status' => 'draft']);
+$withoutMatch = ['details' => ['id' => 'case-sensitive', 'idAgent' => 'a-6'] + $offer['details']];
+$unlinked = $request('add-offer', $withoutMatch, 200, 'POST')['post_id'];
+$check(!metadata_exists('post', $unlinked, 'idAgent'), 'Zignorowano wielkość liter w ID agenta.');
+$withoutMatch['details']['idAgent'] = 'A-6';
+$request('add-offer', $withoutMatch, 200, 'POST');
+$check((int) get_post_meta($unlinked, 'idAgent', true) === $ids['agents'], 'Szkic zakłócił przypisanie agenta.');
+wp_delete_post($unlinked, true);
+wp_delete_post($duplicate, true);
+
 add_filter('auth_post_meta_price_for_oferta', '__return_false');
 $request('update-offer-meta', ['post_id' => $offerId, 'meta_key' => 'price', 'meta_value' => '222'], 403, 'POST');
 $request("offers/$offerId", ['meta' => ['price' => '333']], 200, 'PUT');
@@ -159,6 +201,17 @@ $before = wp_count_posts('agent')->publish;
 $request('add-agent', ['idAgent' => 'A-7', 'name' => 'Nowy'], 403, 'POST');
 $check(wp_count_posts('agent')->publish === $before, 'Utworzono agenta mimo blokady ID.');
 remove_filter('is_protected_meta', $protect, 10);
+
+$events = [];
+add_action('rebroker_api_log', static function ($message, $context) use (&$events) {
+    $events[] = [$message, $context];
+}, 10, 2);
+$request('agents');
+$check(!$events, 'Diagnostyka powinna być domyślnie wyłączona.');
+define('REBROKER_DEBUG', true);
+$request("agents/{$ids['agents']}", ['title' => 'Prywatny test', 'meta' => ['email' => 'test@example.invalid']], 200, 'PUT');
+$check($events && !str_contains(wp_json_encode($events), 'example.invalid')
+    && !str_contains(wp_json_encode($events), 'Prywatny test'), 'Nieprawidłowa diagnostyka API.');
 
 wp_set_current_user(0);
 $request('agents', [], 401);

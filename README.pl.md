@@ -17,7 +17,7 @@ Publikuj oferty nieruchomości, zdjęcia i profile agentów na własnej stronie.
 
 ## Instalacja
 
-Wymagany jest WordPress 6.0+ i PHP 8.4+. Zalecamy aktualne wydanie WordPressa [zgodne z wersją PHP na hostingu](https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/).
+Rebroker 2.2.1 wymaga WordPressa 6.0+ i PHP 8.0+. Paczka 2.2.0 wymaga PHP 8.4+. Zalecamy wspieraną wersję PHP (8.3 lub nowszą) i aktualne wydanie WordPressa [zgodne z wersją PHP na hostingu](https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/).
 
 1. [Pobierz rebroker.zip](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip). Paczka zawiera wszystkie wymagane biblioteki. Opcja **Code → Download ZIP** pobiera same źródła.
 2. W panelu WordPressa wybierz **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**. Wskaż plik ZIP, zainstaluj wtyczkę i ją włącz.

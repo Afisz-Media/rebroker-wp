@@ -5,6 +5,7 @@ namespace Rebroker\PostTypes;
 
 use Rebroker\PostTypes\Config\OfferMetaFields;
 use Rebroker\PostTypes\Renderer\MetaBoxRenderer;
+use Rebroker\PostTypes\Renderer\MetaColumn;
 use Rebroker\PostTypes\Sanitizer\MetaFieldSanitizer;
 
 use function add_action;
@@ -17,13 +18,13 @@ class OfferPostType
 {
     use SavesMetaFields;
 
-    private const string POST_TYPE = 'oferta';
-    private const string NONCE_ACTION = 'oferta_meta_box';
-    private const string NONCE_NAME = 'oferta_meta_box_nonce';
+    private const POST_TYPE = 'oferta';
+    private const NONCE_ACTION = 'oferta_meta_box';
+    private const NONCE_NAME = 'oferta_meta_box_nonce';
 
-    private readonly MetaBoxRenderer $renderer;
-    private readonly MetaFieldSanitizer $sanitizer;
-    private readonly OfferMetaFields $config;
+    private MetaBoxRenderer $renderer;
+    private MetaFieldSanitizer $sanitizer;
+    private OfferMetaFields $config;
 
     public function __construct()
     {
@@ -62,10 +63,7 @@ class OfferPostType
             'title' => [
                 'title' => __('Title', 'rebroker'),
             ],
-            'offer_sign' => [
-                'title' => __('Listing number', 'rebroker'),
-                'meta_key' => 'sign',
-            ],
+            'offer_sign' => MetaColumn::sortable(__('Listing number', 'rebroker'), 'sign'),
         ];
 
         // Add offer_location column only if rebroker theme is active
@@ -79,14 +77,8 @@ class OfferPostType
         }
 
         // Add remaining columns
-        $admin_cols['offer_price'] = [
-            'title' => __('Price', 'rebroker'),
-            'meta_key' => 'price',
-        ];
-        $admin_cols['offer_area'] = [
-            'title' => __('Area', 'rebroker'),
-            'meta_key' => 'area',
-        ];
+        $admin_cols['offer_price'] = MetaColumn::sortable(__('Price', 'rebroker'), 'price');
+        $admin_cols['offer_area'] = MetaColumn::sortable(__('Area', 'rebroker'), 'area');
 
         register_extended_post_type(self::POST_TYPE, [
             'menu_icon' => 'dashicons-portfolio',

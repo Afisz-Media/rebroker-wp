@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 use Rebroker\PostTypes\Config\AgentMetaFields;
 use Rebroker\PostTypes\Config\OfferMetaFields;
 use Rebroker\PostTypes\Renderer\MetaBoxRenderer;
+use Rebroker\PostTypes\Renderer\MetaColumn;
 
 $check = static function ( bool $ok, string $message ): void {
 	if ( ! $ok ) {
@@ -134,6 +135,16 @@ $save(
 $check( '123.45' === get_post_meta( $offer, 'price', true ), 'Nieprawidłowa cena zastąpiła poprzednią.' );
 $check( 'PLN' === get_post_meta( $offer, 'idCurrency', true ), 'Zapisano walutę spoza listy.' );
 $check( '51.0' === get_post_meta( $offer, 'mapLatitude', true ), 'Zapisano niepoprawną szerokość geograficzną.' );
+
+$column = MetaColumn::sortable( 'Numer', 'sign' );
+$check( 'sign' === $column['meta_key'], 'Brak klucza sortowania kolumny.' );
+delete_post_meta( $offer, 'sign' );
+foreach ( array( '0', '<b>test</b>', array( 'stare dane' ) ) as $value ) {
+	add_post_meta( $offer, 'sign', $value );
+}
+ob_start();
+$column['function']( get_post( $offer ) );
+$check( '0, &lt;b&gt;test&lt;/b&gt;' === ob_get_clean(), 'Niepoprawne wyświetlanie danych w kolumnie.' );
 
 wp_delete_post( $offer, true );
 wp_delete_post( $agent, true );

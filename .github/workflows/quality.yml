@@ -15,7 +15,8 @@ permissions:
   contents: read
 
 jobs:
-  quality:
+  build:
+    name: ZIP, Plugin Check i migracja (PHP 8.4)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -59,6 +60,7 @@ jobs:
 
       - name: Instalacja, testy integracji, Plugin Check i migracja
         env:
+          EXPECTED_PHP: '8.4'
           PCP_MODE: ${{ vars.WP_ORG_LIVE == 'true' && 'update' || 'new' }}
         run: |
           set -euo pipefail
@@ -78,3 +80,50 @@ jobs:
           path: dist/wordpress-org
           if-no-files-found: error
           retention-days: 7
+
+  compatibility:
+    needs: build
+    name: WordPress i PHP ${{ matrix.php }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        # PHP 8.4 runs the same installation tests during the build.
+        php: ['8.0', '8.1', '8.2', '8.3', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          tools: wp-cli
+          coverage: none
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          merge-multiple: true
+          path: dist/wordpress-org
+      - name: Sprawdź wersję PHP i zainstaluj tę samą paczkę
+        env:
+          EXPECTED_PHP: ${{ matrix.php }}
+        run: |
+          set -euo pipefail
+          php -r 'exit(PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION === getenv("EXPECTED_PHP") ? 0 : 1);'
+          version=$(awk '/^ \* Version:/ {print $3}' rebroker.php)
+          bash tests/ci-install.sh dist/wordpress-org "$version" --install-only
+
+  # Branch protection and the release workflow both depend on this check.
+  quality:
+    if: always()
+    needs: [build, compatibility]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      artifact: ${{ needs.build.outputs.artifact }}
+    steps:
+      - name: Wymagaj powodzenia wszystkich testów paczki
+        run: |
+          test '${{ needs.build.result }}' = success
+          test '${{ needs.compatibility.result }}' = success

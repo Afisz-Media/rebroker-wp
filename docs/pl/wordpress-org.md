@@ -30,6 +30,8 @@ Agencje interaktywne i programiści mogą tworzyć własne szablony dla typów w
 
 # Instalacja
 
+Wymagane jest PHP 8.0 lub nowsze. Zalecamy wspieraną wersję PHP (8.3 lub nowszą) zgodną z używaną wersją WordPressa.
+
 1. W panelu WordPressa wybierz Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer i wskaż plik rebroker.zip.
 2. Zainstaluj i włącz wtyczkę.
 3. Dodaj agenta w sekcji Rebroker → Agenci, a następnie ofertę w sekcji Rebroker → Oferty.
@@ -75,6 +77,14 @@ Podczas importu zdjęcia na żądanie uprawnionej integracji serwer witryny pobi
 2. Administrator może oddzielnie ustawić sposób usuwania ofert i agentów.
 
 # Historia zmian
+
+## 2.2.1
+
+* Obsługa PHP od wersji 8.0. Zalecamy PHP 8.3 lub nowsze.
+* Automatyczne odświeżanie odnośników do ofert i agentów po aktywacji. Zachowanie limitów wpisów w pozostałych archiwach.
+* Sprawdzanie cen i adresów e-mail przed zapisem przez REST API.
+* Usprawnienie importu i ochrona zdjęć używanych przez inne wpisy.
+* Opcjonalna diagnostyka API przekazuje zdarzenia przez akcję `rebroker_api_log`.
 
 ## 2.2.0
 
