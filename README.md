@@ -8,26 +8,26 @@ Publish real estate listings, photos and agent profiles on your own WordPress si
 
 [![Download plugin (ZIP)](.github/download.svg)](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip)
 
-| Included in the free plugin | Optional managed CRM import |
+| Included in the free plugin | Optional paid CRM import with Rebroker API |
 | --- | --- |
 | Add properties and agents in WordPress, assign agents and manage photos. | Update listings, agents and photos from your CRM on its export schedule. |
-| Use your own design or connect a system through the REST API. | Rebroker receives and processes export archives off site. Afisz Media supports the integration and adapts it to changes in supported formats. |
+| Display properties and agent profiles with your preferred WordPress theme. | Rebroker receives and processes export archives off site. Afisz Media supports the integration and adapts it to changes in supported formats. |
 
 [Getting started](docs/en/README.md) · [REST API](docs/en/api.md) · [Field reference](docs/en/fields.md) · [Templates and filters](docs/en/developers.md) · [Pricing](https://rebroker.pl/cennik/)
 
 ## Installation
 
-Rebroker 2.2.1 requires WordPress 6.0+ and PHP 8.0+. The 2.2.0 ZIP requires PHP 8.4+. We recommend a supported PHP release (8.3 or later) and a current WordPress release [compatible with your PHP version](https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/).
+Rebroker requires WordPress 6.0+ and PHP 8.0+. We recommend a supported PHP release (8.3 or later) and a current WordPress release [compatible with your PHP version](https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/).
 
 1. [Download rebroker.zip](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip). This package includes all required libraries. **Code → Download ZIP** contains only the source code.
 2. In WordPress, go to **Plugins → Add New → Upload Plugin**. Select the ZIP, install the plugin and activate it.
-3. In **Rebroker → Agents**, add a profile. Open **Rebroker → Listings**, create a listing and assign the agent. Administrators can find the REST API address under **Rebroker → Dashboard**.
+3. In **Rebroker → Agents**, add a profile. Open **Rebroker → Listings**, create a listing and assign the agent. To request automatic imports, open **Rebroker → Dashboard → Request CRM setup**.
 
-![Dashboard showing listing and agent totals and the REST API address](.wordpress-org/screenshot-1.png)
+![Dashboard showing listing and agent totals and CRM import options](.wordpress-org/screenshot-1.png)
 
-## CRM connections
+## Automatic CRM imports with Rebroker API
 
-The managed service supports EstiCRM, IMO, Agencja5000, MediaRent, LocumNet, ASARI and Galactica Virgo with a [compatible export](docs/en/README.md#crm-exports). The annual fee depends on active listing count. WordPress needs storage for the published data, images and thumbnails. The export archives and conversion scripts stay on Rebroker servers.
+The managed service supports EstiCRM, IMO, Agencja5000, MediaRent, LocumNet, ASARI and Galactica Virgo with a [compatible export](docs/en/README.md#crm-exports). The annual fee depends on active listing count. WordPress needs storage for the published data, images and thumbnails. The export archives and conversion scripts stay on Rebroker servers. [Request CRM setup](https://rebroker.pl/kontakt/)
 
 ## Project
 

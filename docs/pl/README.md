@@ -16,7 +16,7 @@ Od wersji 2.2.1 Rebroker odświeża bezpośrednie odnośniki po aktywacji i aktu
 
 ## Eksport z CRM
 
-Ręczne dodawanie ofert i [REST API](api.md) są bezpłatne. Możesz podłączyć własną integrację albo zamówić automatyczny import w Afisz Media. Opłata roczna zależy od liczby aktywnych ofert. Możemy rozliczać się z zamawiającym stronę lub z jej wykonawcą. [Cennik](https://rebroker.pl/cennik/) · [Zamów konfigurację](https://rebroker.pl/kontakt/)
+Ręczne dodawanie ofert jest bezpłatne. Aby automatycznie publikować oferty i zdjęcia z CRM, zamów import przez Rebroker API w Afisz Media. Opłata roczna zależy od liczby aktywnych ofert. Możemy rozliczać się z zamawiającym stronę lub z jej wykonawcą. [Cennik](https://rebroker.pl/cennik/) · [Zamów konfigurację](https://rebroker.pl/kontakt/)
 
 | CRM | NOE v2.0 (Nieruchomosci-online.pl) | Domy.pl |
 | --- | :---: | :---: |

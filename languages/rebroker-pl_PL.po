@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-28 12:00+0000\n"
 "POT-Creation-Date: 2026-12-28T12:20:36+00:00\n"
-"Project-Id-Version: Rebroker 2.2.1\n"
+"Project-Id-Version: Rebroker 2.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rebroker\n"
 "Language: pl_PL\n"
 "X-Domain: rebroker\n"
@@ -20,8 +20,8 @@ msgid "Rebroker"
 msgstr "Rebroker"
 
 #. Description of the plugin
-msgid "Manage property listings, photos and agent profiles for real estate agencies and property developers in Poland. Connect a CRM via the REST API."
-msgstr "Zarządzaj ofertami, zdjęciami i profilami agentów biura nieruchomości lub dewelopera w Polsce. Połącz CRM przez REST API."
+msgid "Manage property listings, photos and agents in WordPress. Rebroker API offers optional paid CRM imports for agencies and property developers in Poland."
+msgstr "Zarządzaj ofertami, zdjęciami i agentami w WordPressie. Biura nieruchomości i deweloperzy w Polsce mogą zamówić płatny import z CRM przez Rebroker API."
 
 #. Author of the plugin
 msgid "Afisz Media"
@@ -121,17 +121,23 @@ msgstr "Opublikowane: %s"
 msgid "Drafts: %s"
 msgstr "Szkice: %s"
 
-msgid "Automatic CRM import"
-msgstr "Automatyczny import z CRM"
+msgid "Import listings automatically from your CRM"
+msgstr "Automatyczny import ofert z CRM"
 
-msgid "Ask about integration"
-msgstr "Zapytaj o integrację"
+msgid "Add a listing, change a price or replace photos in your CRM. Rebroker API updates your website automatically on the next export."
+msgstr "Dodaj ofertę, zmień cenę lub wymień zdjęcia w CRM. Przy kolejnym eksporcie Rebroker API automatycznie zaktualizuje Twoją stronę."
 
-msgid "Connect your own system using the REST API or choose the paid Rebroker service to import listings and photos from a compatible CRM, such as EstiCRM, ASARI or IMO."
-msgstr "Podłącz własny system przez REST API lub zamów płatną usługę Rebroker, aby importować oferty i zdjęcia ze zgodnego programu CRM, np. EstiCRM, ASARI lub IMO."
+msgid "We support EstiCRM, ASARI, IMO and other compatible systems. The annual fee depends on the number of active listings."
+msgstr "Obsługujemy m.in. EstiCRM, ASARI i IMO. Roczna opłata zależy od liczby aktywnych ofert."
 
-msgid "API address for your integration"
-msgstr "Adres API dla integratora"
+msgid "Request CRM setup"
+msgstr "Zapytaj o podłączenie CRM"
+
+msgid "View pricing"
+msgstr "Sprawdź cennik"
+
+msgid "API address for Rebroker setup"
+msgstr "Adres API do konfiguracji importu Rebroker"
 
 msgid "Copied"
 msgstr "Skopiowano"

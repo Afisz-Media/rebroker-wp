@@ -1,12 +1,12 @@
 <?php
 /**
  * Plugin Name:     Rebroker
- * Description:     Manage property listings, photos and agent profiles for real estate agencies and property developers in Poland. Connect a CRM via the REST API.
+ * Description:     Manage property listings, photos and agents in WordPress. Rebroker API offers optional paid CRM imports for agencies and property developers in Poland.
  * Author:          Afisz Media
  * Author URI:      https://afiszmedia.pl
  * Text Domain:     rebroker
  * Domain Path:     /languages
- * Version:         2.2.1
+ * Version:         2.2.2
  * Requires PHP:    8.0
  * Requires at least: 6.0
  * License:         GPL v2 or later
@@ -52,7 +52,7 @@ if ($rebrokerPhpTooOld || defined('REBROKER_PLUGIN_FILE') || !is_readable(__DIR_
 }
 unset($rebrokerPhpTooOld);
 
-define('REBROKER_VERSION', '2.2.1');
+define('REBROKER_VERSION', '2.2.2');
 define('REBROKER_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('REBROKER_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('REBROKER_PLUGIN_FILE', __FILE__);
