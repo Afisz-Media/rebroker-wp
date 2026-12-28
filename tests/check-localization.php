@@ -33,6 +33,15 @@ foreach (['en_US' => 'Listings', 'pl_PL' => 'Oferty'] as $locale => $label) {
     (new Rebroker\Admin\RebrokerPage())->render();
     $html = ob_get_clean();
     $assert(str_contains($html, '<strong>' . $label . '</strong>'), "Incorrect dashboard language for $locale");
+    $contact = $locale === 'pl_PL' ? 'Zapytaj o podłączenie CRM' : 'Request CRM setup';
+    $pricing = $locale === 'pl_PL' ? 'Sprawdź cennik' : 'View pricing';
+    $assert(str_contains($html, 'Rebroker API') && str_contains($html, $contact) && str_contains($html, $pricing),
+        "Missing Rebroker import information for $locale");
+    foreach (['https://rebroker.pl/kontakt/', 'https://rebroker.pl/cennik/'] as $url) {
+        $assert(str_contains($html, 'href="' . $url . '"'), "Incorrect service link for $locale");
+    }
+    $assert(str_contains($html, 'data-clipboard-target="#rb-api"') && str_contains($html, esc_attr(rest_url('rebroker/v1/'))),
+        "Missing import address or copy button for $locale");
     $assert($fields['idCategory']['options']['Mieszkania'] === ($locale === 'pl_PL' ? 'Mieszkanie' : 'Apartment'),
         'Translating the category must preserve the CRM value.');
     $assert(array_keys($fields['idAdType']['options']) === ['sprzedaż', 'wynajem'], 'Transaction keys changed.');

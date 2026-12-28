@@ -16,7 +16,7 @@ As of 2.2.1, Rebroker refreshes permalinks after activation and upgrades from ea
 
 ## CRM exports
 
-Manual publishing and the [REST API](api.md) are free. Use your own integration or order automatic imports from Afisz Media. The service is billed annually by active listing count, either to the client commissioning the site or to the developer building it. [Pricing](https://rebroker.pl/cennik/) · [Request setup](https://rebroker.pl/kontakt/)
+Manual publishing is free. To publish listings and photos automatically from your CRM, request Rebroker API setup from Afisz Media. The service is billed annually by active listing count, either to the client commissioning the site or to the developer building it. [Pricing](https://rebroker.pl/cennik/) · [Request setup](https://rebroker.pl/kontakt/)
 
 | CRM | NOE v2.0 (Nieruchomosci-online.pl) | Domy.pl |
 | --- | :---: | :---: |

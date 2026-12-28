@@ -23,12 +23,12 @@ Utrzymuj `main` w stanie gotowym do wydania. Dla każdej niezależnej zmiany za�
    composer install --no-scripts
    ```
 
-2. Wprowadź zmianę, sprawdź jej działanie w WordPressie i uruchom `composer lint`. Przejrzyj `git diff` i dodaj do commitu tylko potrzebne pliki. Przykład dla zmiany w filtrach ofert wygląda następująco.
+2. Wprowadź zmianę, sprawdź jej działanie w WordPressie i uruchom `composer lint`. Przejrzyj `git diff` i dodaj do commitu tylko potrzebne pliki. Tytuły i opisy commitów pisz po angielsku. Poniżej znajdziesz przykład dla zmiany w filtrach ofert.
 
    ```bash
    git add -- includes/PostTypes/OfferPostType.php
    git diff --cached
-   git commit -m "Rebroker 2.2.1 – popraw filtrowanie ofert"
+   git commit -m "Rebroker 2.2.2 – fix listing filters"
    git push -u origin fix/filtr-ofert
    ```
 
@@ -83,7 +83,7 @@ Katalog `.wordpress-org/` zawiera wyłącznie grafiki do SVN, w tym ikony i bane
 
 1. Sprawdź raport Plugin Check oraz wersję w paczce. Z konta właściciela z włączonym 2FA prześlij tylko `rebroker.zip` przez [formularz WordPress.org](https://wordpress.org/plugins/developers/add/). Sprawdź proponowany identyfikator `rebroker`.
 2. Po przyjęciu wtyczki potwierdź przydzielony adres SVN. Jeśli identyfikator jest inny, wstrzymaj wdrożenie i dopasuj katalog ZIP, domenę tłumaczeń, workflow, dokumentację i testy. Do tej chwili pozostaw zmienną `WP_ORG_PUBLISH` nieustawioną.
-3. Na `main` wybierz **Actions → Rebroker – GitHub i WordPress.org → Run workflow**. Ręczne uruchomienie wykonuje tylko próbę bez sekretów. Akcja pobiera publiczne SVN i pokazuje planowane zmiany. Sprawdź, czy `trunk/` i `tags/2.2.1/` zawierają pliki wtyczki z bibliotekami, a `assets/` tylko grafiki.
+3. Na `main` wybierz **Actions → Rebroker – GitHub i WordPress.org → Run workflow**. Ręczne uruchomienie wykonuje tylko próbę bez sekretów. Akcja pobiera publiczne SVN i pokazuje planowane zmiany. Sprawdź, czy `trunk/` i `tags/2.2.2/` zawierają pliki wtyczki z bibliotekami, a `assets/` tylko grafiki.
 4. Włącz [potwierdzanie wydań](https://developer.wordpress.org/plugins/wordpress-org/release-confirmation-emails/) w panelu WordPress.org, gdy opcja będzie dostępna. Zadbaj o odbiór wiadomości przez właściciela.
 5. W ustawieniach konta WordPress.org wygeneruj [osobne hasło SVN](https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password). W GitHub **Settings → Environments → wordpress-production** dodaj sekrety `SVN_USERNAME` (login z zachowaniem wielkości liter) i `SVN_PASSWORD` (wyłącznie hasło SVN). Nie wklejaj ich do kodu, rozmów ani logów. Środowisko dopuszcza tylko tagi `v*`.
 6. Dopiero po sprawdzeniu próby ustaw zmienną repozytorium `WP_ORG_PUBLISH` na `rebroker` w **Settings → Secrets and variables → Actions → Variables**. Ta zmienna włącza wysyłkę do SVN dla kolejnych tagów. Jeśli wersja jest już na GitHubie, przygotuj kolejne wydanie z nowym numerem.
@@ -95,8 +95,8 @@ Katalog `.wordpress-org/` zawiera wyłącznie grafiki do SVN, w tym ikony i bane
 2. Na czystym `main` wykonaj `git pull --ff-only origin main` i sprawdź commit oraz wynik **quality**. Zastąp przykładowy numer wersją gotową do publikacji.
 
    ```bash
-   git tag v2.2.1
-   git push origin refs/tags/v2.2.1
+   git tag v2.2.2
+   git push origin refs/tags/v2.2.2
    ```
 
 3. Obserwuj [przebieg wydania](.github/workflows/release.yml). Zachowaj `main` bez zmian do końca procesu. Po testach i ponownym porównaniu tagu z `main` GitHub Releases publikuje przetestowany plik `rebroker.zip` jako najnowsze wydanie. Sprawdź [przycisk pobierania](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip).

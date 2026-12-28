@@ -60,16 +60,14 @@ if [[ ${PCP_MODE:-new} == update ]]; then
     curl --fail --silent --show-error --location --retry 3 --proto '=https' \
         https://downloads.wordpress.org/plugin/rebroker.latest-stable.zip -o "$packages/previous.zip"
 else
-    curl --fail --silent --show-error --location --retry 3 --proto '=https' \
-        https://github.com/Afisz-Media/rebroker-wp/releases/download/v2.1.0/rebroker-plugin-2.1.0.zip -o "$packages/previous.zip"
+    cp "$RUNNER_TEMP/rebroker-migrations/previous.zip" "$packages/previous.zip"
     echo "0d270e0437b28ac7d420d80159329f1e44b7b34dc54edab3fdce78d67ef65a21  $packages/previous.zip" | sha256sum --check
 fi
 bash tests/test-migration.sh "$site" "$dist" "$version" "$packages/previous.zip"
 
 # Check the last standalone release with the current folder as well as the old one.
 if [[ ${PCP_MODE:-new} == new ]]; then
-    curl --fail --silent --show-error --location --retry 3 --proto '=https' \
-        https://github.com/Afisz-Media/rebroker-wp/releases/download/v2.2.0/rebroker.zip -o "$packages/standalone.zip"
+    cp "$RUNNER_TEMP/rebroker-migrations/standalone.zip" "$packages/standalone.zip"
     echo "e23dae9ff724f0d9088b860c00ef0d5bbabb196afffd7172cdd8175b07188ff2  $packages/standalone.zip" | sha256sum --check
     wp --path="$site" config set table_prefix standalone_ --type=variable
     wp --path="$site" core install --url=https://example.invalid --title=Rebroker \

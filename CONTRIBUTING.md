@@ -17,12 +17,12 @@ git switch -c fix/listing-filter
 composer install --no-scripts
 ```
 
-Keep each branch focused on one change. Add a regression test, update API documentation as needed and run the checks below. Review the diff before committing. For example, a change to the listing filter might use the following commands.
+Keep each branch focused on one change. Add a regression test, update API documentation as needed and run the checks below. Review the diff before committing. Write commit titles and descriptions in English. For example, a change to the listing filter might use the following commands.
 
 ```bash
 git add -- includes/PostTypes/OfferPostType.php
 git diff --cached
-git commit -m "Rebroker 2.2.1 – popraw filtrowanie ofert"
+git commit -m "Rebroker 2.2.2 – fix listing filters"
 git push -u origin fix/listing-filter
 ```
 
@@ -74,7 +74,7 @@ The `.wordpress-org/` directory contains separate SVN assets, including icons, b
 
 1. Review the Plugin Check report and version. Sign in as the owner with 2FA enabled and submit only `rebroker.zip` via the [WordPress.org form](https://wordpress.org/plugins/developers/add/). Check the requested slug `rebroker`.
 2. After approval, verify the assigned SVN address. If the slug differs, stop deployment and adjust the ZIP directory, text domain, workflow, documentation and tests. Leave `WP_ORG_PUBLISH` unset.
-3. On `main`, select **Actions → Rebroker – GitHub i WordPress.org → Run workflow**. The manual run only previews changes against public SVN without credentials. Check that `trunk/` and `tags/2.2.1/` include the libraries and `assets/` contains only directory images.
+3. On `main`, select **Actions → Rebroker – GitHub i WordPress.org → Run workflow**. The manual run only previews changes against public SVN without credentials. Check that `trunk/` and `tags/2.2.2/` include the libraries and `assets/` contains only directory images.
 4. Enable [release confirmation](https://developer.wordpress.org/plugins/wordpress-org/release-confirmation-emails/) when available. Ensure the owner receives the messages.
 5. Generate a [dedicated SVN password](https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password). Add `SVN_USERNAME` (case-sensitive) and `SVN_PASSWORD` (SVN password only) as secrets under **Settings → Environments → wordpress-production** in GitHub. Keep them out of source, chat and logs. The environment allows only `v*` tags.
 6. Only after checking the preview, set `WP_ORG_PUBLISH` to `rebroker` under **Settings → Secrets and variables → Actions → Variables**. This enables SVN uploads for future release tags. If a version is already on GitHub, use a new version number for the next release.
@@ -86,8 +86,8 @@ The `.wordpress-org/` directory contains separate SVN assets, including icons, b
 2. On a clean `main`, run `git pull --ff-only origin main`, check the commit and the quality run. Replace the sample version with the approved version.
 
    ```bash
-   git tag v2.2.1
-   git push origin refs/tags/v2.2.1
+   git tag v2.2.2
+   git push origin refs/tags/v2.2.2
    ```
 
 3. Watch the [release workflow](.github/workflows/release.yml). Keep `main` unchanged until it finishes. After testing and rechecking the tag against `main`, the workflow publishes the tested `rebroker.zip` as the latest GitHub release. Check the [download link](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip).

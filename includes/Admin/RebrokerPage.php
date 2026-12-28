@@ -69,7 +69,6 @@ final class RebrokerPage
             'oferta' => [__('Listings', 'rebroker'), 'admin-home', __('Add listing', 'rebroker')],
             'agent' => [__('Agents', 'rebroker'), 'groups', __('Add agent', 'rebroker')],
         ];
-        $contact = 'https://rebroker.pl/kontakt/';
         ?>
         <div class="wrap rebroker-page">
             <div class="rb-header">
@@ -117,12 +116,17 @@ final class RebrokerPage
             </div>
 
             <section class="rb-panel rb-import">
-                <div class="rb-header">
-                    <h2><?php esc_html_e('Automatic CRM import', 'rebroker'); ?></h2>
-                    <a class="rb-link" rel="noreferrer" href="<?php echo esc_url($contact); ?>"><?php esc_html_e('Ask about integration', 'rebroker'); ?> <span class="dashicons dashicons-external" aria-hidden="true"></span></a>
+                <h2><?php esc_html_e('Import listings automatically from your CRM', 'rebroker'); ?></h2>
+                <p><?php esc_html_e('Add a listing, change a price or replace photos in your CRM. Rebroker API updates your website automatically on the next export.', 'rebroker'); ?></p>
+                <p><?php esc_html_e('We support EstiCRM, ASARI, IMO and other compatible systems. The annual fee depends on the number of active listings.', 'rebroker'); ?></p>
+                <div class="rb-actions">
+                    <a class="button button-primary" rel="noreferrer" href="https://rebroker.pl/kontakt/">
+                        <?php esc_html_e('Request CRM setup', 'rebroker'); ?>
+                        <span class="dashicons dashicons-external" aria-hidden="true"></span>
+                    </a>
+                    <a class="rb-link" rel="noreferrer" href="https://rebroker.pl/cennik/"><?php esc_html_e('View pricing', 'rebroker'); ?> <span class="dashicons dashicons-external" aria-hidden="true"></span></a>
                 </div>
-                <p><?php esc_html_e('Connect your own system using the REST API or choose the paid Rebroker service to import listings and photos from a compatible CRM, such as EstiCRM, ASARI or IMO.', 'rebroker'); ?></p>
-                <label for="rb-api"><?php esc_html_e('API address for your integration', 'rebroker'); ?></label>
+                <label for="rb-api"><?php esc_html_e('API address for Rebroker setup', 'rebroker'); ?></label>
                 <div class="rb-copy">
                     <input type="text" id="rb-api" value="<?php echo esc_attr(rest_url('rebroker/v1/')); ?>" readonly>
                     <button class="button hide-if-no-js" type="button" data-clipboard-target="#rb-api" data-success="<?php esc_attr_e('Copied', 'rebroker'); ?>" data-error="<?php esc_attr_e('Select and copy the address manually.', 'rebroker'); ?>">

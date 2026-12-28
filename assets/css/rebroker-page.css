@@ -150,6 +150,18 @@
     padding: var(--rb-pad);
 }
 
+.rebroker-page .rb-import p {
+    margin-bottom: 0;
+}
+
+.rebroker-page .rb-import .rb-actions {
+    justify-content: flex-start;
+    gap: 12px 20px;
+    margin: 16px 0;
+    padding-bottom: var(--rb-gap);
+    border-bottom: 1px solid #e2e7ec;
+}
+
 .rebroker-page p {
     margin: 8px 0 16px;
     font-size: 14px;

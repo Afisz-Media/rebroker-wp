@@ -4,11 +4,11 @@ Tags: real estate, property, listings, agents, crm
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Real estate listings and photos for agencies and property developers in Poland. Manage properties manually or connect a CRM through the REST API.
+Property listings, photos and agents for real estate agencies and developers in Poland. Optional automatic CRM imports with Rebroker API.
 
 == Description ==
 
@@ -16,13 +16,13 @@ Rebroker helps real estate agencies, independent agents and property developers 
 
 = What is included for free? =
 
-Create listings and agent profiles, assign an agent and add prices, floor areas, room counts, addresses and photos. The dashboard shows published and draft counts and your REST API address. The admin interface is available in English and Polish.
+Create listings and agent profiles, assign an agent and add prices, floor areas, room counts, addresses and photos. The dashboard shows published and draft counts for listings and agents. The admin interface is available in English and Polish.
 
-Manual publishing and the REST API work without a subscription or a Rebroker account. Choose your own theme and connect your own integration if you wish.
+Publish listings manually with your preferred WordPress theme. You do not need a subscription or a Rebroker account.
 
-= Optional paid CRM synchronization =
+= Optional paid CRM imports with Rebroker API =
 
-With the Rebroker service, you manage listings in your CRM. On each configured export, the service processes the files and sends updates to your site through the Rebroker REST API. Depending on the export, it can add listings, update prices, descriptions, locations, agent information and photos, and withdraw listings.
+Manage listings in your CRM. With each scheduled export, Rebroker API sends the changes to your WordPress site. Depending on the export, it can add listings, update prices, descriptions, locations, agent information and photos, and withdraw listings.
 
 Rebroker servers and dedicated storage handle incoming archives. The service runs the scripts that unpack and convert the files. Your hosting account does not need space for these archives or long-running scripts to process them. WordPress still needs a working REST API, permission to download images and space for the database, media and thumbnails.
 
@@ -51,9 +51,9 @@ Minimum PHP 8.0. We recommend a supported PHP release, version 8.3 or later, com
 
 No. Use the WordPress editor to manage listings and agents. Your theme determines how each post type and its metadata appear on the front end.
 
-= How do I connect a CRM? =
+= How do I start importing listings with Rebroker API? =
 
-Use HTTPS and a dedicated WordPress user with the Rebroker Integrator role and an application password. Get the REST API address under Rebroker > Dashboard. The endpoints under `rebroker/v1` accept agents, listings and images through `/add-agent`, `/add-offer` and `/media-from-url`.
+[Contact Rebroker](https://rebroker.pl/kontakt/) with your CRM name and the number of active listings. We will confirm the export format and help you set up the import. Find the API address under Rebroker > Dashboard. Use HTTPS and a dedicated WordPress account with the Rebroker Integrator role and an application password.
 
 Only grant this role to a trusted integration. It can publish, edit and delete other users’ listings and agent profiles. Check the first import on a staging site. Rebroker does not poll the CRM.
 
@@ -81,10 +81,14 @@ When an authorized integration requests an image import, your server fetches the
 
 == Screenshots ==
 
-1. The dashboard shows listings, agents and the site's REST API address.
+1. The dashboard shows listings, agents and how to request automatic CRM imports.
 2. Administrators can configure deletion separately for listings and agents.
 
 == Changelog ==
+
+= 2.2.2 =
+
+* Explain automatic CRM imports with Rebroker API and add dashboard links for setup and pricing.
 
 = 2.2.1 =
 

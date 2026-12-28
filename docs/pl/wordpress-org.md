@@ -1,6 +1,6 @@
 [Dokumentacja](README.md) · [English](../../readme.txt)
 
-Oferty nieruchomości i zdjęcia dla biur nieruchomości i deweloperów w Polsce. Dodawaj oferty ręcznie lub połącz CRM przez REST API.
+Oferty, zdjęcia i profile agentów dla biur nieruchomości i deweloperów w Polsce. Opcjonalny automatyczny import z CRM przez Rebroker API.
 
 # Opis
 
@@ -8,13 +8,13 @@ Rebroker pomaga biurom nieruchomości, niezależnym pośrednikom i deweloperom w
 
 ## Co obejmuje bezpłatna wtyczka?
 
-Dodawaj oferty i profile agentów, przypisuj opiekuna oraz uzupełniaj ceny, metraż, liczbę pokoi, adresy i zdjęcia. W kokpicie zobaczysz liczbę publikacji i szkiców oraz adres REST API. Panel jest dostępny po polsku i angielsku.
+Dodawaj oferty i profile agentów, przypisuj opiekuna oraz uzupełniaj ceny, metraż, liczbę pokoi, adresy i zdjęcia. W kokpicie sprawdzisz liczbę opublikowanych ofert i profili agentów oraz szkiców. Panel jest dostępny po polsku i angielsku.
 
-Ręczna publikacja i REST API działają bez abonamentu i konta Rebroker. Możesz używać własnego motywu oraz podłączyć własną integrację.
+Publikuj oferty ręcznie, korzystając z wybranego motywu WordPressa. Nie potrzebujesz abonamentu ani konta Rebroker.
 
-## Opcjonalna płatna synchronizacja z CRM
+## Opcjonalny płatny import z CRM przez Rebroker API
 
-Dzięki usłudze Rebroker zarządzasz ofertami w CRM. Po każdym skonfigurowanym eksporcie usługa przetwarza pliki i przesyła zmiany na stronę przez REST API Rebroker. Zależnie od danych w eksporcie może dodawać oferty, aktualizować ceny, opisy, lokalizacje, dane agentów i zdjęcia oraz wycofywać oferty.
+Zarządzaj ofertami w CRM. Przy każdym zaplanowanym eksporcie Rebroker API przesyła zmiany na stronę. Zależnie od danych w eksporcie usługa może dodawać oferty, aktualizować ceny, opisy, lokalizacje, dane agentów i zdjęcia oraz wycofywać oferty.
 
 Serwery Rebroker i dedykowana przestrzeń dyskowa przyjmują archiwa eksportowe. Skrypty rozpakowujące i przetwarzające pliki działają po stronie Rebroker. Na hostingu strony nie trzeba rezerwować miejsca na archiwa ani uruchamiać długotrwałych skryptów do ich obsługi. WordPress nadal potrzebuje działającego REST API, możliwości pobierania zdjęć i miejsca na bazę, multimedia oraz miniatury.
 
@@ -43,9 +43,9 @@ Wymagane jest PHP 8.0 lub nowsze. Zalecamy wspieraną wersję PHP (8.3 lub nowsz
 
 Nie. Oferty i agentów możesz dodawać w edytorze WordPressa. Motyw decyduje o wyświetlaniu wpisów i ich parametrów na stronie.
 
-## Jak podłączyć CRM?
+## Jak uruchomić import ofert przez Rebroker API?
 
-Użyj HTTPS i osobnego konta WordPress z rolą Integrator Rebroker oraz hasłem aplikacji. Adres REST API znajdziesz w sekcji Rebroker → Kokpit. W przestrzeni `rebroker/v1` wywołania `/add-agent`, `/add-offer` i `/media-from-url` przyjmują dane agentów, oferty i zdjęcia.
+[Skontaktuj się z zespołem Rebroker](https://rebroker.pl/kontakt/). Podaj nazwę CRM i liczbę aktywnych ofert. Potwierdzimy format eksportu i pomożemy uruchomić import. Adres API znajdziesz w sekcji Rebroker → Kokpit. Użyj HTTPS i osobnego konta WordPress z rolą Integrator Rebroker oraz hasłem aplikacji.
 
 Powierz tę rolę wyłącznie zaufanej integracji. Pozwala publikować, edytować i usuwać oferty oraz profile agentów innych użytkowników. Pierwszy import sprawdź na stronie testowej. Wtyczka nie odpytuje CRM o zmiany.
 
@@ -73,10 +73,14 @@ Podczas importu zdjęcia na żądanie uprawnionej integracji serwer witryny pobi
 
 # Zrzuty ekranu
 
-1. Kokpit z ofertami, agentami i adresem REST API strony.
+1. Kokpit z ofertami, agentami i informacją o uruchomieniu automatycznego importu z CRM.
 2. Administrator może oddzielnie ustawić sposób usuwania ofert i agentów.
 
 # Historia zmian
+
+## 2.2.2
+
+* Kokpit wyjaśnia, jak działa automatyczny import ofert przez Rebroker API, i zawiera odnośniki do formularza kontaktowego i cennika.
 
 ## 2.2.1
 

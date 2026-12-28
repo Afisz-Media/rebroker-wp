@@ -58,6 +58,17 @@ jobs:
           sha256sum --check "$RUNNER_TEMP/zip.sha256"
           php tests/check-assets.php
 
+      # Keep the read-only token out of WordPress and the plugin tests.
+      - name: Pobierz paczki do testów migracji z GitHub Releases
+        if: vars.WP_ORG_LIVE != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/rebroker-migrations"
+          gh release download v2.1.0 --repo "$GITHUB_REPOSITORY" --pattern rebroker-plugin-2.1.0.zip --output "$RUNNER_TEMP/rebroker-migrations/previous.zip"
+          gh release download v2.2.0 --repo "$GITHUB_REPOSITORY" --pattern rebroker.zip --output "$RUNNER_TEMP/rebroker-migrations/standalone.zip"
+
       - name: Instalacja, testy integracji, Plugin Check i migracja
         env:
           EXPECTED_PHP: '8.4'
