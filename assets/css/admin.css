@@ -1,0 +1,339 @@
+:root {
+    --rb-border-color: #e2e4e7;
+    --rb-border-light: #f0f0f0;
+    --rb-text-color: #1e1e1e;
+    --rb-input-border: #8c8f94;
+    --rb-focus-color: #2271b1;
+    --rb-bg-white: #fff;
+    --rb-bg-light: #f9f9f9;
+    --rb-bg-filled: #fafffe;
+
+    --rb-spacing-xs: 4px;
+    --rb-spacing-sm: 8px;
+    --rb-spacing-md: 12px;
+    --rb-spacing-lg: 16px;
+
+    --rb-input-height: 32px;
+    --rb-label-width: 140px;
+}
+
+/* Base field styles */
+.rebroker-field {
+    flex: 0 0 50%;
+    margin: 0;
+    padding: var(--rb-spacing-xs) var(--rb-spacing-md);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    border: none;
+    border-bottom: 1px solid var(--rb-border-color);
+}
+
+.rebroker-field:last-child {
+    border-bottom: none;
+}
+
+.rebroker-field:nth-child(odd):not(.full-width):not(.textarea-field) {
+    border-right: 1px solid var(--rb-border-light);
+}
+
+/* Labels */
+.rebroker-field label {
+    font-weight: 600;
+    color: var(--rb-text-color);
+    width: var(--rb-label-width);
+    flex-shrink: 0;
+    padding-right: var(--rb-spacing-md);
+    line-height: 1.4;
+}
+
+/* Input container */
+.rebroker-field-inputs {
+    display: flex;
+    flex: 1;
+    gap: var(--rb-spacing-sm);
+    align-items: center;
+    min-width: 0;
+}
+
+/* Base input styles */
+.rebroker-field input[type="text"],
+.rebroker-field input[type="number"],
+.rebroker-field input[type="url"],
+.rebroker-field select,
+.rebroker-field textarea {
+    border: 1px solid var(--rb-input-border);
+    border-radius: 4px;
+    background-color: var(--rb-bg-white);
+    transition: all 0.2s ease-in-out;
+}
+
+
+
+.rebroker-field input[type="number"] {
+    width: 120px;
+    max-width: 160px;
+    flex: 0 0 auto;
+}
+
+.rebroker-field input[type="url"] {
+    width: 300px;
+}
+
+.rebroker-field select {
+    width: 150px;
+    max-width: 200px;
+    flex: 0 0 auto;
+    padding-right: 24px;
+}
+
+/* Textarea */
+.rebroker-field textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: var(--rb-spacing-sm);
+    margin: 6px 0;
+    line-height: 1.5;
+}
+
+/* Focus states */
+.rebroker-field input:focus,
+.rebroker-field select:focus,
+.rebroker-field textarea:focus {
+    border-color: var(--rb-focus-color);
+    box-shadow: 0 0 0 1px var(--rb-focus-color);
+    outline: none;
+}
+
+/* Checkbox specific styles */
+.rebroker-field.checkbox-field {
+    flex: 0 0 auto;
+    padding: var(--rb-spacing-xs) var(--rb-spacing-md);
+    min-height: var(--rb-input-height);
+    background: transparent;
+}
+
+.rebroker-field.checkbox-field label {
+    width: auto;
+    font-weight: normal;
+    order: 2;
+    padding: 0 0 0 var(--rb-spacing-sm);
+    cursor: pointer;
+    color: #3c434a;
+}
+
+.rebroker-field.checkbox-field input[type="checkbox"] {
+    order: 1;
+    margin: 0;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+/* Meta box styles */
+.postbox {
+    border: 1px solid var(--rb-input-border);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.postbox .inside {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+}
+
+
+/* Specific meta box layouts */
+#oferta_basic_info .inside,
+#oferta_price_details .inside,
+#oferta_other_info .inside {
+    padding: var(--rb-spacing-sm) 0;
+    margin: 0;
+    background: var(--rb-bg-white);
+}
+
+#oferta_facilities .inside {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--rb-spacing-xs);
+    padding: var(--rb-spacing-md);
+    background: var(--rb-bg-white);
+}
+
+#oferta_facilities .inside .rebroker-field {
+    border: none;
+    margin: 0;
+    padding: var(--rb-spacing-xs) var(--rb-spacing-sm);
+    flex: none;
+    background: var(--rb-bg-light);
+    border-radius: 4px;
+    min-height: var(--rb-input-height);
+}
+
+/* Full width variations */
+.rebroker-field.full-width,
+.rebroker-field.textarea-field {
+    flex: 0 0 100%;
+    border-right: none;
+    padding: var(--rb-spacing-sm) var(--rb-spacing-md);
+}
+
+/* Filled field indicator */
+.rebroker-field input:not(:placeholder-shown),
+.rebroker-field textarea:not(:placeholder-shown) {
+    background-color: var(--rb-bg-filled);
+}
+
+/* Side meta box adjustments */
+#side-sortables .rebroker-field {
+    flex: 0 0 100%;
+    border-right: none;
+    padding: var(--rb-spacing-sm) var(--rb-spacing-md);
+}
+
+#side-sortables .rebroker-field label {
+    width: 100%;
+    margin-bottom: 6px;
+}
+
+
+
+/* Responsive styles */
+@media screen and (max-width: 782px) {
+    .rebroker-field {
+        flex: 0 0 100%;
+        flex-direction: column;
+        align-items: stretch;
+        border-right: none;
+        min-height: auto;
+        padding: var(--rb-spacing-sm) var(--rb-spacing-md);
+    }
+
+    .rebroker-field label {
+        width: 100%;
+        margin-bottom: 6px;
+        padding-right: 0;
+    }
+
+    .rebroker-field-inputs {
+        width: 100%;
+    }
+
+    .rebroker-field input[type="text"],
+    .rebroker-field input[type="number"],
+    .rebroker-field input[type="url"],
+    .rebroker-field select {
+        width: 100%;
+        font-size: 16px;
+        height: 40px;
+        padding: 6px 10px;
+        max-width: none;
+    }
+
+    #oferta_facilities .inside {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        padding: var(--rb-spacing-sm);
+    }
+
+    #oferta_other_info .inside {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #oferta_facilities .inside {
+        grid-template-columns: 1fr;
+    }
+}
+
+#poststuff #normal-sortables > div .handle-order-higher,
+#poststuff #normal-sortables > div .handle-order-lower,
+#advanced-sortables div.postbox-header .handle-order-lower ,
+#advanced-sortables div.postbox-header .handle-order-higher
+{
+	display: none
+}
+
+#poststuff #normal-sortables div.postbox-header, #advanced-sortables div.postbox-header {
+	background: #2c72b3!important;
+	color: white;
+}
+
+#poststuff #normal-sortables .handlediv .toggle-indicator,
+#poststuff #advanced-sortables .handlediv .toggle-indicator
+{
+	color: white;
+}
+
+#poststuff #normal-sortables .inside {
+	margin: .5rem 1.5rem !important;
+}
+
+.rebroker-field {
+
+    flex: 0 0 100%; /* domyślnie: mobile */
+}
+
+.rebroker-field select {
+/*     height: var(--rb-input-height); */
+/*     padding: var(--rb-spacing-xs) var(--rb-spacing-sm); */
+    min-width: 0;
+/*     flex: 1; */
+	line-height: 1rem;
+}
+
+
+/* Tablety */
+@media (min-width: 600px) {
+    .rebroker-field {
+        flex: 0 0 50%;
+    }
+}
+
+/* Mniejsze laptopy / większe tablety */
+@media (min-width: 900px) {
+    .rebroker-field {
+        flex: 0 0 33.3333%;
+    }
+}
+
+/* Duże ekrany / desktopy */
+@media (min-width: 1200px) {
+    .rebroker-field {
+        flex: 0 0 25%;
+    }
+}
+
+
+/* #side-sortables .rebroker-field input[type="text"],
+#side-sortables .rebroker-field input[type="number"],
+#side-sortables .rebroker-field input[type="url"],
+#side-sortables .rebroker-field select,
+#side-sortables .rebroker-field-inputs {
+    width: 100%;
+    max-width: none;
+} */
+
+/* Specific input types */
+.rebroker-field input[type="text"],
+.rebroker-field input[type="number"],
+.rebroker-field input[type="url"],
+.rebroker-field input[type="text"] {
+    min-width: 150px;
+}
+
+#oferta_facilities .rebroker-field input[type="text"],
+#oferta_facilities .rebroker-field input[type="number"],
+#oferta_facilities .rebroker-field input[type="url"],
+#oferta_facilities  .rebroker-field input[type="text"]
+{
+	min-width:100px;
+	width: 100px;
+}
+
+.edit-post-meta-boxes-main {
+	min-height: 10vh !important;
+}

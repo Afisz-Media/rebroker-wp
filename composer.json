@@ -1,0 +1,30 @@
+{
+    "name": "rebroker/rebroker-plugin",
+    "description": "Real Estate Broker Integration Plugin",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "autoload": {
+        "psr-4": {
+            "Rebroker\\": "includes/"
+        }
+    },
+    "require": {
+        "php": ">=8.4",
+        "johnbillion/extended-cpts": "^5.1"
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
+        "phpunit/phpunit": "^12.5.50",
+        "wp-coding-standards/wpcs": "^3.4.1",
+        "yoast/phpunit-polyfills": "^4.0"
+    },
+    "scripts": {
+        "lint": "@php vendor/bin/phpcs --standard=phpcs.xml.dist -s",
+        "lint:style": "@php vendor/bin/phpcs --standard=WordPress --extensions=php --report=summary --runtime-set ignore_errors_on_exit 1 --runtime-set ignore_warnings_on_exit 1 rebroker.php index.php includes tests"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Prywatne zgłoszenie dotyczące bezpieczeństwa
+    url: https://github.com/Afisz-Media/rebroker-wp/security/advisories/new
+    about: Informacje dotyczące bezpieczeństwa przekaż wyłącznie prywatnie.
+  - name: Pomoc przy konfiguracji importu
+    url: https://rebroker.pl/kontakt/
+    about: Skontaktuj się z zespołem Rebroker w sprawie indywidualnej integracji.

@@ -1,0 +1,308 @@
+.rebroker-page {
+    --rb-ink: #192b43;
+    --rb-muted: #526379;
+    --rb-accent: var(--wp-admin-theme-color, #2271b1);
+    --rb-gap: 18px;
+    --rb-pad: 22px;
+    max-width: 1100px;
+    margin-top: 24px;
+    color: var(--rb-ink);
+}
+
+.rebroker-page :is(.rb-header, .rb-actions, .rb-copy, h1, h3, .rb-summary) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rebroker-page :is(.rb-header, .rb-actions, h3) {
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.rebroker-page :is(h1, h2, h3),
+.rebroker-page .rb-summary strong {
+    margin: 0;
+    padding: 0;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--rb-ink);
+    font-size: 17px;
+}
+
+.wrap.rebroker-page h1 {
+    font-size: 26px;
+    font-weight: 600;
+    padding: 0;
+}
+
+.rebroker-page :is(.rb-version, .rb-price) {
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #e2e7ec;
+    color: #43536a;
+    white-space: nowrap;
+}
+
+.rebroker-page .rb-price {
+    background: #eaf2ff;
+    color: #1c519d;
+}
+
+.wp-core-ui .rebroker-page .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 14px;
+    min-height: 37px;
+    font-weight: 500;
+    line-height: 1.5;
+    border-radius: 6px;
+    margin: 0;
+}
+
+.rebroker-page :is(.button, .rb-link) .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+}
+
+.rebroker-page .rb-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--rb-gap);
+    margin-top: var(--rb-gap);
+}
+
+.rebroker-page .rb-panel {
+    border: 1px solid #d6dde5;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 2px 3px #142c4c06;
+}
+
+.rebroker-page.rb-settings {
+    max-width: 760px;
+}
+
+.rb-settings .rb-panel {
+    margin-top: var(--rb-gap);
+    padding: var(--rb-pad);
+}
+
+.rb-settings label {
+    display: block;
+    padding: 14px 0;
+    border-top: 1px solid #e2e7ec;
+    font-weight: 600;
+}
+
+.rb-settings .description {
+    margin: 8px 0 0;
+}
+
+.rebroker-page .rb-summary {
+    text-decoration: none;
+    color: var(--rb-muted);
+    padding: 18px var(--rb-pad);
+    gap: 16px;
+}
+
+.rebroker-page .rb-summary:is(:hover, :focus-visible) {
+    border-color: var(--rb-accent);
+    color: var(--rb-accent);
+}
+
+.rebroker-page .rb-icon {
+    padding: 12px;
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+    border-radius: 12px;
+    background: #e9f2ff;
+    color: #245cbe;
+}
+
+.rebroker-page .rb-agent .rb-icon {
+    background: #dcf7ee;
+    color: #05745c;
+}
+
+.rebroker-page .rb-counts {
+    display: block;
+    margin-top: 4px;
+    line-height: 1.6;
+}
+
+.rebroker-page .rb-counts span {
+    display: inline-block;
+    border-left: 1px solid #cdd5de;
+    padding-left: 10px;
+    margin-left: 8px;
+    line-height: 1;
+}
+
+.rebroker-page .dashicons-arrow-right-alt2 {
+    margin-left: auto;
+}
+
+.rebroker-page .rb-import {
+    margin-top: var(--rb-gap);
+    padding: var(--rb-pad);
+}
+
+.rebroker-page p {
+    margin: 8px 0 16px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--rb-muted);
+}
+
+.rebroker-page .rb-link {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rebroker-page .rb-link:hover {
+    text-decoration: underline;
+}
+
+.rebroker-page label {
+    font-weight: 600;
+}
+
+.rebroker-page .rb-copy {
+    margin-top: 6px;
+}
+
+.rebroker-page #rb-api {
+    flex: 1;
+    min-width: 0;
+    padding: 3px 12px;
+    border-radius: 6px;
+    background: #f6f8fb;
+    color: #33475e;
+    border-color: #c8d2de;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    min-height: 38px;
+    margin: 0;
+}
+
+.rebroker-page .rb-services-title {
+    margin-top: 26px;
+    font-size: 19px;
+}
+
+.rebroker-page .rb-service {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.rebroker-page .rb-banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    aspect-ratio: 3.6;
+    background: radial-gradient(ellipse at 86% 85%, #739be0, transparent 56%), linear-gradient(110deg, #102247, #214b99);
+}
+
+.rebroker-page .rb-sads {
+    background: radial-gradient(ellipse at 83% 75%, #36a888, transparent 60%), linear-gradient(110deg, #062c32, #006659);
+}
+
+.rebroker-page .rb-banner::before {
+    content: "";
+    position: absolute;
+    width: 60%;
+    aspect-ratio: 1;
+    right: -5%;
+    top: -55%;
+    border: 1px solid #ffffff26;
+    border-radius: 50%;
+    box-shadow: 0 0 0 32px #ffffff09, 0 0 0 64px #ffffff09;
+}
+
+.rebroker-page .rb-brand {
+    position: absolute;
+    width: 35%;
+    top: 50%;
+    left: 7%;
+    transform: translateY(-50%);
+}
+
+.rebroker-page .rb-product {
+    position: absolute;
+    height: 97%;
+    right: 10%;
+    top: 1.5%;
+}
+
+.rebroker-page .rb-sads .rb-brand {
+    width: 26%;
+    left: 9%;
+}
+
+.rebroker-page .rb-sads .rb-product {
+    width: 59%;
+    height: auto;
+    right: 0;
+    top: -53%;
+}
+
+.rebroker-page .rb-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--rb-pad);
+}
+
+.rebroker-page .rb-body h3 {
+    width: 100%;
+    min-height: 25px;
+}
+
+.rebroker-page .rb-body .rb-link {
+    margin-top: auto;
+}
+
+@media (max-width: 782px) {
+    .rebroker-page {
+        --rb-gap: 14px;
+        --rb-pad: 16px;
+        margin-top: 16px;
+    }
+
+    .rebroker-page .rb-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rebroker-page .rb-summary {
+        gap: 10px;
+    }
+
+    .rebroker-page .rb-icon {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 520px) {
+    .rebroker-page .rb-copy {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .rebroker-page .rb-actions .button {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}

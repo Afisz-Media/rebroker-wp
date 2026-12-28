@@ -1,0 +1,53 @@
+name: Rebroker – kontrola jakości
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.4'
+          tools: composer:2.11.4, wp-cli
+          coverage: none
+
+      - name: Sprawdź manifest, plik blokady i zależności
+        run: |
+          composer validate --strict --no-plugins
+          composer audit --locked --no-plugins
+
+      - name: Sprawdź składnię plików PHP
+        run: git ls-files -z -- '*.php' | xargs -0 -r -n 50 php -l
+
+      - name: Zainstaluj narzędzia z composer.lock
+        run: composer install --prefer-dist --no-interaction --no-progress --no-scripts
+
+      - name: Raport standardów WordPressa
+        run: composer lint:style
+
+      - name: Sprawdź obsługę danych i zapytań SQL
+        run: composer lint
+
+      - name: Sprawdź powtarzalność ZIP-a i podpis aktualizacji z kluczem testowym
+        run: bash tests/test-release-signature.sh
+
+      - name: Zainstaluj lokalną paczkę na czystym WordPressie
+        if: github.ref_type != 'tag'
+        run: |
+          bash build-plugin.sh
+          version=$(awk '/^ \* Version:/ {print $3}' rebroker.php)
+          bash tests/ci-install.sh dist/local "$version"

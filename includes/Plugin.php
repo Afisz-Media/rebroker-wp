@@ -1,0 +1,171 @@
+<?php
+declare(strict_types=1);
+
+namespace Rebroker;
+
+use Rebroker\Admin\DeletionActions;
+use Rebroker\Admin\DeletionSettings;
+use Rebroker\Admin\RebrokerPage;
+use Rebroker\Updates\GitHubUpdates;
+use Rebroker\API\AgentsController;
+use Rebroker\API\OffersController;
+use Rebroker\API\MediaController;
+use Rebroker\PostTypes\AgentPostType;
+use Rebroker\PostTypes\OfferPostType;
+
+use function add_action;
+use function register_activation_hook;
+use function register_deactivation_hook;
+use function flush_rewrite_rules;
+use function get_post_type;
+use function in_array;
+
+final class Plugin
+{
+    public function boot(): void
+    {
+        (new RebrokerPage())->register();
+        (new DeletionSettings())->register();
+        (new DeletionActions())->register();
+        if (is_admin() || wp_doing_cron() || defined('WP_CLI')) {
+            GitHubUpdates::register();
+        }
+        add_action('init', [Capabilities::class, 'install'], 1);
+        add_action('init', [$this, 'registerPostTypes']);
+        add_action('rest_api_init', [$this, 'registerRestApi']);
+        add_action('before_delete_post', [ImportedImages::class, 'deleteForPost']);
+        add_action('init', [$this, 'rebroker_register_taxonomies']);
+
+        add_filter('pre_get_posts', [$this, 'rebroker_oferta_search_query']);
+        add_filter('pre_get_posts', [$this, 'num_posts_archive_agents']);
+        add_filter('wpseo_breadcrumb_links', function ($links) {
+
+            if ((get_post_type() == 'oferta')) {
+
+                $city = get_post_meta(get_the_ID(), 'cityName', true);
+                $transaction = get_post_meta(get_the_ID(), 'idAdType', true);
+                $type = get_post_meta(get_the_ID(), 'idCategory', true);
+
+                $breadcrumbTransaction[] = [
+                    'url' => "/oferty/?idAdType=$transaction",
+                    'text' => ucwords($transaction),
+                ];
+
+                array_splice($links, 2, 0, $breadcrumbTransaction);
+
+                $breadcrumbType[] = [
+                    'url' => "/oferty/?idAdType=$transaction&idCategory=$type",
+                    'text' => ucwords($type),
+                ];
+
+                array_splice($links, 3, 1, $breadcrumbType);
+
+                if ($city) {
+                    $breadcrumbCity[] = [
+                        'url' => "/oferty/?lokalizacja=$city&idAdType=$transaction&idCategory=$type",
+                        'text' => ucwords($city),
+                    ];
+
+                    array_splice($links, 4, 0, $breadcrumbCity);
+                }
+            }
+
+            return $links;
+        });
+
+        add_filter('redirect_canonical', static function ($redirect_url, $requested_url) {
+            if (!in_array(get_post_type(), ['oferta', 'agent'], true)) {
+                return $redirect_url;
+            }
+
+            if ($redirect_url !== $requested_url) {
+                global $wp_query;
+                $wp_query->set_404();
+                status_header(404);
+                nocache_headers();
+            }
+
+            return false;
+        }, 10, 2);
+
+        register_activation_hook(\REBROKER_PLUGIN_FILE, [$this, 'activate']);
+        register_deactivation_hook(\REBROKER_PLUGIN_FILE, [$this, 'deactivate']);
+    }
+
+    public function registerPostTypes(): void
+    {
+        (new OfferPostType())->register();
+        (new AgentPostType())->register();
+    }
+
+    public function registerRestApi(): void
+    {
+        (new OffersController())->register();
+        (new AgentsController())->register();
+        (new MediaController())->register();
+    }
+
+    public function rebroker_register_taxonomies()
+    {
+        // First register the taxonomy if not already registered elsewhere
+        if (!taxonomy_exists('offer_type')) {
+            register_taxonomy('offer_type', 'oferta', [
+                'label' => __('Offer Types', 'noe_importer'),
+                'hierarchical' => false,
+                'show_in_rest' => true,
+                'show_ui' => false,
+                'public' => true,
+                'capabilities' => ['assign_terms' => get_post_type_object('oferta')->cap->edit_posts],
+                'rewrite' => ['slug' => 'offer-type'],
+            ]);
+        }
+
+        // Add default terms only if they don't exist
+        $default_terms = [
+            'Mieszkania' => 'mieszkania',
+            'Domy' => 'domy',
+            'Działki' => 'dzialki',
+            'Lokale użytkowe' => 'lokale-uzytkowe',
+            'Budynki użytkowe' => 'budynki-uzytkowe',
+        ];
+
+        foreach ($default_terms as $term => $slug) {
+            if (!term_exists($term, 'offer_type')) {
+                wp_insert_term($term, 'offer_type', ['slug' => $slug]);
+            }
+        }
+    }
+
+    public function rebroker_oferta_search_query($query)
+    {
+        // buildOfferSearchQuery dostępne jest w motywie Rebroker
+        if (!function_exists('buildOfferSearchQuery')) {
+            return $query;
+        }
+
+        if ($query->is_archive() === true && $query->is_home() === false && $query->get('post_type') === 'oferta') {
+            $query = buildOfferSearchQuery($query);
+        }
+
+        return $query;
+    }
+
+    public function num_posts_archive_agents($query)
+    {
+        if (!is_admin() && $query->is_archive('agent') && $query->is_main_query()) {
+            $query->set('posts_per_page', 9);
+        }
+        return $query;
+    }
+
+    public function activate(): void
+    {
+        Capabilities::install();
+        flush_rewrite_rules();
+    }
+
+    public function deactivate(): void
+    {
+        flush_rewrite_rules();
+    }
+}
