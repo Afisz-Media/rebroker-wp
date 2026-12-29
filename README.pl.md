@@ -6,6 +6,8 @@ Publikuj oferty nieruchomości, zdjęcia i profile agentów na własnej stronie.
 
 **Wtyczka działa samodzielnie.** Do zarządzania ofertami, agentami i zdjęciami w WordPressie nie potrzebujesz konta Rebroker, CRM ani dodatkowych wtyczek.
 
+W **Rebroker → Widoki strony** kliknij **Włącz gotowe widoki**, aby wyświetlić listę ofert z filtrami, szczegóły oferty, listę agentów i profil agenta. Rebroker Modern zachowuje własne szablony.
+
 [![Pobierz wtyczkę (ZIP)](.github/download-pl.svg)](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip)
 
 | Bezpłatna wtyczka | Opcjonalny płatny import z CRM przez Rebroker API |
@@ -21,13 +23,14 @@ Rebroker wymaga WordPressa 6.0+ i PHP 8.0+. Zalecamy wspieraną wersję PHP (8.3
 
 1. [Pobierz rebroker.zip](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip). Paczka zawiera wszystkie wymagane biblioteki. Opcja **Code → Download ZIP** pobiera same źródła.
 2. W panelu WordPressa wybierz **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**. Wskaż plik ZIP, zainstaluj wtyczkę i ją włącz.
-3. W **Rebroker → Agenci** dodaj profil. W **Rebroker → Oferty** utwórz ofertę i przypisz jej opiekuna. Aby zapytać o automatyczny import ofert, wybierz **Rebroker → Kokpit → Zapytaj o podłączenie CRM**.
+3. W **Rebroker → Agenci** dodaj profil. W **Rebroker → Oferty** utwórz ofertę i przypisz jej opiekuna. Aby zapytać o automatyczny import ofert, wybierz **Rebroker → Kokpit → Wypróbuj bezpłatnie**.
+4. Gdy otrzymasz kod od Rebroker, otwórz **Rebroker → Kokpit → Mam kod aktywacyjny do importu z CRM**. Kod jest ważny 24 godziny.
 
 ![Kokpit z liczbą ofert i agentów oraz informacjami o imporcie z CRM](.wordpress-org/screenshot-1-pl.png)
 
 ## Automatyczny import z CRM przez Rebroker API
 
-Obsługujemy EstiCRM, IMO, Agencja5000, MediaRent, LocumNet, ASARI i Galactica Virgo przy [odpowiednim formacie eksportu](docs/pl/README.md#eksport-z-crm). Opłata roczna zależy od liczby aktywnych ofert. WordPress potrzebuje miejsca na publikowane dane, zdjęcia i miniatury. Archiwa eksportowe i skrypty konwertujące dane pozostają na serwerach Rebroker. [Zapytaj o podłączenie CRM](https://rebroker.pl/kontakt/)
+Obsługujemy EstiCRM, IMO, Agencja5000, MediaRent, LocumNet, ASARI, Galactica Virgo i wiele innych programów przy [odpowiednim formacie eksportu](docs/pl/README.md#eksport-z-crm). Do 50 aktywnych ofert koszt wynosi 16,67 zł netto miesięcznie w przeliczeniu. Wymagana płatność roczna wynosi 200 zł netto. [Pozostałe progi i zgłoszenie bez rejestracji](docs/pl/README.md#eksport-z-crm). WordPress potrzebuje miejsca na publikowane dane, zdjęcia i miniatury. Archiwa eksportowe i skrypty konwertujące dane pozostają na serwerach Rebroker. [Zapytaj o podłączenie CRM](https://rebroker.pl/kontakt/)
 
 ## Projekt
 

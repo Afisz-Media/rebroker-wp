@@ -4,19 +4,20 @@
 
 [Konfiguracja i hosting](README.md) · [Pola i wartości](fields.md) · [Poradnik dla twórców stron](developers.md)
 
-Skopiuj adres bazowy z **Rebroker → Kokpit**. Użyj HTTPS i osobnego konta WordPress z hasłem aplikacji w mechanizmie HTTP Basic. Nie umieszczaj danych dostępowych w kodzie, adresach ani logach. Wszystkie operacje, także odczyt, wymagają uprawnień. Publiczne strony opublikowanych wpisów pozostają dostępne.
+W WordPressie adres bazowy API zwraca funkcja PHP `rest_url('rebroker/v1/')`. Użyj HTTPS i osobnego konta WordPress z hasłem aplikacji w mechanizmie HTTP Basic. Nie umieszczaj danych dostępowych w kodzie, adresach ani logach. Wszystkie operacje, także odczyt, wymagają uprawnień. Publiczne strony opublikowanych wpisów pozostają dostępne.
 
 Poniższe ścieżki są względne wobec `rebroker/v1`. Przykładowy adres to `/wp-json/rebroker/v1/add-agent` przy przyjaznych odnośnikach lub `/?rest_route=/rebroker/v1/add-agent` przy prostych. Wysyłaj JSON z nagłówkiem `Content-Type: application/json`.
 
 | Metoda | Ścieżka | Zastosowanie |
 | --- | --- | --- |
+| GET | `/connection` | Test połączenia kodem. Wymaga konkretnego konta i hasła aplikacji utworzonych podczas aktywacji. Zwraca adres witryny, login i UUID hasła. |
 | POST | `/add-agent`, `/add-offer` | Import lub aktualizacja według identyfikatora CRM |
 | POST | `/media-from-url` | Import jednego zdjęcia według ID wpisu WordPressa |
 | POST | `/update-offer-meta` | Zmiana jednego dozwolonego pola oferty |
 | GET, POST | `/agents`, `/offers` | Lista do 10 wpisów na stronę (`?page=2`) lub publikacja z `title`, `content` i `meta` |
 | GET, POST, PUT, PATCH, DELETE | `/agents/{id}`, `/offers/{id}` | Odczyt, aktualizacja lub trwałe usunięcie według ID wpisu WordPressa |
 | GET | `/offers/count` | Liczba opublikowanych ofert |
-| DELETE | `/delete-all-offers` | Zbiorcze trwałe usuwanie, wymaga `manage_options` |
+| DELETE | `/delete-all-offers` | Przeniesienie do kosza opublikowanych ofert z importu danego konta |
 
 ## Przykład importu
 
@@ -65,13 +66,23 @@ Użyj witryny testowej. Pierwsze dwa żądania publikują wpisy. Po utworzeniu l
 
 W panelu „Użytkownicy” przypisz osobnemu kontu do synchronizacji wyłącznie rolę „Integrator Rebroker”. Jeśli korzystasz z istniejącego konta, najpierw sprawdź, czy służy wyłącznie do importu. Wtyczka rejestruje rolę przy aktywacji lub aktualizacji. Nie tworzy użytkowników ani nie zmienia im ról.
 
-Integrator może czytać, tworzyć, edytować, publikować i usuwać oferty oraz profile agentów, także dodane ręcznie i przez inne osoby. Może korzystać z list w panelu oraz przesyłać i wymieniać zdjęcia przez API Rebroker. Nie otrzymuje ogólnego dostępu do biblioteki mediów, edycji stron i artykułów ani zarządzania witryną. Kokpit, ustawienia Rebroker i polecenie API `/delete-all-offers` wymagają `manage_options`.
+Integrator może czytać, tworzyć, edytować, publikować i usuwać oferty oraz profile agentów, także dodane ręcznie i przez inne osoby. Może korzystać z list w panelu oraz przesyłać i wymieniać zdjęcia przez API Rebroker. Nie otrzymuje ogólnego dostępu do biblioteki mediów, edycji stron i artykułów ani zarządzania witryną. Kokpit i ustawienia Rebroker wymagają `manage_options`.
 
 Administrator i redaktor zachowują dostęp do ofert i agentów. Dla własnych ról użyj uprawnień z grup `rebroker_offers` i `rebroker_agents`. Przykładowo lista ofert w API wymaga `edit_rebroker_offers` oraz `edit_others_rebroker_offers`, a ich import wymaga dodatkowo `publish_rebroker_offers` i `edit_published_rebroker_offers`. Wtyczka sprawdza też prawo do edycji lub usunięcia konkretnego wpisu. Do przesłania zdjęcia potrzebne jest prawo edycji wpisu oraz `manage_rebroker_images` lub `upload_files`.
 
+## Synchronizacja V1 od wersji 2.2.3
+
+Obecny klient Rebroker korzysta z adresów `/wp-json/`. Przed włączeniem importu sprawdź ich dostępność. W razie potrzeby ustaw przyjazne odnośniki. Używaj osobnego konta dla każdego źródła danych.
+
+- `PUT /offers/{id}` z polem `meta.id` traktuje `meta.idAgent` jako ID agenta z CRM. Brak dopasowania zachowuje dotychczasowe przypisanie. Pusty tekst je usuwa.
+- Integrator może wysłać `POST /wp-json/wp/v2/media` jako `multipart/form-data` z jednym obrazem `file` i numerem `post` edytowalnej oferty lub profilu agenta. Obowiązują te same formaty i limity co dla zdjęć z URL. Rebroker oznacza taki plik jako zaimportowany.
+- Po przesłaniu obrazów zapisz ich identyfikatory przez `POST /update-offer-meta`. Użyj klucza `_offer_photos` dla zdjęć lub `_offer_plans` dla planów. Przykładowe dane to `{"post_id":456,"meta_key":"_offer_photos","meta_value":"78|79"}`. Obrazy muszą należeć do tej oferty. Błędna lista pozostawia poprzednią wartość i zwraca HTTP 400.
+- `DELETE /delete-all-offers` wymaga uprawnień do zarządzania i usuwania ofert oraz `sync_rebroker_imports` (Integrator Rebroker) lub `manage_options`. Do kosza trafiają tylko opublikowane oferty oznaczone przy pierwszym udanym imporcie przez `/add-offer` od wersji 2.2.3 dla tego konta. Wpisy ręczne, nieoznaczone oraz oznaczone przez inne konta pozostają bez zmian. Przy wyłączonym koszu API zwraca HTTP 409.
+- Pełny import najpierw przenosi oferty do kosza. Ponowne przesłanie tego samego ID z CRM przywraca ofertę. Po przerwaniu importu sprawdź kosz przed jego opróżnieniem. Po zmianie konta lub aktualizacji sprawdź też starsze oferty, których nie ma już w eksporcie.
+
 ## Jakie pola zwraca API Rebroker?
 
-W odpowiedziach dla agentów i ofert pole `meta` zawiera wyłącznie zapisane pola formularza Rebroker właściwe dla danego typu wpisu. Dla ofert dostępne są również `id` (identyfikator z CRM), `title` i `district`. Każde pole zachowuje dotychczasowy format listy wartości. Pola chronione przez WordPress są pomijane.
+W odpowiedziach dla agentów i ofert pole `meta` zawiera wyłącznie zapisane pola formularza Rebroker właściwe dla danego typu wpisu. Dla ofert dostępne są również `id` (identyfikator z CRM), `title`, `district` i `areaFlat`. Każde pole zachowuje dotychczasowy format listy wartości. Spośród pól chronionych API zwraca jedynie prawidłowe listy zdjęć i planów oferty.
 
 Listę agentów możesz filtrować po udostępnionych polach, np. `GET /agents?meta_key=idAgent&meta_value=123`. Filtr po polu spoza listy zwraca HTTP 403. Ograniczenie odczytu nie usuwa danych z WordPressa. Dla własnych pól używaj odrębnych nazw, ponieważ WordPress przechowuje wartości o tym samym kluczu razem.
 
@@ -113,7 +124,7 @@ W sekcji Rebroker → Ustawienia administrator może osobno ustawić pomijanie k
 
 Przy pomijaniu kosza sprawdź tytuły i identyfikatory wpisów przed potwierdzeniem trwałego usunięcia. Wpisy w koszu zachowują zdjęcia do czasu opróżnienia kosza. Zmiana ustawień nie usuwa wpisów już umieszczonych w koszu. Przy trwałym usuwaniu wpisu obowiązują te same zasady ochrony załączników co przy imporcie.
 
-Ustawienia dotyczą panelu WordPressa. Polecenia usunięcia przez API Rebroker są zawsze trwałe. Wyłączenie wtyczki pozostawia dane w WordPressie.
+Ustawienia dotyczą panelu WordPressa. Polecenia usuwania pojedynczych wpisów przez API są trwałe. Wyłączenie wtyczki pozostawia dane w WordPressie.
 
 ## Co się stanie, gdy CRM ponownie wyśle wpis z kosza?
 

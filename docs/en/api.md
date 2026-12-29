@@ -4,19 +4,20 @@
 
 [Setup and hosting](README.md) · [Fields and values](fields.md) · [Developer guide](developers.md)
 
-Copy the base URL from **Rebroker → Dashboard**. Use HTTPS with a dedicated WordPress account and a separate application password using HTTP Basic authentication. Keep credentials out of code, URLs and logs. All routes, including reads, require authorization. Public pages of published posts remain available.
+In WordPress, call `rest_url('rebroker/v1/')` in PHP to get the API base URL. Use HTTPS with a dedicated WordPress account and a separate application password using HTTP Basic authentication. Keep credentials out of code, URLs and logs. All routes, including reads, require authorization. Public pages of published posts remain available.
 
 Paths below are relative to `rebroker/v1`. For example, use `/wp-json/rebroker/v1/add-agent` with pretty permalinks or `/?rest_route=/rebroker/v1/add-agent` with plain permalinks. Send JSON with `Content-Type: application/json`.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
+| GET | `/connection` | Tests a code-based connection using its dedicated account and exact application password. Returns site URL, login and password UUID. |
 | POST | `/add-agent`, `/add-offer` | Import or update by CRM identifier |
 | POST | `/media-from-url` | Import one image by WordPress post ID |
 | POST | `/update-offer-meta` | Update one allowed listing field |
 | GET, POST | `/agents`, `/offers` | List up to 10 items per page (`?page=2`) or publish with `title`, `content` and `meta` |
 | GET, POST, PUT, PATCH, DELETE | `/agents/{id}`, `/offers/{id}` | Read, update or permanently delete by WordPress post ID |
 | GET | `/offers/count` | Count published listings |
-| DELETE | `/delete-all-offers` | Bulk permanent deletion, requires `manage_options` |
+| DELETE | `/delete-all-offers` | Move published listings imported by this account to the Trash |
 
 ## Example import
 
@@ -63,13 +64,23 @@ Use a disposable site. The first two calls publish real posts. Each successful c
 
 ## Permissions
 
-Assign only **Rebroker Integrator** to the dedicated user. Activation or upgrade registers the role without creating users or changing their assignments. The role can list, publish, edit and delete all listings and agent profiles, including manually entered posts by other users. It can replace images through this API. It does not grant general Media Library, page, blog post or site administration access. The dashboard, settings and bulk API deletion require `manage_options`.
+Assign only **Rebroker Integrator** to the dedicated user. Activation or upgrade registers the role without creating users or changing their assignments. The role can list, publish, edit and delete all listings and agent profiles, including manually entered posts by other users. It can replace images through this API. It does not grant general Media Library, page, blog post or site administration access. The dashboard and settings require `manage_options`.
 
 Administrators and editors can manage both post types. For custom roles, use the `rebroker_offers` and `rebroker_agents` capability groups. Listing offers requires `edit_rebroker_offers` and `edit_others_rebroker_offers`. Imports also require `publish_rebroker_offers` and `edit_published_rebroker_offers`. Individual operations check access to the target post. Image imports require edit access plus `manage_rebroker_images` or `upload_files`.
 
+## V1 synchronization since 2.2.3
+
+The current Rebroker client uses `/wp-json/` paths. Check these paths before enabling imports and enable pretty permalinks if necessary. Use a separate account for each feed.
+
+- `PUT /offers/{id}` with `meta.id` treats `meta.idAgent` as an external agent ID. A missing match preserves the current assignment. An empty string clears it.
+- Rebroker Integrators can send a multipart `POST /wp-json/wp/v2/media` with a single image `file` and the `post` ID of an editable listing or agent. The same formats and limits apply as for URL imports. Rebroker marks this file as imported.
+- After uploading, send `POST /update-offer-meta` with `_offer_photos` or `_offer_plans`. For example, send `{"post_id":456,"meta_key":"_offer_photos","meta_value":"78|79"}`. Only images attached to the listing are accepted. Invalid lists return HTTP 400 and preserve the previous value. Reads include valid galleries and floor plans in `meta`.
+- `DELETE /delete-all-offers` requires listing management and deletion permissions plus `sync_rebroker_imports` (Rebroker Integrator) or `manage_options`. Only published listings marked for this account on their first successful `/add-offer` import since 2.2.3 move to the Trash. Manual, unmarked and other accounts' listings are retained. The API returns HTTP 409 if the Trash is disabled.
+- A full import moves listings to the Trash before importing the next batch. Reimporting the same CRM ID restores the listing. If an import stops, check the Trash before it empties. After upgrading or changing accounts, also review older listings missing from the feed.
+
 ## Fields and matching
 
-- Read responses include the WordPress `id`, rendered title and content and saved [Rebroker fields](fields.md) in `meta`, each as a list of values. Listings also allow `id` (CRM identifier inside `meta`), `title` and `district`. Filter profiles with `GET /agents?meta_key=idAgent&meta_value=A-17`. Filtering on an unlisted key returns 403.
+- Read responses include the WordPress `id`, rendered title and content and saved [Rebroker fields](fields.md) in `meta`, each as a list of values. Listings also allow `id` (CRM identifier inside `meta`), `title`, `district` and `areaFlat`. Filter profiles with `GET /agents?meta_key=idAgent&meta_value=A-17`. Filtering on an unlisted key returns 403.
 - Imports and generic `meta` writes skip unknown fields, protected keys, fields for another type and unauthorized changes. Imported arrays become pipe-separated strings. Only `/add-agent` sets the profile's external `idAgent` and only `/add-offer` sets the external listing ID. A successful response does not imply that every extra CRM field was saved. For one field use its exact case with `/update-offer-meta`.
 - From 2.2.1, supply `price`, `pricePM` and `rent` as finite numbers or numeric strings with a decimal point if needed. Zero is valid. Supply a valid agent `email`. Use an empty string to clear a field. An invalid value returns HTTP 400 before the post or its photos change.
 - When linking a listing, Rebroker looks for an exact, case-sensitive CRM ID among published agent profiles. Multiple published matches return HTTP 409.

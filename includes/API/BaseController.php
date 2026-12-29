@@ -125,7 +125,7 @@ abstract class BaseController extends \WP_REST_Controller
                 default => [],
             };
             // The offer importer and location column use these additional fields.
-            $keys = $this->post_type === 'oferta' ? ['id', 'title', 'district'] : [];
+            $keys = $this->post_type === 'oferta' ? ['id', 'title', 'district', 'areaFlat'] : [];
             foreach ($groups as $fields) {
                 array_push($keys, ...array_keys($fields));
             }

@@ -41,9 +41,12 @@ files=(
     rebroker.php index.php readme.txt LICENSE
     languages/rebroker-pl_PL.po languages/rebroker-pl_PL.mo
     assets/css/admin.css assets/css/rebroker-page.css
+    assets/css/views.css templates/{offers,offer,agents,agent}.html templates/site.php
+    includes/Views/{Templates,Renderer,Frontend,Filters}.php includes/Admin/ViewsPage.php
+    assets/images/rebroker-icon.png
     assets/js/rebroker-page.js assets/js/rebroker-delete.js
     includes/Plugin.php includes/Capabilities.php includes/ImportedImages.php includes/functions.php
-    includes/Admin/{RebrokerPage,DeletionSettings,DeletionActions}.php
+    includes/Admin/{RebrokerPage,Activation,CrmInquiry,DeletionSettings,DeletionActions}.php
     includes/API/{Base,Agents,Offers,Media}Controller.php
     includes/PostTypes/{Agent,Offer}PostType.php includes/PostTypes/SavesMetaFields.php
     includes/PostTypes/Config/{Agent,Offer}MetaFields.php

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Rebroker\API;
 
+use Rebroker\Capabilities;
 use Rebroker\ImportedImages;
 use function rest_ensure_response;
 use function get_posts;
@@ -23,6 +24,8 @@ class OffersController extends BaseController
 {
     protected string $post_type = 'oferta';
     protected const IMPORT_ID_KEY = 'id';
+    private const IMPORT_USER = '_rebroker_import_user';
+    private const GALLERY_KEYS = ['_offer_photos', '_offer_plans'];
 
     public function register(): void
     {
@@ -69,7 +72,9 @@ class OffersController extends BaseController
             [
                 'methods' => \WP_REST_Server::DELETABLE,
                 'callback' => [$this, 'delete_all_items'],
-                'permission_callback' => static fn() => current_user_can('manage_options'),
+                'permission_callback' => fn() => $this->canManageItems()
+                    && current_user_can(get_post_type_object($this->post_type)->cap->delete_published_posts)
+                    && (current_user_can('manage_options') || current_user_can(Capabilities::SYNC)),
             ],
         ]);
 
@@ -131,6 +136,47 @@ class OffersController extends BaseController
         return rest_ensure_response($items);
     }
 
+    public function prepare_item_for_response($item, $request)
+    {
+        $response = parent::prepare_item_for_response($item, $request);
+        if (is_wp_error($response)) {
+            return $response;
+        }
+        $data = $response->get_data();
+        foreach (self::GALLERY_KEYS as $key) {
+            $value = get_post_meta($item->ID, $key, true);
+            if ($value !== '' && $this->validGallery($item->ID, $value)) {
+                $data['meta'][$key] = [$value];
+            }
+        }
+        $response->set_data($data);
+        return $response;
+    }
+
+    private function validGallery(int $postId, mixed $value): bool
+    {
+        if (!is_string($value) || $value === '') {
+            return false;
+        }
+        $ids = explode('|', $value);
+        foreach ($ids as $id) {
+            if ((int) $id < 1 || (string) (int) $id !== $id) {
+                return false;
+            }
+        }
+
+        $attached = get_posts([
+            'post_type' => 'attachment',
+            'post_status' => 'inherit',
+            'post_mime_type' => 'image',
+            'post_parent' => $postId,
+            'post__in' => $ids,
+            'posts_per_page' => -1,
+            'fields' => 'ids',
+        ]);
+        return !array_diff($ids, $attached);
+    }
+
     public function get_item($request)
     {
         $offer_id = isset($request['id']) ? (int) $request['id'] : 0;
@@ -151,6 +197,12 @@ class OffersController extends BaseController
     public function create_item($request)
     {
         $error = $this->validateMetaFields($request['meta']);
+        if ($error) {
+            return $error;
+        }
+
+        $meta = $request['meta'] ?? [];
+        $error = $this->resolveAgent($meta, false);
         if ($error) {
             return $error;
         }
@@ -184,7 +236,7 @@ class OffersController extends BaseController
             return $post_id;
         }
 
-        $this->saveMetaFields($post_id, $request['meta']);
+        $this->saveMetaFields($post_id, $meta);
 
         $this->log('Offer created successfully', [
             'offer_id' => $post_id,
@@ -194,9 +246,49 @@ class OffersController extends BaseController
         return $this->get_item(['id' => $post_id]);
     }
 
+    // Both add-offer and the V1 PUT payload carry the external agent ID.
+    private function resolveAgent(array &$meta, bool $import = true): ?\WP_Error
+    {
+        if (!array_key_exists('idAgent', $meta)) {
+            return null;
+        }
+        $id = $meta['idAgent'];
+        if (!is_string($id) && !is_int($id)) {
+            return new \WP_Error('invalid_agent_id', 'Invalid agent ID.', ['status' => 400]);
+        }
+        $id = trim((string) $id);
+        if ($id === '') {
+            $meta['idAgent'] = '';
+            return null;
+        }
+        // Direct WordPress edits without an external listing ID may use the profile post ID.
+        if (!$import && (string) (int) $id === $id && (int) $id > 0
+            && get_post_type((int) $id) === 'agent' && get_post_status((int) $id) === 'publish') {
+            $meta['idAgent'] = $id;
+            return null;
+        }
+        $agent = (new AgentsController())->findPublishedAgent($id);
+        if (is_wp_error($agent)) {
+            return $agent;
+        }
+        if ($agent) {
+            $meta['idAgent'] = (string) $agent;
+        } else {
+            // An unresolved CRM ID must never become a WordPress post ID.
+            unset($meta['idAgent']);
+        }
+        return null;
+    }
+
     public function update_item($request)
     {
         $error = $this->validateMetaFields($request['meta']);
+        if ($error) {
+            return $error;
+        }
+
+        $meta = $request['meta'] ?? [];
+        $error = $this->resolveAgent($meta, isset($meta['id']));
         if ($error) {
             return $error;
         }
@@ -236,7 +328,7 @@ class OffersController extends BaseController
             return $post_id;
         }
 
-        $this->saveMetaFields($post_id, $request['meta']);
+        $this->saveMetaFields($post_id, $meta);
 
         $this->log('Offer updated successfully', [
             'offer_id' => $post_id,
@@ -272,37 +364,35 @@ class OffersController extends BaseController
 
     public function delete_all_items(\WP_REST_Request $request)
     {
-        $args = [
-            'post_type' => $this->post_type,
-            'posts_per_page' => -1,
-            'post_status' => 'any',
-            'fields' => 'ids',
-        ];
-
-        $oferta_posts = get_posts($args);
-        $this->log('Deleting all offers', [
-            'posts_found' => count($oferta_posts),
-        ]);
-        $deleted_count = 0;
-
-        foreach ($oferta_posts as $post_id) {
-            if (!$this->canAccessPost((int) $post_id, 'delete_post')) {
-                continue;
-            }
-            $deleted = wp_delete_post($post_id, true);
-            if ($deleted) {
-                $deleted_count++;
-            }
+        // V1 sends this before the new batch. Keep the previous posts recoverable
+        // and let add-offer restore matching CRM IDs with the same WordPress ID.
+        if (!EMPTY_TRASH_DAYS) {
+            return new \WP_Error('trash_disabled', 'Full imports require the WordPress Trash.', ['status' => 409]);
         }
 
-        $this->log('Bulk offer deletion completed', [
-            'deleted_count' => $deleted_count,
+        $user = get_current_user_id();
+        $ids = get_posts([
+            'post_type' => $this->post_type,
+            'post_status' => 'publish',
+            'posts_per_page' => -1,
+            'fields' => 'ids',
+            'meta_key' => self::IMPORT_USER,
+            'meta_value' => (string) $user,
         ]);
+        $count = 0;
+        foreach ($ids as $id) {
+            if (get_post_meta($id, self::IMPORT_USER, true) !== (string) $user
+                || get_post_meta($id, self::IMPORT_ID_KEY, true) === ''
+                || get_post_status($id) !== 'publish' || !$this->canAccessPost($id, 'delete_post')) {
+                continue;
+            }
+            if (!wp_trash_post($id) || get_post_status($id) !== 'trash') {
+                return new \WP_Error('trash_failed', 'Could not move an imported listing to the Trash.', ['status' => 409]);
+            }
+            ++$count;
+        }
 
-        return rest_ensure_response([
-            'deleted' => $deleted_count,
-            'message' => "$deleted_count 'oferta' posts deleted."
-        ]);
+        return rest_ensure_response(['deleted' => $count, 'message' => "$count imported listings moved to the Trash."]);
     }
 
     public function get_items_count(): \WP_REST_Response
@@ -429,21 +519,9 @@ class OffersController extends BaseController
                 return $error;
             }
 
-            // Resolve the CRM ID against published profiles only, with the same exact match as imports.
-            if (!empty($meta['idAgent'])) {
-                if ((!is_int($meta['idAgent']) && !is_string($meta['idAgent'])) || trim((string) $meta['idAgent']) === '') {
-                    return new \WP_Error('invalid_agent_id', 'Invalid agent ID.', ['status' => 400]);
-                }
-                $agentId = (new AgentsController())->findPublishedAgent(trim((string) $meta['idAgent']));
-                if (is_wp_error($agentId)) {
-                    return $agentId;
-                }
-                if ($agentId) {
-                    $meta['idAgent'] = (string) $agentId;
-                    $this->log('Agent linked to offer', ['agent_id' => $agentId]);
-                } else {
-                    unset($meta['idAgent']);
-                }
+            $error = $this->resolveAgent($meta);
+            if ($error) {
+                return $error;
             }
 
             $title = $meta['title'] ?? '';
@@ -497,6 +575,8 @@ class OffersController extends BaseController
                 return new \WP_Error('insert_failed', 'Failed to insert post: ' . $post_id->get_error_message(), ['status' => 500]);
             }
 
+            // Only a successful CRM import establishes ownership for a future full sync.
+            add_post_meta($post_id, self::IMPORT_USER, get_current_user_id(), true);
             $deleted_images = ImportedImages::deleteForPost($post_id);
             $this->log('Offer post processed successfully', [
                 'post_id' => $post_id,
@@ -536,7 +616,8 @@ class OffersController extends BaseController
 
         $post_id = (int)$params['post_id'];
         $meta_key = $params['meta_key'];
-        if (!is_string($meta_key) || !$this->isWritableMetaKey($meta_key)) {
+        $gallery = in_array($meta_key, self::GALLERY_KEYS, true);
+        if (!is_string($meta_key) || (!$gallery && !$this->isWritableMetaKey($meta_key))) {
             return new \WP_Error('invalid_meta_key', 'This offer field cannot be updated.', ['status' => 400]);
         }
         $meta_value = $params['meta_value'] ?? '';
@@ -550,10 +631,26 @@ class OffersController extends BaseController
             return new \WP_Error('not_found', 'Offer not found', ['status' => 404]);
         }
 
-        if (!current_user_can('edit_post_meta', $post_id, $meta_key)) {
+        if ($gallery) {
+            if (!$this->canAccessPost($post_id, 'edit_post')
+                || (!current_user_can(Capabilities::IMAGES, $post_id) && !current_user_can('upload_files'))) {
+                return new \WP_Error('rest_forbidden', 'Cannot edit listing images.', ['status' => 403]);
+            }
+            if (!$this->validGallery($post_id, $meta_value)) {
+                return new \WP_Error('invalid_gallery', 'Expected image IDs attached to this listing.', ['status' => 400]);
+            }
+        } elseif (!current_user_can('edit_post_meta', $post_id, $meta_key)) {
             return new \WP_Error('rest_forbidden', 'Cannot edit this offer field.', ['status' => 403]);
         }
 
+        if ($meta_key === 'idAgent') {
+            $meta = ['idAgent' => $meta_value];
+            $error = $this->resolveAgent($meta, false);
+            if ($error || !isset($meta['idAgent'])) {
+                return $error ?? new \WP_Error('invalid_agent_id', 'Agent not found.', ['status' => 400]);
+            }
+            $meta_value = $meta['idAgent'];
+        }
         $error = $this->validateMetaFields([$meta_key => $meta_value]);
         if ($error) {
             return $error;

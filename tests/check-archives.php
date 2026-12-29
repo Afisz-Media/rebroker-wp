@@ -9,14 +9,19 @@ foreach (['oferty', 'agenci'] as $slug) {
     }
 }
 
-foreach (['agent', 'oferta'] as $type) {
+foreach ([['agent', ''], ['oferta', 'mieszkania'], ['oferta', '']] as [$type, $term]) {
     $id = wp_insert_post([
         'post_type' => $type, 'post_title' => "Test linku $type", 'post_status' => 'publish',
-        'tax_input' => $type === 'oferta' ? ['offer_type' => 'mieszkania'] : [],
+        'tax_input' => $term ? ['offer_type' => $term] : [],
     ]);
     $url = get_permalink($id);
-    if (!$id || !$url || !get_post_type_archive_link($type) || url_to_postid($url) !== $id) {
+    $archive = get_post_type_archive_link($type);
+    if (!$id || !$url || !$archive || url_to_postid($url) !== $id) {
         WP_CLI::error("Odnośnik $type nie prowadzi do właściwego wpisu ($url).");
+    }
+    $expected = $type === 'oferta' ? ($term ?: 'oferta') . "/test-linku-oferta_$id/" : 'test-linku-agent/';
+    if ($url !== $archive . $expected || str_contains(wp_parse_url($url, PHP_URL_PATH), '//')) {
+        WP_CLI::error("Niepoprawny adres $type ($url), oczekiwano $archive$expected.");
     }
     $GLOBALS['wp_query'] = $GLOBALS['wp_the_query'] = new WP_Query();
     $GLOBALS['wp_query']->query(['post_type' => $type, 'p' => $id]);

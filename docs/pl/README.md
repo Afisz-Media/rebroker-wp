@@ -4,19 +4,48 @@
 
 [Instalacja](../../README.pl.md#instalacja) · [API i prywatność](api.md) · [Słownik pól](fields.md) · [Motywy, ACF, Elementor i filtry](developers.md) · [Polski opis do katalogu](wordpress-org.md)
 
+## Pierwsze uruchomienie
+
+Po aktywacji kliknij **Rozpocznij konfigurację** lub otwórz **Rebroker → Kokpit**. Na nowej witrynie włącz gotowe widoki. Jeśli masz już własne szablony ofert i agentów, pomiń ten krok. Po opublikowaniu agenta i oferty instrukcja zniknie. Do ręcznego dodawania ofert nie potrzebujesz kodu. Kod służy wyłącznie do podłączenia importu z CRM.
+
+Jeśli Modern wymaga starej wtyczki, zaktualizuj motyw przed przejściem na publiczną wersję Rebroker. Nie włączaj równocześnie dwóch kopii wtyczki.
+
 ## Pierwsza oferta
 
 1. W **Rebroker → Agenci** dodaj profil. Sprawdź, które dane kontaktowe możesz opublikować.
 2. W **Rebroker → Oferty** utwórz ofertę, wybierz agenta, uzupełnij lokalizację, cenę, walutę i metraż oraz dodaj zdjęcia. W przypadku inwestycji utwórz osobną ofertę dla każdego lokalu.
-3. Otwórz podgląd strony w swoim motywie. Sprawdź widok na telefonie, wielkość zdjęć, dokładność lokalizacji i odnośnik do kontaktu. Rebroker dostarcza dane. Motyw odpowiada za wygląd kart ofert, filtrów i stron szczegółów.
+3. Otwórz podgląd strony w swoim motywie. Sprawdź widok na telefonie, wielkość zdjęć, dokładność lokalizacji i odnośnik do kontaktu.
 
 Język panelu zależy od języka użytkownika WordPressa. W **Użytkownicy → Profil** wybierz polski lub angielski, jeśli język jest zainstalowany. Zmiana języka nie zmienia wartości zapisanych z CRM.
 
 Od wersji 2.2.1 Rebroker odświeża bezpośrednie odnośniki po aktywacji i aktualizacji z poprzednich wersji. Limit dziewięciu wpisów na stronę dotyczy tylko głównego archiwum agentów. Pozostałe archiwa zachowują własne ustawienia.
 
+## Widoki ofert i agentów
+
+1. W **Rebroker → Widoki strony** sprawdź cztery podglądy na komputerze i telefonie. Podgląd pokazuje opublikowane wpisy lub przykłady, gdy lista jest pusta. Pomija style motywu oraz funkcje interaktywne.
+2. Upewnij się, że możesz opublikować telefony i adresy e-mail agentów. Kliknij **Włącz gotowe widoki**. Pod tymi samymi adresami pojawią się listy i strony szczegółów. Wtyczka nie tworzy dodatkowych stron. Linki **Zobacz oferty** i **Zobacz agentów** możesz dodać do menu witryny.
+3. Aby cofnąć zmianę, kliknij **Wróć do widoków motywu**. WordPress zachowa treść i własne wersje HTML. Ustawienia są osobne dla każdego motywu. Rebroker Modern oraz jego motywy potomne nadal korzystają z własnych szablonów.
+
+Opcjonalnie rozwiń **Zaawansowane — edytuj HTML**. Wybierz **Podgląd zmian**, a następnie **Zapisz HTML**. Zapis od razu zmieni aktywny widok. Aby przywrócić wybrany szablon, wybierz **Wczytaj domyślny HTML** i zapisz. [Zasady edycji](developers.md)
+
 ## Eksport z CRM
 
-Ręczne dodawanie ofert jest bezpłatne. Aby automatycznie publikować oferty i zdjęcia z CRM, zamów import przez Rebroker API w Afisz Media. Opłata roczna zależy od liczby aktywnych ofert. Możemy rozliczać się z zamawiającym stronę lub z jej wykonawcą. [Cennik](https://rebroker.pl/cennik/) · [Zamów konfigurację](https://rebroker.pl/kontakt/)
+Ręczne dodawanie ofert pozostaje bezpłatne. W **Rebroker → Kokpit → Wypróbuj bezpłatnie** wybierz program i liczbę aktywnych ofert. Jeśli Twojego programu nie ma na liście, wybierz **Inny CRM**. Możesz też wybrać **Nie wiem**. Sprawdź dane kontaktowe, potwierdź zgodę na przekazanie danych i wyślij zapytanie. Zgłoszenie jest bezpłatne i nie wymaga rejestracji w Rebroker.
+
+Na nowej stronie możesz bezpłatnie sprawdzić import do 5 ofert przez 14 dni. Po uzgodnieniu terminu z zespołem Rebroker wyślij pełny eksport z CRM. Oferty zostaną opublikowane na stronie. Kolejne paczki aktualizują te same oferty. Po teście synchronizacja się zatrzyma, a wpisy pozostaną na stronie. Po zakupie abonamentu kliknij **Sprawdź połączenie** i wyślij ponownie pełny eksport. Zachowaj istniejące połączenie.
+
+**Wymagana płatność roczna za jedną stronę.** Kwota miesięczna służy do porównania kosztów. [Cennik](https://rebroker.pl/cennik/)
+
+| Aktywne oferty | Miesięcznie w przeliczeniu | Płatność roczna |
+| --- | ---: | ---: |
+| Do 50 | 16,67 zł netto | 200 zł netto |
+| 51–100 | 33,33 zł netto | 400 zł netto |
+| 101–250 | 50 zł netto | 600 zł netto |
+| Powyżej 250 | Wycena indywidualna | Wycena indywidualna |
+
+Wtyczka korzysta z poczty WordPressa. Po potwierdzeniu wyśle do Afisz Media na bok@afiszmedia.pl dane z formularza, adres strony, adres REST API i wersję wtyczki. Nie podawaj haseł ani kodów dostępu. Przy problemach z pocztą użyj [formularza kontaktowego](https://rebroker.pl/kontakt/). Samo zapytanie nie tworzy konta, nie przyznaje dostępu ani nie uruchamia importu.
+
+Afisz Media potwierdzi zgodność eksportu i cenę. Po akceptacji pomożemy skonfigurować eksport i przetestować pierwszą ofertę. Możemy rozliczać się z zamawiającym stronę lub z jej wykonawcą.
 
 | CRM | NOE v2.0 (Nieruchomosci-online.pl) | Domy.pl |
 | --- | :---: | :---: |
@@ -25,10 +54,12 @@ Ręczne dodawanie ofert jest bezpłatne. Aby automatycznie publikować oferty i 
 
 [Sprawdź format eksportu](https://rebroker.pl/automatyczne-importy-ofert-do-wordpress/) w swojej wersji i konfiguracji programu. Jeśli Twojego CRM nie ma na liście, podaj nam dostępny format eksportu. Zakres pól, zdjęć i informacji o wycofaniu oferty zależy od eksportu.
 
-1. Afisz Media przekazuje adres hosta i dane dostępowe do eksportu. Wprowadź je wyłącznie w konfiguracji eksportu w CRM.
-2. Utwórz w WordPressie osobne konto z rolą **Integrator Rebroker** i hasłem aplikacji. Adres REST API znajdziesz w **Rebroker → Kokpit**. Dane dostępowe przekaż bezpiecznym kanałem.
+1. W **Rebroker → Kokpit → Mam kod aktywacyjny do importu z CRM** sprawdź adres strony. Wpisz jednorazowy kod od Afisz Media w ciągu 24 godzin od jego wystawienia. Zapoznaj się z uprawnieniami i zatwierdź połączenie. Wtyczka tworzy osobne konto **Integrator Rebroker** i hasło aplikacji. Nie musisz przekazywać hasła administratora.
+2. Po teście połączenia Afisz Media przekaże adres hosta i dane do eksportu. Wprowadź je wyłącznie w konfiguracji CRM. Do importu potrzebujesz aktywnego planu i eksportu.
 3. CRM wysyła paczki według ustalonego harmonogramu. Serwery Rebroker odbierają je na dedykowanej przestrzeni dyskowej, uruchamiają skrypty rozpakowujące i konwertujące dane, a następnie przesyłają zmiany przez uwierzytelnione połączenie HTTPS do REST API WordPressa. WordPress pobiera zdjęcia do biblioteki mediów.
 4. Na stronie testowej sprawdź przykładową ofertę, zmianę ceny, powiązanie z agentem, galerię i wycofanie oferty. Dopiero wtedy włącz pełny eksport.
+
+Aktywacja kodem wymaga pojedynczej witryny HTTPS, publicznego adresu IPv4, haseł aplikacji, obsługi nagłówka Authorization i REST API pod `/wp-json/`. W razie przerwania aktywacji wybierz **Sprawdź połączenie**. Przed zmianą domeny lub wyłączeniem wtyczki wybierz **Odłącz Rebroker** i potwierdź. Odłączenie unieważnia wyłącznie hasło tej integracji. Konto pozostaje autorem ofert. Umowa pozostaje w mocy. Do ponownego połączenia poproś o nowy kod. Dotychczasowe integracje ręczne działają jak wcześniej.
 
 **Wymagania hostingu.** Na serwerze strony nie trzeba rezerwować miejsca na archiwa eksportowe ani uruchamiać długich skryptów do ich obsługi. To ułatwia import na hostingach z krótkim limitem czasu wykonywania skryptów. WordPress nadal obsługuje żądania API i tworzy miniatury. Potrzebuje dostępu do uwierzytelnionych połączeń HTTPS, możliwości pobierania zdjęć, pamięci, miejsca na pliki tymczasowe, bazę danych, zdjęcia i miniatury. Nadal obowiązują limity i reguły bezpieczeństwa hostingu.
 
@@ -38,7 +69,7 @@ Częstotliwość zmian zależy od harmonogramu eksportu z CRM. Wtyczka nie odpyt
 
 ![Ustawienia usuwania ofert i agentów](../../.wordpress-org/screenshot-2-pl.png)
 
-W **Rebroker → Ustawienia** administrator osobno wybiera sposób usuwania ofert i agentów. Domyślnie oferty są usuwane trwale po potwierdzeniu, a agenci trafiają do kosza. Aby móc przywracać oferty, wyłącz ich trwałe usuwanie i sprawdź, czy WordPress ma włączony kosz. Usunięcia przez REST API są zawsze trwałe. Przed wycofaniem oferty sprawdź [zasady usuwania zdjęć i ponownego importu](api.md).
+W **Rebroker → Ustawienia** administrator osobno wybiera sposób usuwania ofert i agentów. Domyślnie oferty są usuwane trwale po potwierdzeniu, a agenci trafiają do kosza. Aby móc przywracać oferty, wyłącz ich trwałe usuwanie i sprawdź, czy WordPress ma włączony kosz. Usunięcie pojedynczego wpisu przez REST API jest trwałe. Pełny import przenosi do kosza tylko oferty oznaczone jako zaimportowane przez dane konto. Przed wycofaniem oferty sprawdź [zasady usuwania zdjęć i ponownego importu](api.md).
 
 ## Migracja
 

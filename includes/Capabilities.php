@@ -9,17 +9,13 @@ final class Capabilities
     public const OFFER = 'rebroker_offer';
     public const AGENT = 'rebroker_agent';
     public const IMAGES = 'manage_rebroker_images';
+    public const SYNC = 'sync_rebroker_imports';
 
-    private const VERSION = '1';
+    private const VERSION = '2';
     private const OPTION = 'rebroker_roles_version';
 
-    public static function install(): void
+    private static function postCapabilities(): array
     {
-        // Also runs on the first request after an upgrade, per site on multisite.
-        if (get_option(self::OPTION) === self::VERSION) {
-            return;
-        }
-
         // Grant primitive capabilities only. WordPress maps edit_post and delete_post per object.
         $caps = [];
         foreach ([self::OFFER, self::AGENT] as $type) {
@@ -31,10 +27,34 @@ final class Capabilities
             }
         }
 
+        return $caps;
+    }
+
+    public static function isDedicatedIntegrator(\WP_User $user): bool
+    {
+        $expected = self::postCapabilities() + [self::ROLE => true, 'read' => true, self::IMAGES => true, self::SYNC => true];
+        $actual = array_filter($user->allcaps);
+        return array_values($user->roles) === [self::ROLE]
+            && !array_diff_key($actual, $expected) && !array_diff_key($expected, $actual);
+    }
+
+    public static function install(): void
+    {
+        // Also runs on the first request after an upgrade, per site on multisite.
+        if (get_option(self::OPTION) === self::VERSION) {
+            return;
+        }
+
+        $caps = self::postCapabilities();
+
         add_role(self::ROLE, 'Rebroker Integrator', $caps + [
             'read' => true,
             self::IMAGES => true,
         ]);
+        $integrator = get_role(self::ROLE);
+        if ($integrator && !array_key_exists(self::SYNC, $integrator->capabilities)) {
+            $integrator->add_cap(self::SYNC);
+        }
         foreach (['administrator', 'editor'] as $name) {
             $role = get_role($name);
             if (!$role) {

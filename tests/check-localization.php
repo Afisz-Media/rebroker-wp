@@ -37,11 +37,17 @@ foreach (['en_US' => 'Listings', 'pl_PL' => 'Oferty'] as $locale => $label) {
     $pricing = $locale === 'pl_PL' ? 'Sprawdź cennik' : 'View pricing';
     $assert(str_contains($html, 'Rebroker API') && str_contains($html, $contact) && str_contains($html, $pricing),
         "Missing Rebroker import information for $locale");
+    $terms = $locale === 'pl_PL'
+        ? ['Wypróbuj bezpłatnie', '5 ofert na 14 dni', '16,67 zł netto miesięcznie', 'Wymagana płatność roczna', '200 zł netto rocznie', 'i wiele innych', 'Wyślij zapytanie']
+        : ['Try for free', '5 listings for 14 days', '16.67 PLN net per month', 'Annual payment required', '200 PLN net per year', 'and many more', 'Send inquiry'];
+    foreach ($terms as $term) {
+        $assert(str_contains($html, $term), "Missing inquiry text for $locale: $term");
+    }
     foreach (['https://rebroker.pl/kontakt/', 'https://rebroker.pl/cennik/'] as $url) {
         $assert(str_contains($html, 'href="' . $url . '"'), "Incorrect service link for $locale");
     }
-    $assert(str_contains($html, 'data-clipboard-target="#rb-api"') && str_contains($html, esc_attr(rest_url('rebroker/v1/'))),
-        "Missing import address or copy button for $locale");
+    $assert(!str_contains($html, 'data-clipboard-target') && !str_contains($html, esc_attr(rest_url('rebroker/v1/'))),
+        "Unexpected API address or copy button for $locale");
     $assert($fields['idCategory']['options']['Mieszkania'] === ($locale === 'pl_PL' ? 'Mieszkanie' : 'Apartment'),
         'Translating the category must preserve the CRM value.');
     $assert(array_keys($fields['idAdType']['options']) === ['sprzedaż', 'wynajem'], 'Transaction keys changed.');

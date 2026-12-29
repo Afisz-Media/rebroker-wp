@@ -62,7 +62,7 @@ foreach ([$post, $page] as $id) {
     $check(!current_user_can('edit_post', $id) && !current_user_can('delete_post', $id), 'Dostęp do treści poza Rebroker.');
     $call('POST', 'media-from-url', ['post_id' => $id, 'url' => 'https://images.example.invalid/test.png'], 403);
 }
-$call('DELETE', 'delete-all-offers', [], 403);
+$check($call('DELETE', 'delete-all-offers')['deleted'] === 0, 'Usunięto obce oferty.');
 $check($call('POST', 'add-agent', $agent + ['phone' => '123'])['post_id'] === $agentId, 'Nie zaktualizowano profilu administratora.');
 $check(get_post_meta($agentId, 'phone', true) === '123', 'Brak telefonu po imporcie.');
 $offerId = $call('POST', 'add-offer', $offer)['post_id'];

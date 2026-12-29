@@ -60,6 +60,7 @@ $check(url_to_postid(get_permalink($offer)) === $offer && url_to_postid(get_perm
     'Po migracji oferta lub agent nie są dostępne pod wcześniejszymi adresami.');
 wp_set_current_user($integrator);
 $check(current_user_can('edit_post', $offer) && current_user_can('edit_post', $agent)
+    && current_user_can(Rebroker\Capabilities::SYNC) && !current_user_can('upload_files')
     && !current_user_can('manage_options'), 'Zmienione uprawnienia integratora.');
 $send('update-offer-meta', ['post_id' => $offer, 'meta_key' => 'price', 'meta_value' => '495000']);
 $check(get_post_meta($offer, 'price', true) === '495000', 'Nie działa synchronizacja po migracji.');

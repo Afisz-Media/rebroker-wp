@@ -7,9 +7,9 @@ msgstr ""
 "Language-Team: Polish\n"
 "Last-Translator: Afisz Media\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-28 12:00+0000\n"
+"PO-Revision-Date: 2026-12-29 12:00+0000\n"
 "POT-Creation-Date: 2026-12-28T12:20:36+00:00\n"
-"Project-Id-Version: Rebroker 2.2.2\n"
+"Project-Id-Version: Rebroker 2.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rebroker\n"
 "Language: pl_PL\n"
 "X-Domain: rebroker\n"
@@ -127,26 +127,11 @@ msgstr "Automatyczny import ofert z CRM"
 msgid "Add a listing, change a price or replace photos in your CRM. Rebroker API updates your website automatically on the next export."
 msgstr "Dodaj ofertę, zmień cenę lub wymień zdjęcia w CRM. Przy kolejnym eksporcie Rebroker API automatycznie zaktualizuje Twoją stronę."
 
-msgid "We support EstiCRM, ASARI, IMO and other compatible systems. The annual fee depends on the number of active listings."
-msgstr "Obsługujemy m.in. EstiCRM, ASARI i IMO. Roczna opłata zależy od liczby aktywnych ofert."
-
 msgid "Request CRM setup"
 msgstr "Zapytaj o podłączenie CRM"
 
 msgid "View pricing"
 msgstr "Sprawdź cennik"
-
-msgid "API address for Rebroker setup"
-msgstr "Adres API do konfiguracji importu Rebroker"
-
-msgid "Copied"
-msgstr "Skopiowano"
-
-msgid "Select and copy the address manually."
-msgstr "Skopiuj zaznaczony adres ręcznie."
-
-msgid "Copy address"
-msgstr "Kopiuj adres"
 
 msgid "Rebroker Integrator"
 msgstr "Integrator Rebroker"
@@ -822,3 +807,398 @@ msgstr "Nie udało się włączyć wtyczki Rebroker"
 
 msgid "Return to the plugins list"
 msgstr "Wróć do listy wtyczek"
+
+msgid "Other CRM"
+msgstr "Inny CRM"
+
+msgid "I am not sure"
+msgstr "Nie wiem"
+
+msgid "I do not have a CRM yet"
+msgstr "Nie mam jeszcze CRM"
+
+msgid "Up to 50"
+msgstr "Do 50"
+
+msgid "More than 250"
+msgstr "Powyżej 250"
+
+#, php-format
+msgid "%s PLN net per month"
+msgstr "%s zł netto miesięcznie"
+
+#, php-format
+msgid "%d PLN net per year"
+msgstr "%d zł netto rocznie"
+
+msgid "We will confirm the annual fee with you."
+msgstr "Roczną opłatę ustalimy indywidualnie."
+
+#, php-format
+msgid "%1$s. Annual payment required. %2$s."
+msgstr "%1$s. Wymagana płatność roczna. %2$s."
+
+msgid "Check the form and try again."
+msgstr "Sprawdź dane w formularzu i spróbuj ponownie."
+
+msgid "Enter your name, a valid email address, your CRM and the number of listings."
+msgstr "Podaj imię i nazwisko, poprawny adres e-mail, program CRM i liczbę ofert."
+
+msgid "Confirm that you want to send your details to Afisz Media."
+msgstr "Potwierdź, że chcesz przekazać dane do Afisz Media."
+
+msgid "WordPress could not send your inquiry. Try again or email bok@afiszmedia.pl with your website address, CRM and listing count."
+msgstr "WordPress nie mógł wysłać zapytania. Spróbuj ponownie lub napisz na bok@afiszmedia.pl. Podaj adres strony, program CRM i liczbę ofert."
+
+msgid "New listings and price updates"
+msgstr "Nowe oferty i aktualizacje cen"
+
+msgid "Photos, floor plans and descriptions"
+msgstr "Zdjęcia, plany i opisy nieruchomości"
+
+msgid "Agent assignments and withdrawals"
+msgstr "Przypisywanie agentów i wycofywanie ofert"
+
+msgid "Setup help and technical support"
+msgstr "Pomoc w konfiguracji i wsparcie techniczne"
+
+msgid "EstiCRM, ASARI, IMO, Galactica Virgo, LocumNet and many more."
+msgstr "EstiCRM, ASARI, IMO, Galactica Virgo, LocumNet i wiele innych."
+
+msgid "Up to 50 active listings"
+msgstr "Do 50 aktywnych ofert"
+
+#, php-format
+msgid "From %s"
+msgstr "Od %s"
+
+msgid "Annual payment required"
+msgstr "Wymagana płatność roczna"
+
+msgid "WordPress accepted your inquiry for sending."
+msgstr "WordPress przekazał zapytanie do wysyłki."
+
+msgid "We will check your CRM export and contact you to confirm pricing, setup and the first test import."
+msgstr "Sprawdzimy możliwości eksportu z Twojego CRM. Skontaktujemy się z Tobą, aby potwierdzić cenę i ustalić szczegóły konfiguracji oraz próbnego importu."
+
+msgid "Contact Rebroker"
+msgstr "Kontakt z Rebroker"
+
+msgid "Free inquiry, no registration or commitment. We will check your CRM and help you set up the first import."
+msgstr "Bezpłatne zapytanie, bez rejestracji i zobowiązań. Sprawdzimy Twój CRM i pomożemy uruchomić pierwszy import."
+
+msgid "Tell us about your CRM"
+msgstr "Jakiego programu używasz w biurze?"
+
+msgid "We will confirm the available export format and price. Once you approve, we will help connect WordPress and test a listing."
+msgstr "Potwierdzimy dostępny format eksportu i cenę. Po Twojej akceptacji pomożemy połączyć stronę z CRM i sprawdzimy import przykładowej oferty."
+
+msgid "Full name"
+msgstr "Imię i nazwisko"
+
+msgid "Email address"
+msgstr "Adres e-mail"
+
+msgid "Phone (optional)"
+msgstr "Telefon (opcjonalnie)"
+
+msgid "Website"
+msgstr "Adres strony"
+
+msgid "CRM software"
+msgstr "Program CRM"
+
+msgid "Choose your CRM"
+msgstr "Wybierz program"
+
+msgid "Active listings"
+msgstr "Liczba aktywnych ofert"
+
+msgid "Choose a range"
+msgstr "Wybierz przedział"
+
+msgid "CRM name if you selected Other CRM"
+msgstr "Nazwa programu po wybraniu „Inny CRM”"
+
+msgid "Additional information (optional)"
+msgstr "Dodatkowe informacje (opcjonalnie)"
+
+msgid "Do not enter passwords or access codes."
+msgstr "Nie wpisuj haseł ani kodów dostępu."
+
+msgid "Send these details, the API address and plugin version to Afisz Media at bok@afiszmedia.pl so they can contact me about CRM imports."
+msgstr "Chcę przekazać dane z formularza, adres API i wersję wtyczki do Afisz Media na bok@afiszmedia.pl w celu kontaktu w sprawie importu z CRM."
+
+msgid "Send inquiry"
+msgstr "Wyślij zapytanie"
+
+msgid "Privacy policy"
+msgstr "Polityka prywatności"
+
+msgid "Other contact options"
+msgstr "Inne formy kontaktu"
+
+msgid "The Rebroker connection requires its dedicated account and original site address."
+msgstr "Połączenie z Rebroker wymaga dedykowanego konta i pierwotnego adresu strony."
+
+msgid "A connection request is in progress. Try again shortly."
+msgstr "Trwa obsługa połączenia. Spróbuj ponownie za chwilę."
+
+msgid "The site address has changed. Contact Rebroker before changing this connection."
+msgstr "Adres strony się zmienił. Skontaktuj się z Rebroker przed zmianą połączenia."
+
+msgid "Use an administrator account on a single HTTPS site with application passwords and /wp-json/ permalinks enabled."
+msgstr "Użyj konta administratora w pojedynczej witrynie HTTPS. Włącz hasła aplikacji i ustaw bezpośrednie odnośniki tak, aby działał adres /wp-json/."
+
+msgid "This code is invalid, expired or for another site. Check the address or request a new code."
+msgstr "Kod jest nieprawidłowy, wygasł lub dotyczy innej strony. Sprawdź adres lub poproś o nowy kod."
+
+msgid "Could not verify the code with Rebroker. Try again later."
+msgstr "Nie udało się sprawdzić kodu w Rebroker. Spróbuj ponownie później."
+
+msgid "Could not prepare the dedicated integrator account. Check its role and application passwords."
+msgstr "Nie udało się przygotować konta integratora. Sprawdź jego rolę i dostępność haseł aplikacji."
+
+msgid "Could not save the connection."
+msgstr "Nie udało się zapisać połączenia."
+
+msgid "Activation was not confirmed. Check the connection before trying again."
+msgstr "Brak potwierdzenia aktywacji. Przed kolejną próbą sprawdź połączenie."
+
+msgid "Connection verified. Imports require an active plan and a configured CRM export."
+msgstr "Połączenie działa. Do importu potrzebujesz aktywnego planu i skonfigurowanego eksportu z CRM."
+
+msgid "Connection check failed. Verify REST API access and the application password or contact Rebroker."
+msgstr "Test połączenia nie powiódł się. Sprawdź dostęp do REST API i hasło aplikacji lub skontaktuj się z Rebroker."
+
+msgid "Could not revoke the application password. Revoke it in the integrator profile."
+msgstr "Nie udało się unieważnić hasła aplikacji. Usuń je w profilu integratora."
+
+msgid "Activation failed. Check REST API access and Basic Authorization, then try again."
+msgstr "Aktywacja nie powiodła się. Sprawdź dostęp do REST API i obsługę nagłówka Authorization, a następnie spróbuj ponownie."
+
+msgid "Disconnected. The integrator account, listings and photos were kept."
+msgstr "Odłączono Rebroker. Konto integratora, oferty i zdjęcia pozostały na stronie."
+
+msgid "Local access revoked. Retry disconnection to confirm it with Rebroker."
+msgstr "Dostęp do WordPressa został cofnięty. Ponów odłączenie, aby potwierdzić je w Rebroker."
+
+
+msgid "Enter the one-time code from Rebroker within 24 hours for this site."
+msgstr "W ciągu 24 godzin wpisz jednorazowy kod od Rebroker dla tej strony."
+
+msgid "Activation code"
+msgstr "Kod aktywacyjny"
+
+msgid "I authorize Rebroker to verify the code and site address at app.rebroker.pl, create a dedicated Rebroker Integrator account and send its username and application password to that service. It can publish, edit and permanently delete listings, agents and imported photos."
+msgstr "Zgadzam się na sprawdzenie kodu i adresu strony w app.rebroker.pl, utworzenie osobnego konta z rolą Integrator Rebroker oraz przekazanie usłudze loginu i hasła aplikacji tego konta. Integrator może publikować, edytować i trwale usuwać oferty, profile agentów i zaimportowane zdjęcia."
+
+msgid "Connect to Rebroker"
+msgstr "Połącz z Rebroker"
+
+msgid "Rebroker connected"
+msgstr "Połączono z Rebroker"
+
+msgid "Connection needs attention"
+msgstr "Sprawdź stan połączenia"
+
+msgid "Disconnection pending"
+msgstr "Oczekiwanie na potwierdzenie odłączenia"
+
+msgid "Activation pending"
+msgstr "Oczekiwanie na potwierdzenie aktywacji"
+
+msgid "Check connection"
+msgstr "Sprawdź połączenie"
+
+msgid "Disconnect Rebroker"
+msgstr "Odłącz Rebroker"
+
+msgid "Revoke access and stop synchronization. Existing content and the service agreement remain unchanged."
+msgstr "Cofam dostęp i zatrzymuję synchronizację. Zachowuję istniejące treści i umowę na usługę."
+
+msgid "Confirm disconnection"
+msgstr "Potwierdź odłączenie"
+
+msgid "Free trial · 5 listings for 14 days"
+msgstr "Bezpłatny test · 5 ofert na 14 dni"
+
+msgid "Send a full CRM export. We will sync up to five sample listings, including photos and agents. After 14 days, updates stop and the listings stay on your site. No automatic charges."
+msgstr "Wyślij pełny eksport z CRM. Będziemy synchronizować do 5 przykładowych ofert wraz ze zdjęciami i danymi agentów. Po 14 dniach aktualizacje się zatrzymają, a oferty zostaną na stronie. Nie pobierzemy automatycznie żadnych opłat."
+
+msgid "Try for free"
+msgstr "Wypróbuj bezpłatnie"
+
+msgid "I am interested in"
+msgstr "Interesuje mnie"
+
+#, php-format
+msgid "Free trial · up to 5 listings until %s"
+msgstr "Bezpłatny test · do 5 ofert do %s"
+
+msgid "Trial ended. Your listings are still on the site."
+msgstr "Test zakończony. Twoje oferty pozostały na stronie."
+
+msgid "After upgrading, check the connection and send a new full export from your CRM. Keep the existing connection."
+msgstr "Po uruchomieniu abonamentu kliknij „Sprawdź połączenie” i wykonaj ponownie pełny eksport z CRM. Nie musisz ponownie aktywować usługi."
+
+msgid "Order the full version"
+msgstr "Zamów pełną wersję"
+
+msgid "All"
+msgstr "Wszystkie"
+
+msgid "Search"
+msgstr "Szukaj"
+
+msgid "Clear filters"
+msgstr "Wyczyść filtry"
+
+msgid "Real estate agent"
+msgstr "Pośrednik nieruchomości"
+
+msgid "Apartment with a balcony"
+msgstr "Mieszkanie z balkonem"
+
+msgid "House with a garden"
+msgstr "Dom z ogrodem"
+
+msgid "Studio near the park"
+msgstr "Kawalerka przy parku"
+
+msgid "Rooms"
+msgstr "Pokoje"
+
+msgid "View profile"
+msgstr "Zobacz profil"
+
+msgid "Latest listings by this agent"
+msgstr "Najnowsze oferty agenta"
+
+msgid "No matching listings."
+msgstr "Brak ofert spełniających kryteria."
+
+msgid "No agents yet."
+msgstr "Brak opublikowanych agentów."
+
+msgid "All listings"
+msgstr "Wszystkie oferty"
+
+msgid "All agents"
+msgstr "Wszyscy agenci"
+
+msgid "Site views"
+msgstr "Widoki strony"
+
+msgid "Default HTML loaded. Save to apply it."
+msgstr "Wczytano domyślny HTML. Zapisz, aby zastosować zmiany."
+
+msgid "Check the HTML tags, placeholders and size. Nothing was saved. The preview shows the saved version."
+msgstr "Sprawdź znaczniki HTML, pola i rozmiar kodu. Nie zapisano zmian. Podgląd pokazuje zapisaną wersję."
+
+msgid "HTML saved for this theme."
+msgstr "Zapisano HTML dla tego motywu."
+
+msgid "Preview only. Changes have not been saved."
+msgstr "To tylko podgląd. Zmiany nie zostały zapisane."
+
+msgid "Listing and agent views"
+msgstr "Widoki ofert i agentów"
+
+
+msgid "Use theme views"
+msgstr "Wróć do widoków motywu"
+
+msgid "Enable ready-made views"
+msgstr "Włącz gotowe widoki"
+
+msgid "Rebroker Modern provides all four views. Your theme layouts remain active."
+msgstr "Rebroker Modern zapewnia wszystkie cztery widoki. Aktywne pozostają szablony motywu."
+
+msgid "Rebroker views are active for this theme. Add the list links to your site menu if needed."
+msgstr "Widoki Rebroker są włączone dla tego motywu. Możesz dodać linki do obu list do menu witryny."
+
+
+msgid "Listings overview"
+msgstr "Lista ofert"
+
+msgid "Single listing"
+msgstr "Oferta"
+
+msgid "Agent list"
+msgstr "Lista agentów"
+
+msgid "Agent profile"
+msgstr "Profil agenta"
+
+msgid "Sample data. No posts will be created."
+msgstr "Dane przykładowe. Podgląd nie tworzy wpisów."
+
+msgid "Preview with published content, without theme styles or interactive elements."
+msgstr "Podgląd opublikowanych treści bez stylów motywu i elementów interaktywnych."
+
+msgid "Desktop"
+msgstr "Komputer"
+
+msgid "Advanced: edit HTML"
+msgstr "Zaawansowane — edytuj HTML"
+
+msgid "Use structural HTML and double-quoted class names only. Keep {{title}}. In lists, keep one {{#items}} … {{/items}} pair around the card. Only use placeholders as text. Limit 20 KB."
+msgstr "Używaj znaczników strukturalnych HTML i nazw klas w podwójnych cudzysłowach. Zachowaj {{title}}. Na listach otocz kartę jedną parą {{#items}} … {{/items}}. Pola wstawiaj wyłącznie w treści. Limit 20 KB."
+
+msgid "Preview changes"
+msgstr "Podgląd zmian"
+
+msgid "Load default HTML"
+msgstr "Wczytaj domyślny HTML"
+
+msgid "Save HTML"
+msgstr "Zapisz HTML"
+
+msgid "Welcome to Rebroker!"
+msgstr "Witaj w Rebroker!"
+
+msgid "Publish listings for free without an account or activation code."
+msgstr "Oferty możesz dodawać ręcznie za darmo, bez konta Rebroker i kodu aktywacyjnego."
+
+msgid "Start setup"
+msgstr "Rozpocznij konfigurację"
+
+msgid "Using a CRM? Go to automatic imports."
+msgstr "Korzystasz z CRM? Przejdź do automatycznego importu."
+
+msgid "Add your first agent"
+msgstr "Dodaj pierwszego agenta"
+
+msgid "Publish your first listing"
+msgstr "Opublikuj pierwszą ofertę"
+
+msgid "Publish a profile with the contact details you want to show to visitors."
+msgstr "Opublikuj profil z danymi kontaktowymi, które chcesz udostępnić na stronie."
+
+msgid "Once the agent is published, add the property, photos and price, then select that agent."
+msgstr "Po opublikowaniu profilu agenta dodaj opis, zdjęcia oraz cenę nieruchomości i wybierz agenta prowadzącego."
+
+msgid "I have an activation code for CRM imports"
+msgstr "Mam kod aktywacyjny do importu z CRM"
+
+msgid "Could not change the active views. Check the current setting and try again."
+msgstr "Nie udało się zmienić widoków. Sprawdź bieżące ustawienie i spróbuj ponownie."
+
+msgid "Could not save HTML. Your changes are still in the editor. Copy them before leaving this page."
+msgstr "Nie udało się zapisać HTML. Zmiany są nadal w edytorze. Skopiuj je przed opuszczeniem strony."
+
+msgid "Keep exactly one {{pagination}} outside the card so visitors can reach every page. Changes were not saved."
+msgstr "Aby umożliwić przechodzenie między stronami, wstaw pole {{pagination}} dokładnie raz poza kartą. Nie zapisano zmian."
+
+msgid "Keep {{pagination}} once, outside the repeating card."
+msgstr "Pozostaw jedno pole {{pagination}} poza powtarzaną kartą."
+
+msgid "Preview layouts"
+msgstr "Zobacz podgląd"
+
+msgid "Update Rebroker Modern first. This version requires the old plugin and can block your site. Contact Rebroker for a compatible theme."
+msgstr "Najpierw zaktualizuj motyw Rebroker Modern. Ta wersja wymaga starej wtyczki i może blokować witrynę. Skontaktuj się z Rebroker, aby otrzymać zgodny motyw."
+
+msgid "For a new site, enable ready-made views to show lists, details and agent contact information. If your theme already displays listings and agents, skip this step. You can switch back at any time."
+msgstr "Na nowej stronie włącz gotowe widoki. Pokażą listy i szczegóły ofert oraz agentów, w tym telefony i adresy e-mail. Jeśli Twój motyw już je wyświetla, pomiń ten krok. W każdej chwili możesz wrócić do wyglądu motywu."

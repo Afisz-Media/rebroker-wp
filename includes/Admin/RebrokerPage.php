@@ -8,11 +8,53 @@ final class RebrokerPage
     public const SLUG = 'rebroker';
     private const CAPABILITY = 'manage_options';
 
+    private Activation $activation;
+    private CrmInquiry $inquiry;
+
+    public function __construct()
+    {
+        $this->activation = new Activation();
+        $this->inquiry = new CrmInquiry();
+    }
+
     public function register(): void
     {
         // Let WordPress register the post type links before adding the admin-only dashboard.
+        add_action('wp_authenticate_application_password_errors', [$this->activation, 'guardPassword'], 10, 3);
+        add_action('rest_api_init', [$this->activation, 'registerRoute']);
         add_action('admin_menu', [$this, 'addPage'], 11);
+        add_action('admin_notices', [$this, 'welcome']);
         add_filter('plugin_action_links_' . plugin_basename(REBROKER_PLUGIN_FILE), [$this, 'addLink']);
+    }
+
+    public static function firstActivation(): void
+    {
+        if (add_option('rebroker_first_activation', time(), '', false) && current_user_can(self::CAPABILITY)) {
+            set_transient('rebroker_welcome_' . get_current_user_id(), 1, HOUR_IN_SECONDS);
+        }
+    }
+
+    public function welcome(): void
+    {
+        global $pagenow;
+        if ($pagenow !== 'plugins.php' || !current_user_can(self::CAPABILITY)) {
+            return;
+        }
+        $key = 'rebroker_welcome_' . get_current_user_id();
+        if (!get_transient($key)) {
+            return;
+        }
+        delete_transient($key);
+        if (ViewsPage::outdated() || $this->activation->hasConnection() || wp_count_posts('oferta')->publish) {
+            return;
+        }
+        ?>
+        <div class="notice notice-success is-dismissible">
+            <p><strong><?php esc_html_e('Welcome to Rebroker!', 'rebroker'); ?></strong>
+            <?php esc_html_e('Publish listings for free without an account or activation code.', 'rebroker'); ?></p>
+            <p><a class="button button-primary" href="<?php echo esc_url(admin_url('admin.php?page=' . self::SLUG)); ?>"><?php esc_html_e('Start setup', 'rebroker'); ?></a></p>
+        </div>
+        <?php
     }
 
     public function addPage(): void
@@ -38,15 +80,34 @@ final class RebrokerPage
                 return;
             }
         }
-        add_menu_page('Rebroker', 'Rebroker', $capability, self::SLUG, '', 'dashicons-building', 26);
+        add_menu_page('Rebroker', 'Rebroker', $capability, self::SLUG, '', 'none', 26);
+        add_action('admin_enqueue_scripts', static function (): void {
+            // Use the site's favicon shape with WordPress's normal, hover and active menu colors.
+            $icon = esc_url_raw(REBROKER_PLUGIN_URL . 'assets/images/rebroker-icon.png');
+            wp_add_inline_style('admin-menu', "
+                #toplevel_page_rebroker .wp-menu-image::before {
+                    content: '';
+                    display: block;
+                    width: 20px;
+                    height: 20px;
+                    padding: 0;
+                    margin: 7px auto;
+                    background-color: currentColor;
+                    -webkit-mask: url('$icon') center / contain no-repeat;
+                    mask: url('$icon') center / contain no-repeat;
+                }
+            ");
+        });
         $hook = add_submenu_page(self::SLUG, 'Rebroker', __('Dashboard', 'rebroker'), self::CAPABILITY, self::SLUG, [$this, 'render'], 0);
         if (!$hook) {
             return;
         }
 
+        add_action('load-' . $hook, [$this->activation, 'handle']);
+        add_action('load-' . $hook, [$this->inquiry, 'handle']);
         add_action('load-' . $hook, static function (): void {
             wp_enqueue_style('rebroker-page', REBROKER_PLUGIN_URL . 'assets/css/rebroker-page.css', [], REBROKER_VERSION);
-            wp_enqueue_script('rebroker-page', REBROKER_PLUGIN_URL . 'assets/js/rebroker-page.js', ['clipboard'], REBROKER_VERSION, true);
+            wp_enqueue_script('rebroker-page', REBROKER_PLUGIN_URL . 'assets/js/rebroker-page.js', [], REBROKER_VERSION, true);
         });
     }
 
@@ -59,12 +120,55 @@ final class RebrokerPage
         return $links;
     }
 
+    private function setup(bool $hasAgent, bool $hasListing): void
+    {
+        ?>
+        <section class="rb-setup" aria-labelledby="rb-start">
+            <h2 id="rb-start"><?php esc_html_e('Welcome to Rebroker!', 'rebroker'); ?></h2>
+            <p><?php esc_html_e('Publish listings for free without an account or activation code.', 'rebroker'); ?>
+                <a href="#rb-connection"><?php esc_html_e('Using a CRM? Go to automatic imports.', 'rebroker'); ?></a>
+            </p>
+            <?php ViewsPage::panel(true, true); ?>
+            <div class="rb-panel rb-views">
+                <?php foreach (['agent' => $hasAgent, 'oferta' => $hasListing] as $type => $done) : ?>
+                    <?php $agent = $type === 'agent'; ?>
+                    <div class="rb-header rb-task">
+                        <div>
+                            <h2>
+                                <span class="rb-step"><?php echo $done ? '✓' : ($agent ? '2' : '3'); ?></span>
+                                <?php if ($agent) : ?>
+                                    <?php echo $done ? esc_html__('Agent published', 'rebroker') : esc_html__('Add your first agent', 'rebroker'); ?>
+                                <?php else : ?>
+                                    <?php echo $done ? esc_html__('Listing published', 'rebroker') : esc_html__('Publish your first listing', 'rebroker'); ?>
+                                <?php endif; ?>
+                            </h2>
+                            <?php if (!$done) : ?>
+                                <p><?php echo $agent
+                                    ? esc_html__('Publish a profile with the contact details you want to show to visitors.', 'rebroker')
+                                    : esc_html__('Once the agent is published, add the property, photos and price, then select that agent.', 'rebroker'); ?></p>
+                            <?php endif; ?>
+                        </div>
+                        <?php if (!$done && ($agent || $hasAgent) && current_user_can(get_post_type_object($type)->cap->create_posts)) : ?>
+                            <a class="button button-primary" href="<?php echo esc_url(admin_url('post-new.php?post_type=' . $type)); ?>">
+                                <?php echo $agent ? esc_html__('Add agent', 'rebroker') : esc_html__('Add listing', 'rebroker'); ?>
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php
+    }
+
     public function render(): void
     {
         if (!current_user_can(self::CAPABILITY)) {
             return;
         }
 
+        $hasAgent = (bool) wp_count_posts('agent')->publish;
+        $hasListing = (bool) wp_count_posts('oferta')->publish;
+        $setup = !ViewsPage::outdated() && !$this->activation->hasConnection() && (!$hasAgent || !$hasListing);
         $types = [
             'oferta' => [__('Listings', 'rebroker'), 'admin-home', __('Add listing', 'rebroker')],
             'agent' => [__('Agents', 'rebroker'), 'groups', __('Add agent', 'rebroker')],
@@ -73,17 +177,24 @@ final class RebrokerPage
         <div class="wrap rebroker-page">
             <div class="rb-header">
                 <h1>Rebroker <span class="rb-version"><?php echo esc_html(REBROKER_VERSION); ?></span></h1>
-                <div class="rb-actions">
+                <?php if (!$setup) : ?>\n                <div class="rb-actions">
                     <?php foreach ($types as $type => [, , $add]) : ?>
                         <?php if (current_user_can(get_post_type_object($type)->cap->create_posts)) : ?>
                             <a class="button <?php echo $type === 'oferta' ? 'button-primary' : ''; ?>" href="<?php echo esc_url(admin_url('post-new.php?post_type=' . $type)); ?>">
-                                <span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span><?php echo esc_html($add); ?>
+                                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                    <path d="M8 2.5v11M2.5 8h11"/>
+                                </svg>
+                                <?php echo esc_html($add); ?>
                             </a>
                         <?php endif; ?>
                     <?php endforeach; ?>
                 </div>
+                <?php endif; ?>
             </div>
             <hr class="wp-header-end">
+            <?php if ($setup) : ?>
+                <?php $this->setup($hasAgent, $hasListing); ?>
+            <?php endif; ?>
 
             <div class="rb-grid">
                 <?php foreach ($types as $type => [$label, $icon]) : ?>
@@ -115,26 +226,15 @@ final class RebrokerPage
                 <?php endforeach; ?>
             </div>
 
-            <section class="rb-panel rb-import">
-                <h2><?php esc_html_e('Import listings automatically from your CRM', 'rebroker'); ?></h2>
-                <p><?php esc_html_e('Add a listing, change a price or replace photos in your CRM. Rebroker API updates your website automatically on the next export.', 'rebroker'); ?></p>
-                <p><?php esc_html_e('We support EstiCRM, ASARI, IMO and other compatible systems. The annual fee depends on the number of active listings.', 'rebroker'); ?></p>
-                <div class="rb-actions">
-                    <a class="button button-primary" rel="noreferrer" href="https://rebroker.pl/kontakt/">
-                        <?php esc_html_e('Request CRM setup', 'rebroker'); ?>
-                        <span class="dashicons dashicons-external" aria-hidden="true"></span>
-                    </a>
-                    <a class="rb-link" rel="noreferrer" href="https://rebroker.pl/cennik/"><?php esc_html_e('View pricing', 'rebroker'); ?> <span class="dashicons dashicons-external" aria-hidden="true"></span></a>
-                </div>
-                <label for="rb-api"><?php esc_html_e('API address for Rebroker setup', 'rebroker'); ?></label>
-                <div class="rb-copy">
-                    <input type="text" id="rb-api" value="<?php echo esc_attr(rest_url('rebroker/v1/')); ?>" readonly>
-                    <button class="button hide-if-no-js" type="button" data-clipboard-target="#rb-api" data-success="<?php esc_attr_e('Copied', 'rebroker'); ?>" data-error="<?php esc_attr_e('Select and copy the address manually.', 'rebroker'); ?>">
-                        <span class="dashicons dashicons-admin-page" aria-hidden="true"></span>
-                        <span role="status"><?php esc_html_e('Copy address', 'rebroker'); ?></span>
-                    </button>
-                </div>
-            </section>
+            <?php
+            if (!$setup) {
+                ViewsPage::panel();
+            }
+            $this->activation->render();
+            if (!$this->activation->hasConnection()) {
+                $this->inquiry->render();
+            }
+            ?>
         </div>
         <?php
     }

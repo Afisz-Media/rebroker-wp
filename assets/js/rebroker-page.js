@@ -1,22 +1,19 @@
 (() => {
-    const button = document.querySelector('.rebroker-page [data-clipboard-target]');
-    if (!button) return;
+    const form = document.querySelector('.rebroker-page .rb-inquiry');
+    if (!form) return;
 
-    const label = button.querySelector('[role="status"]');
-    const original = label.textContent;
-    const clipboard = new ClipboardJS(button);
-    let timer;
-    function feedback(message) {
-        clearTimeout(timer);
-        label.textContent = message;
-        timer = setTimeout(() => { label.textContent = original; }, 3000);
+    const crm = form.querySelector('#rb-crm');
+    const other = form.querySelector('#rb-other');
+    const range = form.querySelector('#rb-range');
+    const quote = form.querySelector('.rb-quote');
+
+    function refresh() {
+        other.hidden = crm.value !== 'other';
+        other.querySelector('input').required = !other.hidden;
+        quote.textContent = range.selectedOptions[0]?.dataset.quote || '';
     }
-    clipboard.on('success', event => {
-        event.clearSelection();
-        feedback(button.dataset.success);
-    });
-    clipboard.on('error', () => {
-        document.getElementById('rb-api').select();
-        feedback(button.dataset.error);
-    });
+
+    form.addEventListener('change', refresh);
+    window.addEventListener('pageshow', refresh);
+    refresh();
 })();

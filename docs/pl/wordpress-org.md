@@ -26,7 +26,7 @@ EstiCRM, IMO, Agencja5000, MediaRent i LocumNet mogą korzystać z NOE v2.0 (Nie
 
 ## Dla programistów WordPress
 
-Agencje interaktywne i programiści mogą tworzyć własne szablony dla typów wpisów `oferta` i `agent`. Funkcja `get_post_meta()` pozwala odczytać m.in. pola `price`, `area`, `rooms` i `cityName`. Za wygląd strony odpowiada motyw. [Dokumentacja po polsku](https://github.com/Afisz-Media/rebroker-wp/tree/main/docs/pl) | [Dokumentacja po angielsku](https://github.com/Afisz-Media/rebroker-wp/tree/main/docs/en)
+Agencje interaktywne i programiści mogą tworzyć własne szablony dla typów wpisów `oferta` i `agent`. Funkcja `get_post_meta()` pozwala odczytać m.in. pola `price`, `area`, `rooms` i `cityName`. Domyślnie za wygląd strony odpowiada motyw. [Dokumentacja po polsku](https://github.com/Afisz-Media/rebroker-wp/tree/main/docs/pl) | [Dokumentacja po angielsku](https://github.com/Afisz-Media/rebroker-wp/tree/main/docs/en)
 
 # Instalacja
 
@@ -41,11 +41,11 @@ Wymagane jest PHP 8.0 lub nowsze. Zalecamy wspieraną wersję PHP (8.3 lub nowsz
 
 ## Czy potrzebuję konkretnego motywu lub CRM?
 
-Nie. Oferty i agentów możesz dodawać w edytorze WordPressa. Motyw decyduje o wyświetlaniu wpisów i ich parametrów na stronie.
+Nie. Oferty i agentów możesz dodawać w edytorze WordPressa. Aby użyć wbudowanych szablonów, wybierz **Rebroker → Widoki strony → Włącz gotowe widoki**. Rebroker Modern zachowa własne widoki.
 
 ## Jak uruchomić import ofert przez Rebroker API?
 
-[Skontaktuj się z zespołem Rebroker](https://rebroker.pl/kontakt/). Podaj nazwę CRM i liczbę aktywnych ofert. Potwierdzimy format eksportu i pomożemy uruchomić import. Adres API znajdziesz w sekcji Rebroker → Kokpit. Użyj HTTPS i osobnego konta WordPress z rolą Integrator Rebroker oraz hasłem aplikacji.
+Wybierz Rebroker → Kokpit → Zapytaj o podłączenie CRM. Podaj nazwę programu i liczbę aktywnych ofert. Formularz pokaże wymaganą opłatę roczną i jej równowartość miesięczną. Potwierdzimy format eksportu i cenę. Po akceptacji pomożemy uruchomić import. W sekcji Rebroker → Kokpit → Mam kod aktywacyjny do importu z CRM wpisz kod od Rebroker w ciągu 24 godzin. Sprawdź adres i potwierdź uprawnienia. Wtyczka przygotuje konto z rolą Integrator Rebroker i hasłem aplikacji. Wymagana jest pojedyncza witryna HTTPS z obsługą haseł aplikacji i REST API pod /wp-json/.
 
 Powierz tę rolę wyłącznie zaufanej integracji. Pozwala publikować, edytować i usuwać oferty oraz profile agentów innych użytkowników. Pierwszy import sprawdź na stronie testowej. Wtyczka nie odpytuje CRM o zmiany.
 
@@ -55,7 +55,7 @@ Automatyczny import ustaje. Dotychczasowe oferty i zdjęcia pozostają w WordPre
 
 ## Co się dzieje podczas usuwania oferty?
 
-Domyślnie panel usuwa oferty trwale po potwierdzeniu i przenosi agentów do kosza. Oba ustawienia można zmienić. Usunięcie przez REST API jest zawsze trwałe i może usunąć zdjęcia powiązane z wpisem i pobrane przez Rebroker. Pliki dodane ręcznie pozostają w bibliotece. Wyłączenie wtyczki zachowuje dane w WordPressie.
+Domyślnie panel usuwa oferty trwale po potwierdzeniu i przenosi agentów do kosza. Oba ustawienia można zmienić. Usunięcie pojedynczego wpisu przez REST API jest trwałe i może usunąć zdjęcia pobrane przez Rebroker. Pełny import przenosi do kosza tylko oferty oznaczone jako zaimportowane przez dane konto. Pliki dodane ręcznie pozostają w bibliotece. Wyłączenie wtyczki zachowuje dane w WordPressie.
 
 ## Jak przejść z wersji samodzielnej?
 
@@ -64,6 +64,10 @@ Wstrzymaj import i wykonaj kopię zapasową. Wyłącz poprzednią wersję przed 
 # Usługi zewnętrzne
 
 Podczas aktywacji wtyczka nie łączy się z serwerami Rebroker. Oferty, dane kontaktowe agentów i zdjęcia są zapisywane w Twojej witrynie. Sprawdź, jakie dane osobowe i dokładne lokalizacje udostępnia publicznie Twój motyw.
+
+Dopiero po potwierdzeniu i wysłaniu zapytania w kokpicie WordPress przekaże dane z formularza, adres strony i REST API oraz wersję wtyczki do Afisz Media na bok@afiszmedia.pl. Zapytanie służy do sprawdzenia zgodności CRM i kontaktu w sprawie integracji. Nie podawaj haseł ani kodów dostępu. Wysłanie zapytania nie uruchamia usługi.
+
+Po potwierdzeniu połączenia wtyczka wysyła do https://app.rebroker.pl adres strony i kod. Po ich weryfikacji przekazuje login integratora, hasło aplikacji, jego UUID i token połączenia. Usługa sprawdza uwierzytelnienie w WordPressie. Przy sprawdzaniu lub odłączaniu wtyczka wysyła adres i token. Przed wyłączeniem wtyczki wybierz Odłącz Rebroker. Odłączenie unieważnia hasło tej integracji i zachowuje konto, treści oraz umowę.
 
 Jeśli zamówisz opcjonalną płatną usługę Rebroker od Afisz Media i włączysz eksport w CRM, program prześle wybrane paczki na serwery Rebroker według ustawionego harmonogramu. Mogą one zawierać opisy, ceny, adresy, identyfikatory, imiona i nazwiska agentów, telefony, adresy e-mail i zdjęcia. Usługa otrzymuje odpowiedzi API, m.in. identyfikatory i wyniki operacji. Przed włączeniem eksportu sprawdź warunki umowy.
 
@@ -77,6 +81,23 @@ Podczas importu zdjęcia na żądanie uprawnionej integracji serwer witryny pobi
 2. Administrator może oddzielnie ustawić sposób usuwania ofert i agentów.
 
 # Historia zmian
+
+## 2.5.0
+
+* Cztery opcjonalne widoki ofert i agentów z podglądem, edycją HTML i przywracaniem ustawień dla danego motywu.
+
+## 2.4.0
+
+* Możesz aktywować połączenie jednorazowym kodem, sprawdzić je i odłączyć w kokpicie.
+
+## 2.3.0
+
+* W kokpicie możesz wysłać zapytanie o połączenie z CRM bez zakładania konta Rebroker i sprawdzić wysokość rocznej opłaty.
+
+## 2.2.3
+
+* Przywrócono obsługę zdjęć, planów i przypisywania agentów w synchronizacji V1.
+* Pełny import przenosi do kosza tylko oferty oznaczone jako zaimportowane przez dane konto.
 
 ## 2.2.2
 

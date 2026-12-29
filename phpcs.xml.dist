@@ -4,6 +4,7 @@
     <file>rebroker.php</file>
     <file>index.php</file>
     <file>includes</file>
+    <file>templates</file>
     <arg name="extensions" value="php"/>
 
     <rule ref="WordPress.Security"/>

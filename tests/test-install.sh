@@ -29,8 +29,8 @@ EXPECTED_VERSION="$version" wp --path="$site" --user=1 eval '
     ob_start();
     (new Rebroker\Admin\RebrokerPage())->render();
     $html = ob_get_clean();
-    if (!str_contains($html, esc_attr(rest_url("rebroker/v1/")))) {
-        WP_CLI::error("Brak adresu API w kokpicie Rebroker.");
+    if (!str_contains($html, "id=\"rb-connection\"") || !str_contains($html, "id=\"rb-import\"")) {
+        WP_CLI::error("Brak sekcji połączenia lub importu CRM w kokpicie Rebroker.");
     }
     foreach (["js/rebroker-page.js", "js/rebroker-delete.js", "css/rebroker-page.css", "css/admin.css"] as $asset) {
         if (!is_readable(REBROKER_PLUGIN_DIR . "assets/" . $asset)) {
@@ -39,16 +39,23 @@ EXPECTED_VERSION="$version" wp --path="$site" --user=1 eval '
     }
 '
 root=$(realpath "$(dirname "${BASH_SOURCE[0]}")/..")
+wp --path="$site" --user=1 eval-file "$root/tests/check-views.php"
 wp --path="$site" --user=1 eval-file "$root/tests/check-archives.php"
+wp --path="$site" rewrite structure '/index.php/%postname%/'
+wp --path="$site" --user=1 eval-file "$root/tests/check-archives.php"
+wp --path="$site" rewrite structure '/%postname%/'
 catalog=$(mktemp -d)
 trap 'rm -rf -- "$catalog"' EXIT
 wp i18n make-pot "$root" "$catalog/rebroker.pot" --include="includes,assets/js,rebroker.php" \
     --domain=rebroker --slug=rebroker --no-location
 wp --path="$site" --user=1 eval-file "$root/tests/check-localization.php" "$catalog/rebroker.pot" "$root/docs"
+wp --path="$site" --user=1 eval-file "$root/tests/check-crm-inquiry.php"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-admin-fields.php"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-api-fields.php"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-agent-import.php"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-integrator-role.php"
+wp --path="$site" --user=1 eval-file "$root/tests/check-v1-sync.php"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-imported-images.php"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-image-limits.php"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-deletion.php"
+wp --path="$site" --user=1 eval-file "$root/tests/check-activation.php"

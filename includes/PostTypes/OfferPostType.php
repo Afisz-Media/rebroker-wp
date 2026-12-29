@@ -88,7 +88,7 @@ class OfferPostType
             'show_in_rest' => true,
             'show_in_menu' => \Rebroker\Admin\RebrokerPage::SLUG,
             'rewrite' => [
-                'permastruct' => '/oferty/%offer_type%/%postname%_%post_id%',
+                'permastruct' => 'oferty/%offer_type%/%postname%_%post_id%',
             ],
             'labels' => [
                 'add_new' => __('Add new listing', 'rebroker'),

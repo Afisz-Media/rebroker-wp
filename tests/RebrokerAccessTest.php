@@ -45,9 +45,11 @@ final class RebrokerAccessTest extends WP_UnitTestCase
         $html = ob_get_clean();
         foreach (['Rebroker API', 'EstiCRM', 'ASARI', 'IMO',
                   'https://rebroker.pl/kontakt/', 'https://rebroker.pl/cennik/',
-                  esc_attr(rest_url('rebroker/v1/')), 'data-clipboard-target="#rb-api"',
-                  'post-new.php?post_type=agent', 'post-new.php?post_type=oferta'] as $text) {
+                  'id="rb-connection"', 'id="rb-import"',
+                  'post-new.php?post_type=agent', 'id="rb-start"'] as $text) {
             $this->assertStringContainsString($text, $html);
         }
+        $this->assertStringNotContainsString(esc_attr(rest_url('rebroker/v1/')), $html);
+        $this->assertStringNotContainsString('data-clipboard-target', $html);
     }
 }

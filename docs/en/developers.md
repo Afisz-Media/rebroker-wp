@@ -4,7 +4,13 @@
 
 [User guide](README.md) · [REST API](api.md) · [Field reference](fields.md)
 
-Rebroker registers the `oferta` and `agent` post types. In a classic theme, start with `archive-oferta.php`, `single-oferta.php` and `single-agent.php`. A block theme can use the equivalent templates in `templates/`. The Rebroker theme is optional. Build the listing layout, search form and results in your theme or builder.
+Rebroker registers the `oferta` and `agent` post types. In a classic theme, start with `archive-oferta.php`, `single-oferta.php` and `single-agent.php`. A block theme can use the equivalent templates in `templates/`. The Rebroker theme is optional. Leave plugin views disabled when using your own theme templates.
+
+## Editing ready-made views
+
+Open a tab under **Rebroker → Site views** and expand the HTML editor. Each template lists its available placeholders. Keep `{{title}}`. In archives, wrap the repeating card in one `{{#items}}` and `{{/items}}` pair. Agent profiles reuse the listing card. Keep `{{pagination}}` outside the card for access to subsequent pages. WordPress stores edits in the database per theme.
+
+Allowed tags are `article aside section div span p h1–h6 strong em ul ol li small header footer br hr`. Paired tags accept a `class="my-class"` attribute. Add any custom CSS to the theme and scope selectors to `.rbv`. Placeholders go between tags only. The editor does not run PHP, scripts or shortcodes. The limit is 20,000 bytes.
 
 ## Display a listing
 

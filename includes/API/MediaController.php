@@ -42,6 +42,9 @@ class MediaController extends BaseController
 
     public function register(): void
     {
+        add_filter('rest_endpoints', [$this, 'enableImportUploads']);
+        add_action('rest_insert_attachment', [$this, 'markImportUpload'], 10, 3);
+
         register_rest_route($this->namespace, '/media-from-url', [
             [
                 'methods' => \WP_REST_Server::CREATABLE,
@@ -93,6 +96,73 @@ class MediaController extends BaseController
         ]);
     }
 
+
+    // The existing client sends multipart images to the standard WordPress route.
+    // Keep its file handling and all core permission checks in place.
+    public function enableImportUploads(array $routes): array
+    {
+        foreach ($routes['/wp/v2/media'] ?? [] as $index => $handler) {
+            $check = $handler['permission_callback'] ?? null;
+            if (!is_array($check) || !(($check[0] ?? null) instanceof \WP_REST_Attachments_Controller)
+                || ($check[1] ?? null) !== 'create_item_permissions_check'
+                || ($handler['callback'] ?? null) !== [$check[0], 'create_item']) {
+                continue;
+            }
+
+            $routes['/wp/v2/media'][$index]['permission_callback'] = function ($request) use ($check) {
+                if (!$this->isImportUpload($request)) {
+                    return $check($request);
+                }
+                $file = $request->get_file_params()['file'] ?? [];
+                $tmp = $file['tmp_name'] ?? null;
+                if (!is_string($tmp) || !is_uploaded_file($tmp) || ($file['error'] ?? null) !== UPLOAD_ERR_OK
+                    || !is_string($file['name'] ?? null)) {
+                    return new \WP_Error('invalid_image', 'Expected an uploaded image.', ['status' => 400]);
+                }
+                $valid = $this->validateImageFile($tmp, $file['name']);
+                if (is_wp_error($valid)) {
+                    return $valid;
+                }
+
+                // Map just this capability for the duration of core's check. Preserve
+                // extra restrictions from other plugins, including do_not_allow.
+                $map = static function (array $caps, string $cap, int $userId): array {
+                    if ($cap === 'upload_files' && get_current_user_id() === $userId) {
+                        $caps = array_diff($caps, ['upload_files']);
+                        $caps[] = Capabilities::IMAGES;
+                    }
+                    return array_values($caps);
+                };
+                add_filter('map_meta_cap', $map, 1, 3);
+                try {
+                    return $check($request);
+                } finally {
+                    remove_filter('map_meta_cap', $map, 1);
+                }
+            };
+        }
+        return $routes;
+    }
+
+    private function isImportUpload(\WP_REST_Request $request): bool
+    {
+        $postId = (int) $request['post'];
+        return $request->get_method() === 'POST' && $request->get_route() === '/wp/v2/media'
+            && !current_user_can('upload_files') && current_user_can(Capabilities::IMAGES, $postId)
+            && $postId > 0 && in_array(get_post_type($postId), ['oferta', 'agent'], true)
+            && current_user_can('edit_post', $postId)
+            && array_keys($request->get_file_params()) === ['file']
+            && array_keys($request->get_body_params()) === ['post']
+            && !$request->get_query_params() && !$request->get_json_params();
+    }
+
+    public function markImportUpload(\WP_Post $attachment, \WP_REST_Request $request, bool $creating): void
+    {
+        if ($creating && $this->isImportUpload($request)
+            && (int) $attachment->post_parent === (int) $request['post'] && wp_attachment_is_image($attachment)) {
+            ImportedImages::mark($attachment->ID, (int) $attachment->post_parent);
+        }
+    }
 
     public function upload_permissions_check(\WP_REST_Request $request): bool
     {
@@ -366,9 +436,17 @@ class MediaController extends BaseController
             }
         }
 
-        $mime = $size ? @wp_get_image_mime($temp_file) : false;
-        $expected = wp_check_filetype(basename($url))['type'];
-        if (!$mime || $mime !== $expected) {
+        return $this->validateImageFile($temp_file, $url);
+    }
+
+    private function validateImageFile(string $temp_file, string $name): string|\WP_Error
+    {
+        if (@filesize($temp_file) > self::MAX_IMAGE_BYTES) {
+            return self::image_too_large();
+        }
+        $mime = @wp_get_image_mime($temp_file);
+        $expected = wp_check_filetype(basename($name))['type'];
+        if (!in_array($mime, ['image/jpeg', 'image/png', 'image/gif', 'image/webp'], true) || $mime !== $expected) {
             return new \WP_Error('invalid_image_type', 'The image format must match the file extension.', ['status' => 400]);
         }
         $dimensions = @wp_getimagesize($temp_file);

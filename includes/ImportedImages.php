@@ -8,9 +8,11 @@ final class ImportedImages
     // Keep the original parent ID so reattaching a file does not transfer ownership.
     private const OWNER_META = '_rebroker_imported';
 
-    public static function mark(int $attachmentId, int $postId, string $url): void
+    public static function mark(int $attachmentId, int $postId, ?string $url = null): void
     {
-        update_post_meta($attachmentId, '_source_url', esc_url_raw($url));
+        if ($url !== null) {
+            update_post_meta($attachmentId, '_source_url', esc_url_raw($url));
+        }
         update_post_meta($attachmentId, self::OWNER_META, $postId);
     }
 

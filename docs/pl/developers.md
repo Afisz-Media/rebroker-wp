@@ -4,7 +4,13 @@
 
 [Instrukcja](README.md) · [REST API](api.md) · [Słownik pól](fields.md)
 
-Rebroker rejestruje typy wpisów `oferta` i `agent`. W klasycznym motywie zacznij od `archive-oferta.php`, `single-oferta.php` i `single-agent.php`. W motywie blokowym możesz użyć odpowiednich szablonów w `templates/`. Motyw Rebroker jest opcjonalny. Układ oferty, formularz wyszukiwania i wyniki przygotowujesz w swoim motywie lub kreatorze.
+Rebroker rejestruje typy wpisów `oferta` i `agent`. W klasycznym motywie zacznij od `archive-oferta.php`, `single-oferta.php` i `single-agent.php`. W motywie blokowym możesz użyć odpowiednich szablonów w `templates/`. Motyw Rebroker jest opcjonalny. Jeśli używasz własnych szablonów, pozostaw widoki wtyczki wyłączone.
+
+## Edycja gotowych widoków
+
+W **Rebroker → Widoki strony** wybierz zakładkę i rozwiń edycję HTML. Pola dostępne dla tego widoku znajdziesz nad kodem. Zachowaj `{{title}}`. Na liście znacznik `{{#items}}` otwiera powtarzaną kartę, a `{{/items}}` ją zamyka. Karta oferty jest też używana na profilu agenta. Poza kartą pozostaw `{{pagination}}`, aby można było przejść na kolejne strony. Zmiany dotyczą bieżącego motywu i są przechowywane w bazie WordPressa.
+
+Dozwolone są `article aside section div span p h1–h6 strong em ul ol li small header footer br hr`. Dla znaczników parzystych można podać atrybut `class="moja-klasa"`. Style dodaj w motywie, ograniczając selektory do `.rbv`. Wstawiaj pola tylko między znacznikami. Edytor nie wykonuje PHP, skryptów ani shortcode’ów. Limit wynosi 20 000 bajtów.
 
 ## Wyświetlanie oferty
 

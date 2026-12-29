@@ -257,15 +257,29 @@
 	display: none
 }
 
-#poststuff #normal-sortables div.postbox-header, #advanced-sortables div.postbox-header {
-	background: #2c72b3!important;
-	color: white;
+/* Rebroker section headings in the block and classic editors. */
+#poststuff .postbox:is([id^="oferta_"], [id^="agent_"]) > .postbox-header {
+    min-height: 44px;
+    background: #205985;
+    color: #fff;
 }
 
-#poststuff #normal-sortables .handlediv .toggle-indicator,
-#poststuff #advanced-sortables .handlediv .toggle-indicator
-{
-	color: white;
+#poststuff .postbox:is([id^="oferta_"], [id^="agent_"]) .postbox-header .hndle {
+    color: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    padding-block: 10px;
+    overflow-wrap: anywhere;
+}
+
+#poststuff .postbox:is([id^="oferta_"], [id^="agent_"]) .handle-actions :is(button, .toggle-indicator) {
+    color: inherit;
+}
+
+#poststuff .postbox:is([id^="oferta_"], [id^="agent_"]) .handle-actions button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
 }
 
 #poststuff #normal-sortables .inside {

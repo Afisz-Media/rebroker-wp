@@ -4,7 +4,7 @@ Tags: real estate, property, listings, agents, crm
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.2.2
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,9 @@ Create listings and agent profiles, assign an agent and add prices, floor areas,
 
 Publish listings manually with your preferred WordPress theme. You do not need a subscription or a Rebroker account.
 
-= Optional paid CRM imports with Rebroker API =
+= Optional CRM imports with Rebroker API =
+
+Request a free 14-day trial for a new site. Once Rebroker confirms the start date, send a full CRM export. Up to five sample listings will be published on your site. Further exports update those same listings. When the trial ends, updates stop and the posts stay on your site. After upgrading, choose Check connection and send a fresh full export from the CRM. Keep the existing connection.
 
 Manage listings in your CRM. With each scheduled export, Rebroker API sends the changes to your WordPress site. Depending on the export, it can add listings, update prices, descriptions, locations, agent information and photos, and withdraw listings.
 
@@ -34,7 +36,7 @@ EstiCRM, IMO, Agencja5000, MediaRent and LocumNet support integration via NOE v2
 
 = For WordPress developers =
 
-Web agencies and developers can build custom templates for the `oferta` and `agent` post types. Use `get_post_meta()` to read fields such as `price`, `area`, `rooms` and `cityName`. Your theme controls the public layout. [API, fields and examples in English](https://github.com/Afisz-Media/rebroker-wp/tree/main/docs/en) | [Documentation in Polish](https://github.com/Afisz-Media/rebroker-wp/tree/main/docs/pl)
+Web agencies and developers can build custom templates for the `oferta` and `agent` post types. Use `get_post_meta()` to read fields such as `price`, `area`, `rooms` and `cityName`. By default your theme controls the public layout. [API, fields and examples in English](https://github.com/Afisz-Media/rebroker-wp/tree/main/docs/en) | [Documentation in Polish](https://github.com/Afisz-Media/rebroker-wp/tree/main/docs/pl)
 
 == Installation ==
 
@@ -42,18 +44,18 @@ Minimum PHP 8.0. We recommend a supported PHP release, version 8.3 or later, com
 
 1. In WordPress, open Plugins > Add New > Upload Plugin and select rebroker.zip.
 2. Install and activate Rebroker.
-3. Open Rebroker > Agents to create an agent. Open Rebroker > Listings to add a property.
+3. Click Start setup or open Rebroker > Dashboard. Choose your views, publish an agent, then add a listing. Only CRM imports require a code.
 4. Review the deletion settings under Rebroker > Settings before importing or removing listings.
 
 == Frequently Asked Questions ==
 
 = Do I need a specific theme or a CRM? =
 
-No. Use the WordPress editor to manage listings and agents. Your theme determines how each post type and its metadata appear on the front end.
+No. Use the WordPress editor to manage listings and agents. For built-in templates, open Rebroker > Site views and select Enable ready-made views. Rebroker Modern keeps its own layouts.
 
 = How do I start importing listings with Rebroker API? =
 
-[Contact Rebroker](https://rebroker.pl/kontakt/) with your CRM name and the number of active listings. We will confirm the export format and help you set up the import. Find the API address under Rebroker > Dashboard. Use HTTPS and a dedicated WordPress account with the Rebroker Integrator role and an application password.
+Choose Rebroker > Dashboard > Try for free, select your CRM and listing count and review the required annual fee and its monthly equivalent. We will confirm compatibility and pricing and help you set up the first import once you approve. Open Rebroker > Dashboard > I have an activation code for CRM imports. Enter the code from Rebroker within 24 hours, check the address and confirm access. The plugin sets up a dedicated Rebroker Integrator account and application password. Pairing requires a single HTTPS site with application passwords and REST at /wp-json/.
 
 Only grant this role to a trusted integration. It can publish, edit and delete other users’ listings and agent profiles. Check the first import on a staging site. Rebroker does not poll the CRM.
 
@@ -63,7 +65,7 @@ Automatic imports stop. Existing listings and photos stay in WordPress and you c
 
 = What happens when I delete a listing? =
 
-By default, the admin panel permanently deletes listings after confirmation and moves agents to the Trash. You can change both settings. REST API deletion is always permanent. Permanent deletion can remove associated photos imported by Rebroker. Manually uploaded files are retained. Deactivation leaves your data in WordPress.
+By default, the admin panel permanently deletes listings after confirmation and moves agents to the Trash. You can change both settings. Single REST API deletions are permanent. A full import moves only the importing account’s marked listings to the Trash. Permanent deletion can remove associated photos imported by Rebroker. Manually uploaded files are retained. Deactivation leaves your data in WordPress.
 
 = How do I switch from a standalone installation? =
 
@@ -72,6 +74,10 @@ Pause imports and make a backup. Deactivate the previous copy before activating 
 == External services ==
 
 The plugin does not contact Rebroker on activation. Listings, agent contact information and images are stored on your site. Review the personal data and precise locations that your theme makes public.
+
+Only after you confirm and submit the optional dashboard inquiry, WordPress emails the contact details and other form fields, website and REST API addresses and plugin version to Afisz Media at bok@afiszmedia.pl. This allows us to check compatibility and contact you about the service. Do not enter passwords or access codes. Sending an inquiry does not create an account or start imports.
+
+When you confirm pairing, the plugin sends your site URL and activation code to https://app.rebroker.pl for verification. It then sends the integrator username, application password, password UUID and connection token. The service tests authenticated access to WordPress. Checking or disconnecting sends the URL and token. Choose Disconnect Rebroker before deactivating the plugin. This revokes the paired password and preserves the account, content and service agreement.
 
 If you order the optional paid Rebroker service from Afisz Media and enable export in your CRM, the CRM sends selected export files to Rebroker servers on the schedule you configure. Files may contain property descriptions, prices, addresses, identifiers, agent names, phone numbers, email addresses and photos. The service receives API responses, including identifiers and operation results. Check your service agreement before enabling export.
 
@@ -85,6 +91,23 @@ When an authorized integration requests an image import, your server fetches the
 2. Administrators can configure deletion separately for listings and agents.
 
 == Changelog ==
+
+= 2.5.0 =
+
+* Preview and enable four responsive listing and agent views in one click. Customize their HTML per theme. Rebroker Modern keeps its own layouts.
+
+= 2.4.0 =
+
+* Connect with a one-time activation code, check the connection or revoke access from the dashboard.
+
+= 2.3.0 =
+
+* Request a CRM import directly from the dashboard. Review annual pricing before sending an inquiry.
+
+= 2.2.3 =
+
+* Restore V1 gallery, floor plan, image upload and agent synchronization.
+* Move only the current account's imported listings to the Trash during full imports.
 
 = 2.2.2 =
 

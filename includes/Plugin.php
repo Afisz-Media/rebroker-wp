@@ -21,12 +21,18 @@ use function in_array;
 
 final class Plugin
 {
-    private const REWRITE_VERSION = '1';
+    private const REWRITE_VERSION = '2';
     private const REWRITE_OPTION = 'rebroker_rewrite_version';
 
     public function boot(): void
     {
-        // Core registers the bundled language directory automatically from WordPress 6.8.
+        // Core registers the bundled directory from WP 6.8. Older Modern versions
+        // then replace it with their own empty language directory during theme setup.
+        add_action('after_setup_theme', static function (): void {
+            if (is_admin() && wp_get_theme(get_template())->get('TextDomain') === 'rebroker') {
+                load_plugin_textdomain('rebroker', false, dirname(plugin_basename(REBROKER_PLUGIN_FILE)) . '/languages');
+            }
+        }, 0);
         if (version_compare($GLOBALS['wp_version'], '6.8', '<')) {
             add_action('init', static function (): void {
                 load_plugin_textdomain('rebroker', false, dirname(plugin_basename(REBROKER_PLUGIN_FILE)) . '/languages');
@@ -41,6 +47,8 @@ final class Plugin
         }, 10, 3);
 
         (new RebrokerPage())->register();
+        (new Admin\ViewsPage())->register();
+        (new Views\Frontend())->register();
         (new DeletionSettings())->register();
         (new DeletionActions())->register();
         add_action('init', [Capabilities::class, 'install'], 1);
@@ -61,23 +69,27 @@ final class Plugin
                 $transaction = get_post_meta(get_the_ID(), 'idAdType', true);
                 $type = get_post_meta(get_the_ID(), 'idCategory', true);
 
+                $archive = get_post_type_archive_link('oferta');
+                $filters = ['idAdType' => $transaction];
                 $breadcrumbTransaction[] = [
-                    'url' => "/oferty/?idAdType=$transaction",
+                    'url' => add_query_arg(urlencode_deep($filters), $archive),
                     'text' => ucwords($transaction),
                 ];
 
                 array_splice($links, 2, 0, $breadcrumbTransaction);
 
+                $filters['idCategory'] = $type;
                 $breadcrumbType[] = [
-                    'url' => "/oferty/?idAdType=$transaction&idCategory=$type",
+                    'url' => add_query_arg(urlencode_deep($filters), $archive),
                     'text' => ucwords($type),
                 ];
 
                 array_splice($links, 3, 1, $breadcrumbType);
 
                 if ($city) {
+                    $filters['lokalizacja'] = $city;
                     $breadcrumbCity[] = [
-                        'url' => "/oferty/?lokalizacja=$city&idAdType=$transaction&idCategory=$type",
+                        'url' => add_query_arg(urlencode_deep($filters), $archive),
                         'text' => ucwords($city),
                     ];
 
@@ -161,6 +173,7 @@ final class Plugin
     public function activate(): void
     {
         Capabilities::install();
+        RebrokerPage::firstActivation();
         delete_option(self::REWRITE_OPTION);
     }
 
