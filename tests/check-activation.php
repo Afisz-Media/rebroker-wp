@@ -126,4 +126,45 @@ $send('activate');
 $assert(!get_option('rebroker_connection'), 'Elevated account used.');
 get_userdata($id)->remove_cap('manage_options');
 WP_Application_Passwords::delete_application_password($id, $other[1]['uuid']);
+$send('activate');
+$pairing = new Activation();
+$assert(!$pairing->connectionProblem(), 'Healthy connection reported as broken.');
+$before = count($calls);
+get_userdata($id)->add_cap('manage_options');
+$assert($pairing->connectionProblem(), 'Changed permissions ignored.');
+get_userdata($id)->remove_cap('manage_options');
+$assert(!$pairing->connectionProblem(), 'Role recovery ignored.');
+WP_Application_Passwords::delete_application_password($id, $uuid);
+$assert($pairing->connectionProblem(), 'Revoked password ignored.');
+$send('status');
+$assert(count($calls) === $before, 'Local password failure sent a remote request.');
+$send('disconnect');
+$mode = 'trial';
+$send('activate');
+$before = count($calls);
+ob_start();
+do_action('delete_user_form', wp_get_current_user(), [$admin]);
+$assert(!str_contains(ob_get_clean(), 'notice-error'), 'Unrelated user deletion warned.');
+ob_start();
+do_action('delete_user_form', wp_get_current_user(), [$admin, (string) $id]);
+$assert(str_contains(ob_get_clean(), 'notice-error'), 'Missing bulk user deletion warning.');
+require_once ABSPATH . 'wp-admin/includes/user.php';
+$old = $id;
+$assert(wp_delete_user($old, $admin), 'Could not remove integration account.');
+$send('status');
+ob_start();
+(new Rebroker\Admin\RebrokerPage())->render();
+$broken = ob_get_clean();
+$assert($pairing->connectionProblem() && str_contains($broken, 'class="rb-error"')
+    && !str_contains($broken, 'class="rb-trial"') && !str_contains($broken, 'value="status"')
+    && str_contains($broken, 'value="disconnect"') && !str_contains($broken, $token)
+    && count($calls) === $before, 'Broken pairing looked active or sent data.');
+$send('disconnect');
+$assert(!$pairing->hasConnection() && !$pairing->connectionProblem(), 'Deleted user prevented disconnection.');
+$id = 0;
+$mode = 'normal';
+$send('activate');
+$assert($id && $id !== $old && !$pairing->connectionProblem() && get_option('rebroker_connection')['status'] === 'connected',
+    'Could not reconnect after user deletion.');
+$send('disconnect');
 WP_CLI::success('Activation, proof, recovery, scoped revocation and reconnection.');

@@ -1,6 +1,6 @@
 # Rebroker dla WordPressa
 
-[English](README.md) · **Polski**
+[English](README.md) · **Polski** · [Rebroker.pl](https://rebroker.pl/) · [Kontakt](https://rebroker.pl/kontakt/)
 
 Publikuj oferty nieruchomości, zdjęcia i profile agentów na własnej stronie. Rebroker powstał dla **biur nieruchomości, niezależnych pośredników i deweloperów w Polsce**. Możesz prezentować pojedyncze lokale w inwestycji lub zbudować katalog z wyszukiwarką we własnym motywie.
 

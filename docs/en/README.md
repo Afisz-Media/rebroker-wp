@@ -82,6 +82,12 @@ Pairing requires a single HTTPS site, public IPv4, application passwords, the Au
 
 The CRM export schedule determines when changes can arrive. The plugin does not poll the CRM or schedule these imports with WP-Cron. Afisz Media helps resolve synchronization issues and updates the integration when supported export specifications change. Stopping the service stops automatic updates. Existing posts and photos stay on the site for manual editing.
 
+## How do I resume imports after deleting the integration account?
+
+Open **Rebroker → Dashboard**, choose **Disconnect Rebroker** and confirm. [Request a new activation code](https://rebroker.pl/kontakt/) and reconnect. WordPress will create a new integration account. Check existing listings and agent assignments before resuming imports. Reconnecting does not restore deleted content.
+
+If only the role changed, restore the **Rebroker Integrator** role without extra permissions and select **Check connection**. If the application password was revoked, disconnect and pair again with a new code. Keep the existing account.
+
 ## Deletion
 
 ![Settings for listings and agents](../../.wordpress-org/screenshot-2.png)

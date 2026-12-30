@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-29 12:00+0000\n"
 "POT-Creation-Date: 2026-12-28T12:20:36+00:00\n"
-"Project-Id-Version: Rebroker 2.5.5\n"
+"Project-Id-Version: Rebroker 2.5.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rebroker\n"
 "Language: pl_PL\n"
 "X-Domain: rebroker\n"
@@ -19,9 +19,13 @@ msgstr ""
 msgid "Rebroker"
 msgstr "Rebroker"
 
+#. Plugin URI of the plugin
+msgid "https://rebroker.pl/"
+msgstr "https://rebroker.pl/"
+
 #. Description of the plugin
-msgid "Manage property listings, photos and agents in WordPress. Rebroker API offers optional paid CRM imports for agencies and property developers in Poland."
-msgstr "Zarządzaj ofertami, zdjęciami i agentami w WordPressie. Biura nieruchomości i deweloperzy w Polsce mogą zamówić płatny import z CRM przez Rebroker API."
+msgid "Publish property listings with photos, floor plans and agent profiles. Ready-made layouts are free. Paid CRM imports are optional."
+msgstr "Publikuj oferty nieruchomości ze zdjęciami, rzutami i profilami agentów. Gotowe widoki są bezpłatne. Import z CRM jest opcjonalny i płatny."
 
 #. Author of the plugin
 msgid "Afisz Media"
@@ -977,8 +981,32 @@ msgstr "Nie udało się unieważnić hasła aplikacji. Usuń je w profilu integr
 msgid "Activation failed. Check REST API access and Basic Authorization, then try again."
 msgstr "Aktywacja nie powiodła się. Sprawdź dostęp do REST API i obsługę nagłówka Authorization, a następnie spróbuj ponownie."
 
-msgid "Disconnected. The integrator account, listings and photos were kept."
-msgstr "Odłączono Rebroker. Konto integratora, oferty i zdjęcia pozostały na stronie."
+msgid "Rebroker disconnected. To reconnect, request a new activation code."
+msgstr "Odłączono Rebroker. Aby ponownie połączyć stronę, poproś o nowy kod aktywacyjny."
+
+msgid "CRM synchronization interrupted"
+msgstr "Synchronizacja z CRM została przerwana"
+
+msgid "The Rebroker Integrator account was deleted. Disconnect Rebroker below, request a new activation code and reconnect. WordPress will create a new account."
+msgstr "Usunięto konto integratora Rebroker. Poniżej wybierz „Odłącz Rebroker” i potwierdź. Następnie poproś o nowy kod aktywacyjny i połącz stronę ponownie. WordPress utworzy nowe konto."
+
+msgid "The integration account permissions have changed. Restore the Rebroker Integrator role without additional permissions, then check the connection."
+msgstr "Zmieniono uprawnienia konta integratora. Przywróć rolę „Integrator Rebroker” bez dodatkowych uprawnień, a następnie sprawdź połączenie."
+
+msgid "The Rebroker application password was revoked. Disconnect Rebroker below, request a new activation code and reconnect."
+msgstr "Unieważniono hasło aplikacji Rebroker. Poniżej wybierz „Odłącz Rebroker” i potwierdź. Następnie poproś o nowy kod aktywacyjny i połącz stronę ponownie."
+
+msgid "Deleting the Rebroker Integrator account will stop CRM synchronization."
+msgstr "Usunięcie konta integratora Rebroker zatrzyma synchronizację z CRM."
+
+msgid "Cancel to keep importing. If you must delete this account, disconnect Rebroker first and reassign its content to another user."
+msgstr "Aby zachować import, anuluj usuwanie. Jeśli musisz usunąć to konto, najpierw odłącz Rebroker, a jego treści przypisz innemu użytkownikowi."
+
+msgid "See how to restore the Rebroker connection"
+msgstr "Sprawdź, jak przywrócić połączenie z Rebroker"
+
+msgid "Rebroker.pl support"
+msgstr "Pomoc Rebroker.pl"
 
 msgid "Local access revoked. Retry disconnection to confirm it with Rebroker."
 msgstr "Dostęp do WordPressa został cofnięty. Ponów odłączenie, aby potwierdzić je w Rebroker."

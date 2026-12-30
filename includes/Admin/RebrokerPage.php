@@ -24,7 +24,38 @@ final class RebrokerPage
         add_action('rest_api_init', [$this->activation, 'registerRoute']);
         add_action('admin_menu', [$this, 'addPage'], 11);
         add_action('admin_notices', [$this, 'welcome']);
+        add_action('admin_notices', [$this, 'connectionNotice']);
+        add_action('delete_user_form', [$this->activation, 'warnBeforeDeletion'], 10, 2);
         add_filter('plugin_action_links_' . plugin_basename(REBROKER_PLUGIN_FILE), [$this, 'addLink']);
+        add_filter('plugin_row_meta', [$this, 'pluginLinks'], 10, 3);
+    }
+
+    public function pluginLinks(array $links, string $file, array $data): array
+    {
+        if ($file === plugin_basename(REBROKER_PLUGIN_FILE)) {
+            // WordPress replaces the plugin site link with the directory details dialog.
+            if (isset($data['slug']) && current_user_can('install_plugins')) {
+                $links[] = '<a href="https://rebroker.pl/" rel="noreferrer">Rebroker.pl</a>';
+            }
+            $links[] = '<a href="https://rebroker.pl/kontakt/" rel="noreferrer">' . esc_html__('Rebroker.pl support', 'rebroker') . '</a>';
+        }
+        return $links;
+    }
+
+    public function connectionNotice(): void
+    {
+        $screen = get_current_screen();
+        if (!$screen || !in_array($screen->id, ['dashboard', 'plugins', 'users', 'edit-oferta', 'edit-agent'], true)
+            || !current_user_can(self::CAPABILITY) || !$this->activation->connectionProblem()) {
+            return;
+        }
+        ?>
+        <div class="notice notice-error" role="alert">
+            <p><strong><?php esc_html_e('CRM synchronization interrupted', 'rebroker'); ?></strong>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=' . self::SLUG . '#rb-connection')); ?>"><?php esc_html_e('See how to restore the Rebroker connection', 'rebroker'); ?></a>
+            </p>
+        </div>
+        <?php
     }
 
     public static function firstActivation(): void
@@ -168,6 +199,7 @@ final class RebrokerPage
         $hasAgent = (bool) wp_count_posts('agent')->publish;
         $hasListing = (bool) wp_count_posts('oferta')->publish;
         $connected = $this->activation->hasConnection();
+        $needsRepair = $connected && $this->activation->connectionProblem() !== '';
         $showWarning = ViewsPage::needsSetup();
         $setup = !ViewsPage::outdated() && !$connected && (!$hasAgent || !$hasListing);
         $types = [
@@ -195,6 +227,9 @@ final class RebrokerPage
             </div>
             <hr class="wp-header-end">
             <?php
+            if ($needsRepair) {
+                $this->activation->render();
+            }
             if ($showWarning) {
                 ViewsPage::panel();
             }
@@ -243,10 +278,10 @@ final class RebrokerPage
             if (!$showWarning) {
                 ViewsPage::panel();
             }
-            if ($connected) {
-                $this->activation->render();
-            } else {
+            if (!$connected) {
                 $this->inquiry->render();
+            } elseif (!$needsRepair) {
+                $this->activation->render();
             }
             ViewsPage::modernOffer();
             ?>

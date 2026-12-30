@@ -1,10 +1,10 @@
 [Dokumentacja](README.md) · [English](../../readme.txt)
 
-Oferty, zdjęcia i profile agentów dla biur nieruchomości i deweloperów w Polsce. Opcjonalny automatyczny import z CRM przez Rebroker API.
+Publikuj oferty nieruchomości ze zdjęciami, rzutami i profilami agentów. Gotowe widoki są bezpłatne. Import z CRM jest opcjonalny i płatny.
 
 # Opis
 
-Rebroker pomaga biurom nieruchomości, niezależnym pośrednikom i deweloperom w Polsce publikować oferty w WordPressie. Możesz prezentować mieszkania, domy, działki i nieruchomości komercyjne, w tym poszczególne lokale w nowej inwestycji.
+[Rebroker](https://rebroker.pl/) pozwala biurom nieruchomości, pośrednikom i deweloperom publikować oferty w WordPressie. Klienci mogą filtrować listę mieszkań, domów, działek i lokali użytkowych. W każdej ofercie możesz pokazać galerię zdjęć, rzuty oraz profil agenta prowadzącego.
 
 ## Co obejmuje bezpłatna wtyczka?
 
@@ -53,6 +53,10 @@ Powierz tę rolę wyłącznie zaufanej integracji. Pozwala publikować, edytowa�
 
 Automatyczny import ustaje. Dotychczasowe oferty i zdjęcia pozostają w WordPressie. Nadal możesz zarządzać nimi ręcznie.
 
+## Co zrobić po usunięciu konta integratora?
+
+Wybierz **Rebroker → Kokpit → Odłącz Rebroker** i potwierdź. [Poproś o nowy kod aktywacyjny](https://rebroker.pl/kontakt/) i ponownie połącz stronę. WordPress utworzy nowe konto integratora. Przed wznowieniem importu sprawdź wcześniejsze oferty i przypisanych agentów. Ponowne połączenie nie przywróci usuniętych treści.
+
 ## Co się dzieje podczas usuwania oferty?
 
 Domyślnie panel usuwa oferty trwale po potwierdzeniu i przenosi agentów do kosza. Oba ustawienia można zmienić. Usunięcie pojedynczego wpisu przez REST API jest trwałe i może usunąć zdjęcia pobrane przez Rebroker. Pełny import przenosi do kosza tylko oferty oznaczone jako zaimportowane przez dane konto. Pliki dodane ręcznie pozostają w bibliotece. Wyłączenie wtyczki zachowuje dane w WordPressie.
@@ -83,6 +87,10 @@ Podczas importu zdjęcia na żądanie uprawnionej integracji serwer witryny pobi
 4. Przed włączeniem widoków sprawdzisz wygląd listy ofert na komputerze i telefonie.
 
 # Historia zmian
+
+## 2.5.6
+
+* Dodano ostrzeżenie przed usunięciem konta integratora i instrukcje przywrócenia importu po utracie konta, zmianie uprawnień lub unieważnieniu hasła aplikacji. Na liście wtyczek znajdziesz linki do serwisu i pomocy Rebroker.
 
 ## 2.5.5
 

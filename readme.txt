@@ -4,15 +4,15 @@ Tags: real estate, property, listings, agents, crm
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.5.5
+Stable tag: 2.5.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Property listings, photos and agents for real estate agencies and developers in Poland. Optional automatic CRM imports with Rebroker API.
+Publish property listings with photos, floor plans and agent profiles. Ready-made layouts are free. Paid CRM imports are optional.
 
 == Description ==
 
-Rebroker helps real estate agencies, independent agents and property developers in Poland publish properties on a WordPress site. Use it to present apartments, houses, plots and commercial properties, including individual units in a new development.
+[Rebroker](https://rebroker.pl/) helps real estate agencies, independent agents and property developers in Poland publish properties in WordPress. Show apartments, houses, plots and commercial properties in a searchable list. Each listing can include a gallery, floor plans and a link to the agent’s profile.
 
 = What is included for free? =
 
@@ -63,6 +63,10 @@ Only grant this role to a trusted integration. It can publish, edit and delete o
 
 Automatic imports stop. Existing listings and photos stay in WordPress and you can continue to manage them manually.
 
+= What if the integration account was deleted? =
+
+Open **Rebroker → Dashboard**, choose **Disconnect Rebroker** and confirm. [Request a new activation code](https://rebroker.pl/kontakt/) and reconnect. WordPress will create a new integration account. Check existing listings and agent assignments before resuming imports. Reconnecting does not restore deleted content.
+
 = What happens when I delete a listing? =
 
 By default, the admin panel permanently deletes listings after confirmation and moves agents to the Trash. You can change both settings. Single REST API deletions are permanent. A full import moves only the importing account’s marked listings to the Trash. Permanent deletion can remove associated photos imported by Rebroker. Manually uploaded files are retained. Deactivation leaves your data in WordPress.
@@ -93,6 +97,10 @@ When an authorized integration requests an image import, your server fetches the
 4. Preview the listings page on desktop or mobile before enabling it.
 
 == Changelog ==
+
+= 2.5.6 =
+
+* Warn before deleting the CRM integration account. Show recovery steps if the account, its role or its application password changes. Add website and support links to the Plugins screen.
 
 = 2.5.5 =
 

@@ -27,6 +27,47 @@ final class Activation
         return (bool) get_option(self::OPTION);
     }
 
+    // Inspect only the local pairing. Keep the token for a confirmed disconnect, even if the user was deleted.
+    public function connectionProblem(): string
+    {
+        $state = get_option(self::OPTION);
+        if (!$state) {
+            return '';
+        }
+        if ($state['url'] !== $this->url()) {
+            return __('The site address has changed. Contact Rebroker before changing this connection.', 'rebroker');
+        }
+        if ($state['status'] === 'disconnecting') {
+            return '';
+        }
+        $user = get_userdata($state['user']);
+        if (!$user) {
+            return __('The Rebroker Integrator account was deleted. Disconnect Rebroker below, request a new activation code and reconnect. WordPress will create a new account.', 'rebroker');
+        }
+        if (!Capabilities::isDedicatedIntegrator($user)) {
+            return __('The integration account permissions have changed. Restore the Rebroker Integrator role without additional permissions, then check the connection.', 'rebroker');
+        }
+        if (!Passwords::get_user_application_password($user->ID, $state['uuid'])) {
+            return __('The Rebroker application password was revoked. Disconnect Rebroker below, request a new activation code and reconnect.', 'rebroker');
+        }
+        return '';
+    }
+
+    public function warnBeforeDeletion(\WP_User $currentUser, array $userIds): void
+    {
+        $state = get_option(self::OPTION);
+        if (!$state || $state['status'] === 'disconnecting' || !in_array($state['user'], array_map('absint', $userIds), true)
+            || !current_user_can('delete_users')) {
+            return;
+        }
+        ?>
+        <div class="notice notice-error inline" role="alert">
+            <p><strong><?php esc_html_e('Deleting the Rebroker Integrator account will stop CRM synchronization.', 'rebroker'); ?></strong>
+                <?php esc_html_e('Cancel to keep importing. If you must delete this account, disconnect Rebroker first and reassign its content to another user.', 'rebroker'); ?></p>
+        </div>
+        <?php
+    }
+
     // A later role change must never give this application password broader access.
     public function guardPassword(\WP_Error $errors, \WP_User $user, array $item): void
     {
@@ -114,7 +155,7 @@ final class Activation
             if ($action === 'activate' && !$state && !empty($_POST['rb_agree'])) {
                 $code = sanitize_text_field(wp_unslash($_POST['rb_code'] ?? ''));
                 $this->activate(strtoupper(str_replace([' ', '-'], '', $code)));
-            } elseif ($action === 'status' && $state && $state['status'] !== 'disconnecting') {
+            } elseif ($action === 'status' && $state && $state['status'] !== 'disconnecting' && !$this->connectionProblem()) {
                 $this->check($state);
             } elseif ($action === 'disconnect' && $state && !empty($_POST['rb_confirm'])) {
                 $this->disconnect($state);
@@ -257,7 +298,7 @@ final class Activation
         $result = $this->request('disconnect', ['token' => $state['token']]);
         if (in_array($result, ['disconnected', 'unpaired'], true)) {
             delete_option(self::OPTION);
-            $this->notice = __('Disconnected. The integrator account, listings and photos were kept.', 'rebroker');
+            $this->notice = __('Rebroker disconnected. To reconnect, request a new activation code.', 'rebroker');
         } else {
             $this->error = __('Local access revoked. Retry disconnection to confirm it with Rebroker.', 'rebroker');
         }
@@ -266,6 +307,7 @@ final class Activation
     public function render(bool $showInquiry = true): void
     {
         $state = get_option(self::OPTION);
+        $problem = $this->connectionProblem();
         $action = admin_url('admin.php?page=' . RebrokerPage::SLUG . '#rb-connection');
         ?>
         <section id="rb-connection" class="rb-panel rb-connection">
@@ -306,14 +348,18 @@ final class Activation
                     </div>
                 </form>
             <?php else : ?>
-                <h2><?php echo esc_html(match ($state['status']) {
+                <h2><?php echo esc_html($problem ? __('CRM synchronization interrupted', 'rebroker') : match ($state['status']) {
                     'connected' => __('Rebroker connected', 'rebroker'),
                     'unverified' => __('Connection needs attention', 'rebroker'),
                     'disconnecting' => __('Disconnection pending', 'rebroker'),
                     default => __('Activation pending', 'rebroker'),
                 }); ?></h2>
                 <p><?php echo esc_html($state['url']); ?></p>
-                <?php if ($state['status'] === 'connected' && isset($state['trial'])) : ?>
+                <?php if ($problem) : ?>
+                    <p class="rb-error" role="alert"><?php echo esc_html($problem); ?>
+                        <a href="https://rebroker.pl/kontakt/" rel="noreferrer"><?php esc_html_e('Contact Rebroker', 'rebroker'); ?></a>
+                    </p>
+                <?php elseif ($state['status'] === 'connected' && isset($state['trial'])) : ?>
                     <div class="rb-trial">
                         <?php if ($state['trial']['active'] && $state['trial']['ends_at'] > time()) : ?>
                             <strong><?php
@@ -328,12 +374,13 @@ final class Activation
                         <a class="button" href="https://rebroker.pl/cennik/" rel="noreferrer"><?php esc_html_e('View pricing', 'rebroker'); ?></a>
                     </div>
                 <?php endif; ?>
-                <?php if ($state['status'] !== 'disconnecting') : ?>
+                <?php if (!$problem && $state['status'] !== 'disconnecting') : ?>
                     <form method="post" action="<?php echo esc_url($action); ?>">
                         <?php wp_nonce_field(self::NONCE, 'rb_activation_nonce'); ?>
                         <button class="button" name="rb_action" value="status"><?php esc_html_e('Check connection', 'rebroker'); ?></button>
                     </form>
                 <?php endif; ?>
+                <?php if ($state['url'] === $this->url()) : ?>
                 <details>
                     <summary><?php esc_html_e('Disconnect Rebroker', 'rebroker'); ?></summary>
                     <form method="post" action="<?php echo esc_url($action); ?>">
@@ -345,6 +392,7 @@ final class Activation
                         <button class="button" name="rb_action" value="disconnect"><?php esc_html_e('Confirm disconnection', 'rebroker'); ?></button>
                     </form>
                 </details>
+                <?php endif; ?>
             <?php endif; ?>
         </section>
         <?php
