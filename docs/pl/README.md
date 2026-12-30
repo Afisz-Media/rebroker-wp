@@ -37,6 +37,8 @@ Modern korzysta z tych samych pól. Zachowasz dotychczasowe galerie bez migracji
 2. Upewnij się, że możesz opublikować telefony i adresy e-mail agentów. Wybierz poszczególne widoki lub komplet czterech. Kliknij **Zapisz ustawienia widoków**. Niezaznaczone widoki obsługuje motyw. Pod tymi samymi adresami pojawią się listy i strony szczegółów. Wtyczka nie tworzy dodatkowych stron. Linki **Zobacz oferty** i **Zobacz agentów** możesz dodać do menu witryny.
 3. Aby cofnąć zmianę, kliknij **Wróć do widoków motywu**. WordPress zachowa treść i własne wersje HTML. Ustawienia są osobne dla każdego motywu. Rebroker Modern oraz jego motywy potomne nadal korzystają z własnych szablonów.
 
+Od wersji 2.6.1 pole `{{location}}` pokazuje miejscowość, dzielnicę lub osiedle i ulicę. Dotyczy to również wcześniej opublikowanych ofert i kart na profilach agentów. Aby ukryć ulicę, zaznacz **Lokalizacja przybliżona** w ofercie lub ustaw tę flagę w CRM. Sprawdź również treść opisu i tytuł, które wtyczka wyświetla osobno.
+
 Opcjonalnie rozwiń **Zaawansowane — edytuj HTML**. Wybierz **Podgląd zmian**, a następnie **Zapisz HTML**. Zapis od razu zmieni aktywny widok. Aby przywrócić wybrany szablon, wybierz **Wczytaj domyślny HTML** i zapisz. [Zasady edycji](developers.md)
 
 Stopka jest dobrowolna i domyślnie wyłączona. Przycisk **Zaznacz wszystkie widoki** wybiera cztery widoki bez stopki. Aby wesprzeć wtyczkę, wybierz wariant ze stopką i linkami do Rebroker, Afisz Media i Sads.pl. Sprawdź podgląd tekstu i zapisz ustawienia. W każdej chwili możesz odznaczyć stopkę i zapisać zmiany. Zgoda udzielona przed wersją 2.6 obejmuje tylko strony szczegółów, dopóki samodzielnie nie włączysz stopki na listach.

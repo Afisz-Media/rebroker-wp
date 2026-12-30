@@ -149,7 +149,9 @@ class MetaBoxRenderer
             '<input type="checkbox" id="%s" name="%s" value="1"%s%s>',
             esc_attr($key),
             esc_attr($key),
-            \checked($field['value'], 'tak', false),
+            \checked($key === 'inaccurateLocation'
+                ? \Rebroker\rebroker_is_approximate_location($field['value'])
+                : $field['value'] === 'tak', true, false),
             $required
         );
     }

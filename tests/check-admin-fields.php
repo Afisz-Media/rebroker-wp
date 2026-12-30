@@ -106,6 +106,9 @@ $render = static function ( int $id, string $config, string $group ): string {
 $check( str_contains( $render( $agent, AgentMetaFields::class, 'api_info' ), 'readonly' ), 'Brak atrybutu readonly.' );
 $location = $render( $offer, OfferMetaFields::class, 'location' );
 $check( str_contains( $location, 'min="-90"' ) && str_contains( $location, 'max="90"' ), 'Brak zakresu współrzędnych.' );
+update_post_meta( $offer, 'inaccurateLocation', '1' );
+$other = $render( $offer, OfferMetaFields::class, 'other_info' );
+$check( preg_match( '/<input\b(?=[^>]*name="inaccurateLocation")[^>]*\bchecked\b/', $other ) === 1, 'Ukrycie ulicy z CRM nie jest zaznaczone.' );
 $assignment = $render( $offer, OfferMetaFields::class, 'assignment' );
 $check(
 	str_contains( $assignment, 'required' ) && str_contains( $assignment, 'selected' )

@@ -44,7 +44,7 @@ final class Renderer
             ], ['Anna Nowak', 'Piotr Kowalski', 'Julia Wilk']);
         }
         return [
-            ['title' => __('Apartment with a balcony', 'rebroker'), 'cityName' => 'Warszawa', 'quarterName' => 'Mokotów',
+            ['title' => __('Apartment with a balcony', 'rebroker'), 'cityName' => 'Warszawa', 'quarterName' => 'Mokotów', 'street' => 'Puławska',
                 'price' => '795000', 'area' => '58.5', 'rooms' => '3', 'floor' => '2', 'yearBuilt' => '2021', 'idCategory' => 'Mieszkania', 'idAdType' => 'sprzedaż'],
             ['title' => __('House with a garden', 'rebroker'), 'cityName' => 'Poznań', 'quarterName' => 'Grunwald',
                 'price' => '1250000', 'area' => '146', 'rooms' => '5', 'idCategory' => 'Domy', 'idAdType' => 'sprzedaż'],
@@ -194,10 +194,13 @@ final class Renderer
         $get = static fn($key) => self::field($post, $key);
         $choice = fn($key) => $this->fields[$key]['options'][$get($key)] ?? '';
         $category = implode(' · ', array_filter([$choice('idCategory'), $choice('idAdType')]));
-        $location = implode(', ', array_filter([$get('cityName'), $get('quarterName') ?: $get('districtName')]));
+        $location = \Rebroker\rebroker_offer_location($post);
         $price = self::number($get('price'));
         $currency = $get('idCurrency') ?: 'PLN';
         $area = self::number($get('area'));
+        if ($area === '' && $get('idCategory') === 'Działki') {
+            $area = self::number($get('areaPlot'));
+        }
         $values = [
             '{{category}}' => $category ? '<div class="rbv-category">' . esc_html($category) . '</div>' : '',
             '{{location}}' => $location ? '<div class="rbv-muted">' . esc_html($location) . '</div>' : '',

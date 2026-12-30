@@ -4,7 +4,7 @@ Tags: real estate, property, listings, agents, crm
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.6.0
+Stable tag: 2.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,10 @@ When an authorized integration requests an image import, your server fetches the
 
 == Changelog ==
 
+= 2.6.1 =
+
+* Ready-made listing pages and cards now show the saved street by default, including on agent profiles. Approximate locations omit the street. Remove duplicate place names and use the plot area when a plot has no total area.
+
 = 2.6.0 =
 * Select listing and agent views separately. Choose all four with or without a public footer. Existing footer permissions only cover the original detail pages.
 
@@ -161,3 +165,8 @@ When an authorized integration requests an image import, your server fetches the
 * Add English and Polish admin labels and bilingual integration guides.
 * Improve temporary file handling during image imports.
 * Avoid duplicate queries for listings and agents and fix location display in the Rebroker theme.
+
+== Upgrade Notice ==
+
+= 2.6.1 =
+Ready-made views now show saved streets. Before updating, review existing listings and mark sensitive locations as approximate.

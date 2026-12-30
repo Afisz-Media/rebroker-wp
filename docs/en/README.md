@@ -37,6 +37,8 @@ Modern uses the same fields. Existing galleries work without migration. If you s
 2. Check that you can publish agent phone numbers and emails. Select individual views or all four and click **Save view settings**. Your theme handles the remaining views. Both archives and detail views keep their existing addresses. No extra pages are created. You can add the **View listings** and **View agents** links to your menu.
 3. Click **Use theme views** to switch back. WordPress keeps your content and custom HTML. Settings are separate for each theme. Rebroker Modern and its child themes keep their own templates.
 
+Since 2.6.1, `{{location}}` shows the locality, neighborhood and street, including on existing listings and agent profile cards. To hide the street, select **Approximate location** on the listing or set the same flag in the CRM. Check the title and description separately for address details.
+
 Optionally open **Advanced: edit HTML**. Use **Preview changes** and **Save HTML**. Saving updates active views immediately. To reset the selected template, choose **Load default HTML** and save. [Editing rules](developers.md)
 
 The footer is optional and off by default. Choose **Select all views** for all four without a footer. To support the plugin, select the option with public links to Rebroker, Afisz Media and Sads.pl. Review the sample, then save. You can untick the footer and save at any time. If you enabled it before version 2.6, it stays on detail pages only until you explicitly include the lists.
