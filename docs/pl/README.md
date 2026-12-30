@@ -82,6 +82,12 @@ Aktywacja kodem wymaga pojedynczej witryny HTTPS, publicznego adresu IPv4, hase�
 
 Częstotliwość zmian zależy od harmonogramu eksportu z CRM. Wtyczka nie odpytuje CRM ani nie uruchamia tych importów przez WP-Cron. Afisz Media pomaga rozwiązywać problemy z synchronizacją i dostosowuje integrację do zmian specyfikacji obsługiwanych eksportów. Po zakończeniu usługi automatyczne importy ustają. Oferty i zdjęcia pozostają na stronie i można je edytować ręcznie.
 
+## Jak przywrócić import po usunięciu konta integratora?
+
+Wybierz **Rebroker → Kokpit → Odłącz Rebroker** i potwierdź. [Poproś o nowy kod aktywacyjny](https://rebroker.pl/kontakt/) i ponownie połącz stronę. WordPress utworzy nowe konto integratora. Przed wznowieniem importu sprawdź wcześniejsze oferty i przypisanych agentów. Ponowne połączenie nie przywróci usuniętych treści.
+
+Jeśli zmieniła się tylko rola użytkownika, przywróć rolę **Integrator Rebroker** bez dodatkowych uprawnień i wybierz **Sprawdź połączenie**. Po unieważnieniu hasła aplikacji odłącz Rebroker i połącz stronę nowym kodem. Zachowaj istniejące konto.
+
 ## Usuwanie
 
 ![Ustawienia usuwania ofert i agentów](../../.wordpress-org/screenshot-2-pl.png)

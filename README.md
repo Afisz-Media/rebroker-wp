@@ -1,6 +1,6 @@
 # Rebroker for WordPress
 
-**English** · [Polski](README.pl.md)
+**English** · [Polski](README.pl.md) · [Rebroker.pl](https://rebroker.pl/) · [Contact](https://rebroker.pl/kontakt/)
 
 Publish real estate listings, photos and agent profiles on your own WordPress site. Rebroker is built for **real estate agencies, independent agents and property developers in Poland**. Present individual units in a development or build a searchable catalog with your own theme.
 

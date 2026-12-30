@@ -29,6 +29,13 @@ foreach (['en_US' => 'Listings', 'pl_PL' => 'Oferty'] as $locale => $label) {
         load_plugin_textdomain('rebroker', false, 'rebroker/languages');
     }
     $fields = OfferMetaFields::getFields()['basic_info'];
+    $info = get_plugin_data(REBROKER_PLUGIN_FILE, false, true);
+    $assert($info['PluginURI'] === 'https://rebroker.pl/' && str_contains($info['Description'],
+        $locale === 'pl_PL' ? 'Gotowe widoki' : 'Ready-made layouts'), "Wrong plugin metadata for $locale");
+    $links = apply_filters('plugin_row_meta', [], plugin_basename(REBROKER_PLUGIN_FILE), ['slug' => 'rebroker'], 'all');
+    $assert(str_contains(implode('', $links), 'href="https://rebroker.pl/"')
+        && str_contains(implode('', $links), 'href="https://rebroker.pl/kontakt/"')
+        && apply_filters('plugin_row_meta', [], 'other/plugin.php', [], 'all') === [], 'Incorrect plugin links');
     ob_start();
     (new Rebroker\Admin\RebrokerPage())->render();
     $html = ob_get_clean();
