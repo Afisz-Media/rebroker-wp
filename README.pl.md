@@ -6,7 +6,7 @@ Publikuj oferty nieruchomości, zdjęcia i profile agentów na własnej stronie.
 
 **Wtyczka działa samodzielnie.** Do zarządzania ofertami, agentami i zdjęciami w WordPressie nie potrzebujesz konta Rebroker, CRM ani dodatkowych wtyczek.
 
-W **Rebroker → Widoki strony** kliknij **Włącz gotowe widoki**, aby wyświetlić listę ofert z filtrami, szczegóły oferty, listę agentów i profil agenta. Rebroker Modern zachowuje własne szablony.
+W **Rebroker → Widoki strony** wybierz listę ofert z filtrami, szczegóły oferty, listę agentów lub profil agenta i kliknij **Zapisz ustawienia widoków**. Możesz włączyć wszystkie cztery widoki razem. Opcjonalna stopka jest domyślnie wyłączona. Rebroker Modern zachowuje własne szablony.
 
 [![Pobierz wtyczkę (ZIP)](.github/download-pl.svg)](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip)
 

@@ -4,7 +4,7 @@ Tags: real estate, property, listings, agents, crm
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.5.6
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,7 +51,7 @@ Minimum PHP 8.0. We recommend a supported PHP release, version 8.3 or later, com
 
 = Do I need a specific theme or a CRM? =
 
-No. Use the WordPress editor to manage listings and agents. For built-in templates, open Rebroker > Site views and select Enable ready-made views. Rebroker Modern keeps its own layouts.
+No. Use the WordPress editor to manage listings and agents. For built-in templates, open Rebroker > Site views and choose the views to enable, then click Save view settings. Rebroker Modern keeps its own layouts.
 
 = How do I start importing listings with Rebroker API? =
 
@@ -97,6 +97,9 @@ When an authorized integration requests an image import, your server fetches the
 4. Preview the listings page on desktop or mobile before enabling it.
 
 == Changelog ==
+
+= 2.6.0 =
+* Select listing and agent views separately. Choose all four with or without a public footer. Existing footer permissions only cover the original detail pages.
 
 = 2.5.6 =
 

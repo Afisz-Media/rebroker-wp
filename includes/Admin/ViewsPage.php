@@ -70,49 +70,55 @@ final class ViewsPage
     public function handle(): void
     {
         wp_enqueue_style('rebroker-page', REBROKER_PLUGIN_URL . 'assets/css/rebroker-page.css', [], REBROKER_VERSION);
+        wp_enqueue_script('rebroker-page', REBROKER_PLUGIN_URL . 'assets/js/rebroker-page.js', [], REBROKER_VERSION, true);
         if (!current_user_can('manage_options') || Templates::modern() || !isset($_POST['rb_action'])) {
             return;
         }
         $view = self::current();
         $action = is_string($_POST['rb_action']) ? sanitize_key(wp_unslash($_POST['rb_action'])) : '';
-        $credits = in_array($action, ['show_credits', 'hide_credits'], true);
-        if ($credits) {
-            check_admin_referer(self::nonce($view) . '_credits', 'rb_credits_nonce');
+        $configure = in_array($action, ['configure', 'disable'], true);
+        if ($configure) {
+            check_admin_referer(self::nonce($view) . '_settings', 'rb_settings_nonce');
         } else {
-            check_admin_referer(self::nonce($view), isset($_POST['rb_switch_nonce']) ? 'rb_switch_nonce' : '_wpnonce');
-        }
-        if (in_array($action, ['enable', 'disable'], true)) {
-            if (!Templates::enable($action === 'enable')) {
-                $this->error = true;
-                $this->message = __('Could not change the active views. Check the current setting and try again.', 'rebroker');
-                return;
-            }
-            $url = isset($_POST['rb_dashboard']) ? admin_url('admin.php?page=' . RebrokerPage::SLUG) : self::url($view);
-            wp_safe_redirect($url, 303);
-            exit;
+            check_admin_referer(self::nonce($view));
         }
         if ($action === 'restore') {
             $this->draft = Templates::original($view);
             $this->message = __('Default HTML loaded. Save to apply it.', 'rebroker');
             return;
         }
-        if (!$credits && !in_array($action, ['save', 'preview'], true)) {
+        if (!$configure && !in_array($action, ['save', 'preview'], true)) {
             return;
         }
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validate before preview and save. Invalid drafts are escaped in the textarea.
         $this->draft = isset($_POST['rb_html']) && is_string($_POST['rb_html']) ? str_replace("\r\n", "\n", wp_unslash($_POST['rb_html'])) : null;
-        if ($credits) {
-            if (!Templates::setCredits($action === 'show_credits')) {
+        if ($configure) {
+            $selected = [];
+            if ($action === 'configure') {
+                foreach (Templates::TYPES as $key => $type) {
+                    if (isset($_POST['rb_view'][$key]) && $_POST['rb_view'][$key] === '1') {
+                        $selected[] = $key;
+                    }
+                }
+                if (!$selected) {
+                    $this->error = true;
+                    $this->message = __('Select at least one view or switch back to theme views.', 'rebroker');
+                    return;
+                }
+            }
+            $credits = isset($_POST['rb_footer']) && $_POST['rb_footer'] === '1';
+            $lists = isset($_POST['rb_footer_lists']) && $_POST['rb_footer_lists'] === '1';
+            if (!Templates::configure($selected, $credits, $lists)) {
                 $this->error = true;
-                $this->message = __('Could not save the footer setting. Please try again.', 'rebroker');
+                $this->message = __('Could not change the active views. Check the current setting and try again.', 'rebroker');
             } elseif ($this->draft === null || $this->draft === Templates::load($view)) {
-                wp_safe_redirect(self::url($view) . '#rb-credits', 303);
-                exit;
+                $this->draft = null;
+                $this->message = __('View settings saved.', 'rebroker');
             } else {
                 $this->error = !Templates::valid($view, $this->draft);
                 $this->message = $this->error
-                    ? __('Footer setting saved. Check the unfinished HTML in the editor. The preview shows the saved template.', 'rebroker')
-                    : __('Footer setting saved. Your HTML changes are still a draft.', 'rebroker');
+                    ? __('View settings saved. Check the unfinished HTML. The preview shows the saved template.', 'rebroker')
+                    : __('View settings saved. Your HTML changes are still a draft.', 'rebroker');
             }
             return;
         }
@@ -148,7 +154,7 @@ final class ViewsPage
         }
         $modern = Templates::modern();
         $warning = self::needsSetup();
-        $view = $dashboard ? 'offers' : self::current();
+        $selected = Templates::selected();
         ?>
         <section class="rb-panel rb-views<?php echo $warning ? ' rb-views-warning' : ''; ?>" aria-labelledby="rb-views-title">
             <div class="rb-header">
@@ -161,24 +167,22 @@ final class ViewsPage
                         <h2 id="rb-views-title"><?php esc_html_e('Listing and agent views', 'rebroker'); ?></h2>
                         <p><?php echo $modern
                             ? esc_html__('Rebroker Modern provides all four views. Your theme layouts remain active.', 'rebroker')
-                            : esc_html__('Rebroker views are active for this theme. Add the list links to your site menu if needed.', 'rebroker'); ?></p>
+                            : esc_html(sprintf(
+                                // translators: %s: number of active views.
+                                __('Active Rebroker views: %s of 4. Your theme handles the rest.', 'rebroker'),
+                                count($selected)
+                            )); ?></p>
                     <?php endif; ?>
                 </div>
-                <?php if (!$modern) : ?>
-                    <form class="rb-actions" method="post" action="<?php echo esc_url(self::url($view)); ?>">
-                        <?php wp_nonce_field(self::nonce($view), 'rb_switch_nonce', false); ?>
-                        <?php if ($dashboard) : ?>
-                            <input type="hidden" name="rb_dashboard" value="1">
-                            <a class="button" href="<?php echo esc_url(self::url($view)); ?>"><?php esc_html_e('Preview layouts', 'rebroker'); ?></a>
-                        <?php endif; ?>
-                        <?php if (!$warning) : ?>
-                            <button class="button" name="rb_action" value="disable"><?php esc_html_e('Use theme views', 'rebroker'); ?></button>
-                        <?php else : ?>
-                            <button class="button button-primary" name="rb_action" value="enable"><?php esc_html_e('Enable ready-made views', 'rebroker'); ?></button>
-                        <?php endif; ?>
-                    </form>
+                <?php if (!$modern && $dashboard) : ?>
+                    <a class="button <?php echo $warning ? 'button-primary' : ''; ?>" href="<?php echo esc_url(self::url('offers')); ?>">
+                        <?php echo $warning ? esc_html__('Choose ready-made views', 'rebroker') : esc_html__('Change views and footer', 'rebroker'); ?>
+                    </a>
                 <?php endif; ?>
             </div>
+            <?php if (!$dashboard && !$modern) : ?>
+                <?php self::choices($selected); ?>
+            <?php endif; ?>
             <?php if (!$warning) : ?>
                 <div class="rb-view-links">
                     <a href="<?php echo esc_url(get_post_type_archive_link('oferta')); ?>"><?php esc_html_e('View listings', 'rebroker'); ?> ↗</a>
@@ -216,30 +220,82 @@ final class ViewsPage
         ?>
         <div class="wrap rebroker-page">
             <h1><?php esc_html_e('Site views', 'rebroker'); ?></h1>
-            <?php self::panel(false); ?>
-            <?php if (!Templates::modern()) : ?>
-                <?php $this->editor(); ?>
-                <?php self::modernOffer(); ?>
+            <?php if (Templates::modern()) : ?>
+                <?php self::panel(false); ?>
+            <?php else : ?>
+                <form id="rb-view-editor" method="post" action="<?php echo esc_url(self::url(self::current())); ?>">
+                    <?php wp_nonce_field(self::nonce(self::current()) . '_settings', 'rb_settings_nonce', false); ?>
+                    <?php wp_nonce_field(self::nonce(self::current())); ?>
+                    <?php if ($this->message) : ?>
+                        <div class="notice inline <?php echo $this->error ? 'notice-error' : 'notice-success'; ?>"><p><?php echo esc_html($this->message); ?></p></div>
+                    <?php endif; ?>
+                    <?php self::panel(false); ?>
+                    <?php $this->editor(); ?>
+                </form>
             <?php endif; ?>
         </div>
         <?php
     }
 
-    private function credits(string $view): void
+    private static function choices(array $selected): void
     {
-        $shown = Templates::showCredits();
+        $legacy = Templates::showCredits() && !Templates::showCredits('offers');
+        $labels = [
+            'offer' => __('Single listing', 'rebroker'), 'offers' => __('Listings overview', 'rebroker'),
+            'agent' => __('Agent profile', 'rebroker'), 'agents' => __('Agent list', 'rebroker'),
+        ];
         ?>
-        <section id="rb-credits" class="rb-panel rb-views" aria-labelledby="rb-credits-title">
-            <div class="rb-header">
-                <h2 id="rb-credits-title"><?php esc_html_e('Optional footer on listing and agent pages', 'rebroker'); ?></h2>
-                <button class="button" form="rb-view-editor" formaction="<?php echo esc_url(self::url($view) . '#rb-credits'); ?>"
-                    name="rb_action" value="<?php echo $shown ? 'hide_credits' : 'show_credits'; ?>">
-                    <?php echo $shown ? esc_html__('Disable footer', 'rebroker') : esc_html__('Enable footer with links', 'rebroker'); ?>
-                </button>
+        <div class="rb-picker" id="rb-credits">
+            <div class="rb-presets" hidden>
+                <div class="rb-picker-title">
+                    <span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
+                    <?php esc_html_e('Recommended: all four views', 'rebroker'); ?>
+                </div>
+                <div class="rb-options">
+                    <button type="button" class="rb-preset" data-rb-bundle="plain">
+                        <span class="dashicons dashicons-screenoptions" aria-hidden="true"></span>
+                        <span><strong><?php esc_html_e('Select all views', 'rebroker'); ?></strong>
+                            <small><?php esc_html_e('No footer or promotional links', 'rebroker'); ?></small></span>
+                    </button>
+                    <button type="button" class="rb-preset" data-rb-bundle="support">
+                        <span class="dashicons dashicons-heart" aria-hidden="true"></span>
+                        <span><strong><?php esc_html_e('Select all views and enable the footer', 'rebroker'); ?></strong>
+                            <small><?php esc_html_e('Public links to Rebroker, Afisz Media and Sads.pl', 'rebroker'); ?></small></span>
+                    </button>
+                </div>
             </div>
-            <p><?php esc_html_e('The following text and links appear only in the ready-made views, below individual listings and agent profiles.', 'rebroker'); ?></p>
-            <p class="rb-credit-sample"><?php echo wp_kses_post(Renderer::creditLine()); ?></p>
-        </section>
+            <fieldset>
+                <legend><?php esc_html_e('Choose which views Rebroker displays', 'rebroker'); ?></legend>
+                <div class="rb-view-options">
+                    <?php foreach ($labels as $key => $label) : ?>
+                        <label><input type="checkbox" name="rb_view[<?php echo esc_attr($key); ?>]" value="1"
+                            <?php checked(in_array($key, $selected, true)); ?>> <?php echo esc_html($label); ?></label>
+                    <?php endforeach; ?>
+                </div>
+            </fieldset>
+            <div class="rb-footer-option">
+                <label><input type="checkbox" name="rb_footer" value="1" aria-describedby="rb-credit-sample" <?php checked(Templates::showCredits()); ?>>
+                    <?php echo $legacy
+                        ? esc_html__('Show the footer with links on listing and agent detail pages', 'rebroker')
+                        : esc_html__('Support Rebroker by showing the footer with links on the selected views', 'rebroker'); ?>
+                </label>
+                <?php if ($legacy) : ?>
+                    <label><input type="checkbox" name="rb_footer_lists" value="1">
+                        <?php esc_html_e('Also show the footer on listing and agent lists', 'rebroker'); ?></label>
+                <?php else : ?>
+                    <input type="hidden" name="rb_footer_lists" value="1">
+                <?php endif; ?>
+                <p id="rb-credit-sample" class="rb-credit-sample"><?php echo wp_kses_post(Renderer::creditLine()); ?></p>
+            </div>
+            <div class="rb-actions">
+                <button class="button button-primary" name="rb_action" value="configure">
+                    <?php esc_html_e('Save view settings', 'rebroker'); ?>
+                </button>
+                <?php if ($selected) : ?>
+                    <button class="button" name="rb_action" value="disable"><?php esc_html_e('Use theme views', 'rebroker'); ?></button>
+                <?php endif; ?>
+            </div>
+        </div>
         <?php
     }
 
@@ -267,9 +323,6 @@ final class ViewsPage
                 <a class="nav-tab <?php echo $view === $name ? 'nav-tab-active' : ''; ?>" <?php if ($view === $name) : ?>aria-current="page"<?php endif; ?> href="<?php echo esc_url(self::url($name)); ?>"><?php echo esc_html($label); ?></a>
             <?php endforeach; ?>
         </nav>
-        <?php if ($this->message) : ?>
-            <div class="notice inline <?php echo $this->error ? 'notice-error' : 'notice-info'; ?>"><p><?php echo esc_html($this->message); ?></p></div>
-        <?php endif; ?>
         <div class="rb-view-preview">
             <p><?php echo $sample ? esc_html__('Sample data. No posts will be created.', 'rebroker') : esc_html__('Preview with published content, without theme styles or interactive elements.', 'rebroker'); ?></p>
             <input id="rb-wide" name="rb-size" type="radio" checked><label for="rb-wide"><?php esc_html_e('Desktop', 'rebroker'); ?></label>
@@ -277,24 +330,19 @@ final class ViewsPage
             <?php // Encode existing entities a second time for the nested document. ?>
             <iframe sandbox="" title="<?php echo esc_attr($tabs[$view]); ?>" srcdoc="<?php echo esc_attr(str_replace('&', '&amp;', $document)); ?>"></iframe>
         </div>
-        <?php $this->credits($view); ?>
         <details class="rb-panel rb-views" <?php echo $this->draft !== null ? 'open' : ''; ?>>
             <summary><?php esc_html_e('Advanced: edit HTML', 'rebroker'); ?></summary>
-            <form id="rb-view-editor" method="post" action="<?php echo esc_url(self::url($view)); ?>">
-                <?php wp_nonce_field(self::nonce($view) . '_credits', 'rb_credits_nonce', false); ?>
-                <?php wp_nonce_field(self::nonce($view)); ?>
-                <p><?php esc_html_e('Use structural HTML and double-quoted class names only. Keep {{title}}. In lists, keep one {{#items}} … {{/items}} pair around the card. Only use placeholders as text. Limit 20 KB.', 'rebroker'); ?></p>
-                <?php if (str_ends_with($view, 's')) : ?>
-                    <p><?php esc_html_e('Keep {{pagination}} once, outside the repeating card.', 'rebroker'); ?></p>
-                <?php endif; ?>
-                <p><code><?php echo esc_html(implode(' ', $slots[0])); ?></code></p>
-                <textarea class="large-text code" name="rb_html" spellcheck="false" aria-label="<?php echo esc_attr($tabs[$view]); ?>" rows="16"><?php echo esc_textarea($html); ?></textarea>
-                <div class="rb-actions">
-                    <button class="button" name="rb_action" value="preview"><?php esc_html_e('Preview changes', 'rebroker'); ?></button>
-                    <button class="button" name="rb_action" value="restore"><?php esc_html_e('Load default HTML', 'rebroker'); ?></button>
-                    <button class="button button-primary" name="rb_action" value="save"><?php esc_html_e('Save HTML', 'rebroker'); ?></button>
-                </div>
-            </form>
+            <p><?php esc_html_e('Use structural HTML and double-quoted class names only. Keep {{title}}. In lists, keep one {{#items}} … {{/items}} pair around the card. Only use placeholders as text. Limit 20 KB.', 'rebroker'); ?></p>
+            <?php if (str_ends_with($view, 's')) : ?>
+                <p><?php esc_html_e('Keep {{pagination}} once, outside the repeating card.', 'rebroker'); ?></p>
+            <?php endif; ?>
+            <p><code><?php echo esc_html(implode(' ', $slots[0])); ?></code></p>
+            <textarea class="large-text code" name="rb_html" spellcheck="false" aria-label="<?php echo esc_attr($tabs[$view]); ?>" rows="16"><?php echo esc_textarea($html); ?></textarea>
+            <div class="rb-actions">
+                <button class="button" name="rb_action" value="preview"><?php esc_html_e('Preview changes', 'rebroker'); ?></button>
+                <button class="button" name="rb_action" value="restore"><?php esc_html_e('Load default HTML', 'rebroker'); ?></button>
+                <button class="button button-primary" name="rb_action" value="save"><?php esc_html_e('Save HTML', 'rebroker'); ?></button>
+            </div>
         </details>
         <?php
     }
