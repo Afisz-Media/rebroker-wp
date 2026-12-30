@@ -48,6 +48,7 @@ final class Plugin
 
         (new RebrokerPage())->register();
         (new Admin\ViewsPage())->register();
+        (new Admin\OfferGallery())->register();
         (new Views\Frontend())->register();
         (new DeletionSettings())->register();
         (new DeletionActions())->register();

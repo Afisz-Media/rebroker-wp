@@ -24,9 +24,11 @@ Rebroker requires WordPress 6.0+ and PHP 8.0+. We recommend a supported PHP rele
 1. [Download rebroker.zip](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip). This package includes all required libraries. **Code → Download ZIP** contains only the source code.
 2. In WordPress, go to **Plugins → Add New → Upload Plugin**. Select the ZIP, install the plugin and activate it.
 3. In **Rebroker → Agents**, add a profile. Open **Rebroker → Listings**, create a listing and assign the agent. To request automatic imports, open **Rebroker → Dashboard → Try for free**.
-4. When you receive a Rebroker code, open **Rebroker → Dashboard → I have an activation code for CRM imports**. The code is valid for 24 hours.
+4. When you receive a Rebroker code, open **Rebroker → Dashboard → Activation code for CRM imports**. The code is valid for 24 hours.
 
-![Dashboard showing listing and agent totals and CRM import options](.wordpress-org/screenshot-1.png)
+![Dashboard with view setup, CRM activation code and steps for adding listings](.wordpress-org/screenshot-1.png)
+
+[Add photos and floor plans](docs/en/README.md#listing-photos-and-floor-plans) · [Preview the listings page](docs/en/README.md#listing-and-agent-views)
 
 ## Automatic CRM imports with Rebroker API
 

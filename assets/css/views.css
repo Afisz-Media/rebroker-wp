@@ -84,7 +84,7 @@ main.rbv {
     min-width: 0;
 }
 .rbv .rbv-card:focus-within { outline: 2px solid var(--accent); }
-.rbv .rbv-body { flex: 1; padding: var(--space); }
+.rbv .rbv-body { min-width: 0; flex: 1; padding: var(--space); }
 .rbv .rbv-body h2 { font-size: 21px; }
 .rbv .rbv-category {
     font-size: 13px;
@@ -160,7 +160,7 @@ main.rbv {
 .rbv .rbv-person .rbv-photo { padding-top: var(--space); }
 .rbv .rbv-assigned { align-items: center; }
 .rbv .rbv-assigned :is(img,.rbv-avatar) { height: 56px; width: 56px; font-size: 18px; margin: 0; }
-.rbv .rbv-contact { display: grid; gap: 4px; font-size: 15px; margin-top: 12px; }
+.rbv .rbv-contact { display: grid; gap: 8px; font-size: 16px; margin-top: 12px; }
 .rbv .rbv-assigned .rbv-contact { margin-top: 2px; }
 .rbv .rbv-profile-link { margin-top: 18px; font-weight: 600; }
 .rbv .rbv-placeholder {
@@ -183,7 +183,7 @@ main.rbv {
 .rbv .rbv-placeholder span { left: 76%; width: 11%; height: auto; aspect-ratio: 1; top: 12%; background: #fff3cc; clip-path: circle(); }
 .rbv .rbv-card:nth-child(3n+2) :is(.rbv-avatar,.rbv-placeholder) { filter: hue-rotate(186deg); }
 .rbv .rbv-card:nth-child(3n) :is(.rbv-avatar,.rbv-placeholder) { filter: hue-rotate(45deg); }
-.rbv .nav-links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.rbv .nav-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 @container (max-width: 740px) {
     .rbv .rbv-split { grid-template-columns: minmax(0, 1fr); }
     .rbv .rbv-split > aside { grid-column: auto; grid-row: auto; }
@@ -200,4 +200,44 @@ main.rbv {
         .rbv .rbv-split > aside { grid-column: auto; grid-row: auto; }
         .rbv .rbv-profile { flex-direction: column; }
     }
+}
+
+/* Keep prices, contacts and navigation easy to find on narrow cards. */
+.rbv .rbv-price, .rbv .rbv-facts dd { font-variant-numeric: tabular-nums; }
+.rbv :is(.rbv-back, .rbv-contact a, .rbv-profile-link a) {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.rbv .rbv-assigned > div, .rbv .rbv-profile > div { min-width: 0; }
+.rbv .nav-links .page-numbers {
+    display: inline-grid;
+    place-items: center;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+.rbv .nav-links .current { background: var(--accent); color: #fff; }
+@container (max-width: 520px) {
+    .rbv .rbv-filters a { text-align: center; width: 100%; }
+    .rbv .rbv-facts { gap: 12px; }
+    .rbv aside .rbv-price { font-size: 24px; }
+}
+
+.rbv .rbv-credits {
+    max-width: 82ch;
+    margin: clamp(24px, 4vw, 48px) auto 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: #536873;
+    font: 400 13px/1.65 system-ui, sans-serif;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.rbv .rbv-credits a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }

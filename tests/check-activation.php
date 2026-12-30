@@ -103,6 +103,7 @@ foreach (['trial', 'expired', 'normal'] as $mode) {
     ob_start();
     (new Activation())->render();
     $html = ob_get_clean();
+    $assert(!str_contains($html, 'id="rb-code"'), 'Connected site still prompts for an activation code.');
     $assert(str_contains($html, 'class="rb-trial"') === ($mode !== 'normal'), 'Incorrect trial state.');
     $assert((str_contains($html, 'Trial ended') || str_contains($html, 'Test zakończony')) === ($mode === 'expired'), 'Incorrect expiry.');
 }

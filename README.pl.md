@@ -24,9 +24,11 @@ Rebroker wymaga WordPressa 6.0+ i PHP 8.0+. Zalecamy wspieraną wersję PHP (8.3
 1. [Pobierz rebroker.zip](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip). Paczka zawiera wszystkie wymagane biblioteki. Opcja **Code → Download ZIP** pobiera same źródła.
 2. W panelu WordPressa wybierz **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**. Wskaż plik ZIP, zainstaluj wtyczkę i ją włącz.
 3. W **Rebroker → Agenci** dodaj profil. W **Rebroker → Oferty** utwórz ofertę i przypisz jej opiekuna. Aby zapytać o automatyczny import ofert, wybierz **Rebroker → Kokpit → Wypróbuj bezpłatnie**.
-4. Gdy otrzymasz kod od Rebroker, otwórz **Rebroker → Kokpit → Mam kod aktywacyjny do importu z CRM**. Kod jest ważny 24 godziny.
+4. Gdy otrzymasz kod od Rebroker, otwórz **Rebroker → Kokpit → Kod aktywacyjny do importu z CRM**. Kod jest ważny 24 godziny.
 
-![Kokpit z liczbą ofert i agentów oraz informacjami o imporcie z CRM](.wordpress-org/screenshot-1-pl.png)
+![Kokpit z wyborem widoków, polem kodu aktywacyjnego i instrukcją dodawania ofert](.wordpress-org/screenshot-1-pl.png)
+
+[Zobacz, jak dodać zdjęcia i rzuty](docs/pl/README.md#zdjęcia-i-rzuty-oferty) · [Sprawdź podgląd listy ofert](docs/pl/README.md#widoki-ofert-i-agentów)
 
 ## Automatyczny import z CRM przez Rebroker API
 

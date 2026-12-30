@@ -56,6 +56,7 @@ wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-agent
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-integrator-role.php"
 wp --path="$site" --user=1 eval-file "$root/tests/check-v1-sync.php"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-imported-images.php"
+wp --path="$site" --user=1 eval-file "$root/tests/check-offer-gallery.php"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-image-limits.php"
 wp --path="$site" --user=1 eval-file "$(dirname "${BASH_SOURCE[0]}")/check-deletion.php"
 wp --path="$site" --user=1 eval-file "$root/tests/check-activation.php"

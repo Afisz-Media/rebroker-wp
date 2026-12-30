@@ -75,19 +75,43 @@ final class Renderer
         return esc_html($title ?: ($agent ? __('Agent', 'rebroker') : __('Listing', 'rebroker')));
     }
 
+    // Modern galleries can reference public images from the media library without owning them.
+    // This is a display check only. Imports and deletions still require their own parent checks.
+    private static function visibleImage(int $id, int $postId): bool
+    {
+        $image = get_post($id);
+        if (!$image || $image->post_type !== 'attachment' || $image->post_password !== ''
+            || !wp_attachment_is_image($image) || get_post_status($image) !== 'publish') {
+            return false;
+        }
+        if (!$image->post_parent || (int) $image->post_parent === $postId) {
+            return true;
+        }
+        $parent = get_post($image->post_parent);
+        return $parent && $parent->post_password === '' && is_post_publicly_viewable($parent);
+    }
+
     private static function image(\WP_Post|array $post, bool $agent, bool $gallery = false): string
     {
         $thumbnail = is_array($post) ? 0 : get_post_thumbnail_id($post);
-        $ids = [$thumbnail];
+        $ids = [];
         if (!$agent) {
             foreach (['_offer_photos', '_offer_plans'] as $key) {
-                $ids = array_merge($ids, explode('|', self::field($post, $key)));
+                foreach (explode('|', self::field($post, $key)) as $value) {
+                    $id = (int) $value;
+                    if ($id > 0 && (string) $id === $value) {
+                        $ids[$id] = $id;
+                    }
+                }
             }
         }
+        // Cards prefer the cover. A detail gallery keeps Modern's photo and plan order.
+        if ($thumbnail && (!$gallery || !isset($ids[$thumbnail]))) {
+            $ids = [$thumbnail => $thumbnail] + $ids;
+        }
         $images = '';
-        foreach (array_unique(array_filter(array_map('absint', $ids))) as $id) {
-            if (($id !== $thumbnail && (int) get_post_field('post_parent', $id) !== $post->ID)
-                || !wp_attachment_is_image($id) || get_post_status($id) !== 'publish') {
+        foreach ($ids as $id) {
+            if (!self::visibleImage($id, $post->ID)) {
                 continue;
             }
             $image = wp_get_attachment_image($id, $gallery && !$images ? 'large' : 'medium_large', false, [
@@ -244,6 +268,17 @@ final class Renderer
         return strtr($before, $slots) . $cards . strtr($after, $slots);
     }
 
+    public static function creditLine(): string
+    {
+        return sprintf(
+            // translators: 1: Rebroker link, 2: Afisz Media link, 3: Sads.pl link.
+            esc_html__('This page was created with the %1$s plugin by %2$s, which builds websites and develops %3$s software for real estate agencies.', 'rebroker'),
+            '<a href="https://rebroker.pl/" rel="sponsored nofollow noreferrer">Rebroker</a>',
+            '<a href="https://afiszmedia.pl/" rel="sponsored nofollow noreferrer">Afisz Media</a>',
+            '<a href="https://sads.pl/" rel="sponsored nofollow noreferrer">Sads.pl</a>'
+        );
+    }
+
     public function render(string $view, string $html, array $posts, string $pagination = ''): string
     {
         if (!Templates::valid($view, $html)) {
@@ -263,6 +298,9 @@ final class Renderer
             }
             $values['{{description}}'] = $description ? '<div class="rbv-description">' . $description . '</div>' : '';
             $body = strtr($html, $values);
+            if (Templates::showCredits()) {
+                $body .= '<footer class="rbv-credits">' . self::creditLine() . '</footer>';
+            }
         }
         return '<main class="rbv">' . $body . '</main>';
     }

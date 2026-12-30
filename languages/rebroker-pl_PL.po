@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-29 12:00+0000\n"
 "POT-Creation-Date: 2026-12-28T12:20:36+00:00\n"
-"Project-Id-Version: Rebroker 2.5.0\n"
+"Project-Id-Version: Rebroker 2.5.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rebroker\n"
 "Language: pl_PL\n"
 "X-Domain: rebroker\n"
@@ -984,11 +984,11 @@ msgid "Local access revoked. Retry disconnection to confirm it with Rebroker."
 msgstr "Dostęp do WordPressa został cofnięty. Ponów odłączenie, aby potwierdzić je w Rebroker."
 
 
-msgid "Enter the one-time code from Rebroker within 24 hours for this site."
-msgstr "W ciągu 24 godzin wpisz jednorazowy kod od Rebroker dla tej strony."
+msgid "The code is valid for 24 hours. Check that it was issued for this address."
+msgstr "Kod jest ważny 24 godziny. Sprawdź, czy został wystawiony dla tej strony."
 
-msgid "Activation code"
-msgstr "Kod aktywacyjny"
+msgid "Enter or paste your code"
+msgstr "Wpisz lub wklej kod"
 
 msgid "I authorize Rebroker to verify the code and site address at app.rebroker.pl, create a dedicated Rebroker Integrator account and send its username and application password to that service. It can publish, edit and permanently delete listings, agents and imported photos."
 msgstr "Zgadzam się na sprawdzenie kodu i adresu strony w app.rebroker.pl, utworzenie osobnego konta z rolą Integrator Rebroker oraz przekazanie usłudze loginu i hasła aplikacji tego konta. Integrator może publikować, edytować i trwale usuwać oferty, profile agentów i zaimportowane zdjęcia."
@@ -1164,8 +1164,8 @@ msgstr "Oferty możesz dodawać ręcznie za darmo, bez konta Rebroker i kodu akt
 msgid "Start setup"
 msgstr "Rozpocznij konfigurację"
 
-msgid "Using a CRM? Go to automatic imports."
-msgstr "Korzystasz z CRM? Przejdź do automatycznego importu."
+msgid "Enter activation code"
+msgstr "Wpisz kod aktywacyjny"
 
 msgid "Add your first agent"
 msgstr "Dodaj pierwszego agenta"
@@ -1179,8 +1179,8 @@ msgstr "Opublikuj profil z danymi kontaktowymi, które chcesz udostępnić na st
 msgid "Once the agent is published, add the property, photos and price, then select that agent."
 msgstr "Po opublikowaniu profilu agenta dodaj opis, zdjęcia oraz cenę nieruchomości i wybierz agenta prowadzącego."
 
-msgid "I have an activation code for CRM imports"
-msgstr "Mam kod aktywacyjny do importu z CRM"
+msgid "Activation code for CRM imports"
+msgstr "Kod aktywacyjny do importu z CRM"
 
 msgid "Could not change the active views. Check the current setting and try again."
 msgstr "Nie udało się zmienić widoków. Sprawdź bieżące ustawienie i spróbuj ponownie."
@@ -1200,5 +1200,99 @@ msgstr "Zobacz podgląd"
 msgid "Update Rebroker Modern first. This version requires the old plugin and can block your site. Contact Rebroker for a compatible theme."
 msgstr "Najpierw zaktualizuj motyw Rebroker Modern. Ta wersja wymaga starej wtyczki i może blokować witrynę. Skontaktuj się z Rebroker, aby otrzymać zgodny motyw."
 
-msgid "For a new site, enable ready-made views to show lists, details and agent contact information. If your theme already displays listings and agents, skip this step. You can switch back at any time."
-msgstr "Na nowej stronie włącz gotowe widoki. Pokażą listy i szczegóły ofert oraz agentów, w tym telefony i adresy e-mail. Jeśli Twój motyw już je wyświetla, pomiń ten krok. W każdej chwili możesz wrócić do wyglądu motywu."
+msgid "If you do not use custom templates, enable the ready-made views. They display listings and agent profiles, including phone numbers and email addresses."
+msgstr "Jeśli nie korzystasz z własnych szablonów, włącz gotowe widoki. Na stronie pojawią się oferty i profile agentów wraz z numerami telefonów i adresami e-mail."
+
+msgid "Listing photos"
+msgstr "Zdjęcia oferty"
+
+msgid "Upload images here or select images already uploaded to this listing. Drag to reorder or use the arrows. The first photo becomes the featured image if none is set."
+msgstr "Prześlij pliki lub wybierz zdjęcia wgrane wcześniej do tej oferty. Zmień kolejność, przeciągając zdjęcia lub używając strzałek. Jeśli oferta nie ma zdjęcia głównego, zostanie nim pierwsze zdjęcie."
+
+msgid "Add photos"
+msgstr "Dodaj zdjęcia"
+
+msgid "Floor plans"
+msgstr "Rzuty nieruchomości"
+
+msgid "Add floor plans"
+msgstr "Dodaj rzuty"
+
+msgid "Save the listing to apply your changes. Removing an image here keeps the file in the Media Library."
+msgstr "Zapisz ofertę, aby zastosować zmiany. Po usunięciu zdjęcia z galerii plik pozostanie w bibliotece mediów."
+
+msgid "Move earlier"
+msgstr "Przesuń wcześniej"
+
+msgid "Move later"
+msgstr "Przesuń później"
+
+msgid "Remove"
+msgstr "Usuń"
+
+msgid "Set as featured"
+msgstr "Ustaw jako główne"
+
+msgid "Featured photo"
+msgstr "Zdjęcie główne"
+
+msgid "Ready-made listing and agent views are off"
+msgstr "Gotowe widoki ofert i agentów są wyłączone"
+
+msgid "Add listings manually"
+msgstr "Ręczne dodawanie ofert"
+
+msgid "First add and publish an agent. Then select the agent assigned to the listing."
+msgstr "Najpierw dodaj i opublikuj profil agenta. Następnie wybierz go w polu „Agent prowadzący” w ofercie."
+
+msgid "No agents are published. Ask an administrator to publish an agent before assigning the listing."
+msgstr "Brak opublikowanych agentów. Poproś administratora o opublikowanie profilu agenta, aby móc przypisać go do oferty."
+
+msgid "Add agent in a new tab"
+msgstr "Dodaj agenta w nowej karcie"
+
+msgid "Publish an agent first."
+msgstr "Najpierw opublikuj profil agenta."
+
+msgid "No activation code?"
+msgstr "Nie masz kodu aktywacyjnego?"
+
+msgid "Collapse form"
+msgstr "Zwiń formularz"
+
+msgid "Modern · WordPress theme for real estate agencies"
+msgstr "Modern · Szablon WordPress dla biur nieruchomości"
+
+msgid "Modern offers advanced property search, an extensive listings page and detailed property pages with photo galleries and agent profiles. Modern PRO also lets visitors save favorites and print listings, and lets you feature recommended properties."
+msgstr "Modern oferuje zaawansowaną wyszukiwarkę, rozbudowaną listę ofert i szczegółowe karty nieruchomości z galeriami zdjęć oraz profilami agentów. W wersji PRO możesz wyróżniać polecane oferty, a klienci mogą zapisywać ulubione nieruchomości, drukować oferty i korzystać z wielu innych funkcji."
+
+msgid "View live demo"
+msgstr "Zobacz demo"
+
+msgid "Ask about buying Modern"
+msgstr "Zapytaj o zakup Modern"
+
+#. translators: 1: Rebroker link, 2: Afisz Media link, 3: Sads.pl link.
+msgid "This page was created with the %1$s plugin by %2$s, which builds websites and develops %3$s software for real estate agencies."
+msgstr "Strona powstała z pomocą wtyczki %1$s firmy %2$s, która tworzy strony internetowe i oprogramowanie %3$s dla biur nieruchomości."
+
+msgid "Optional footer on listing and agent pages"
+msgstr "Opcjonalna stopka na stronie oferty i w profilu agenta"
+
+msgid "Disable footer"
+msgstr "Wyłącz stopkę"
+
+msgid "Enable footer with links"
+msgstr "Włącz stopkę z linkami"
+
+msgid "The following text and links appear only in the ready-made views, below individual listings and agent profiles."
+msgstr "Po włączeniu stopki poniższy tekst i linki pojawią się pod pojedynczą ofertą i profilem agenta, tylko w gotowych widokach Rebroker."
+
+msgid "Footer setting saved. Check the unfinished HTML in the editor. The preview shows the saved template."
+msgstr "Ustawienie stopki zostało zapisane. Sprawdź niedokończony kod HTML w edytorze. Podgląd pokazuje zapisany szablon."
+
+msgid "Footer setting saved. Your HTML changes are still a draft."
+msgstr "Ustawienie stopki zostało zapisane. Zmiany w kodzie HTML pozostają w wersji roboczej."
+
+msgid "Could not save the footer setting. Please try again."
+msgstr "Nie udało się zapisać ustawienia stopki. Spróbuj ponownie."

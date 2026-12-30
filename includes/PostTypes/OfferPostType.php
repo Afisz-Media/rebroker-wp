@@ -44,6 +44,7 @@ class OfferPostType
         add_action('add_meta_boxes', [$this, 'register_meta_boxes']);
         add_action('save_post_' . self::POST_TYPE, [$this, 'save_meta_fields'], 10, 1);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_styles']);
+        add_action('admin_enqueue_scripts', [$this, 'agentNotice']);
     }
 
     private function register_post_type(): void
@@ -156,6 +157,53 @@ class OfferPostType
                 $metabox['priority'] ?? 'default',
                 ['id' => $id]
             );
+        }
+    }
+
+    public function agentNotice(string $hook): void
+    {
+        if (!in_array($hook, ['edit.php', 'post-new.php', 'post.php'], true)
+            || get_current_screen()->post_type !== self::POST_TYPE || wp_count_posts('agent')->publish) {
+            return;
+        }
+
+        $editor = $hook !== 'edit.php';
+        $canAdd = current_user_can(get_post_type_object('agent')->cap->create_posts);
+        $url = $canAdd ? admin_url('post-new.php?post_type=agent') : '';
+        $message = $canAdd
+            ? __('First add and publish an agent. Then select the agent assigned to the listing.', 'rebroker')
+            : __('No agents are published. Ask an administrator to publish an agent before assigning the listing.', 'rebroker');
+        $label = $editor ? __('Add agent in a new tab', 'rebroker') : __('Add agent', 'rebroker');
+        $block = $editor && get_current_screen()->is_block_editor();
+        if (!$block) {
+            wp_add_inline_style('common', '
+                #rebroker-agent-notice { background: #fff1f1; }
+                #rebroker-agent-notice p { font-size: 14px; color: #962126; }
+                #rebroker-agent-notice a { margin-inline-start: 6px; font-weight: 600; }
+            ');
+            add_action('admin_notices', static function () use ($message, $url, $label, $editor): void {
+                ?>
+                <div id="rebroker-agent-notice" class="notice notice-error">
+                    <p><strong><?php echo esc_html($message); ?></strong>
+                        <?php if ($url) : ?>
+                            <a href="<?php echo esc_url($url); ?>" <?php if ($editor) : ?>target="_blank" rel="noopener"<?php endif; ?>><?php echo esc_html($label); ?></a>
+                        <?php endif; ?>
+                    </p>
+                </div>
+                <?php
+            });
+        }
+        if ($editor) {
+            wp_enqueue_script('rebroker-agent-notice', REBROKER_PLUGIN_URL . 'assets/js/agent-notice.js',
+                ['wp-dom-ready', 'wp-data', 'wp-notices', 'wp-api-fetch', 'wp-html-entities'], REBROKER_VERSION, true);
+            wp_localize_script('rebroker-agent-notice', 'rebrokerAgentNotice', [
+                'block' => $block,
+                'message' => $message,
+                'label' => $label,
+                'url' => $url,
+                'route' => rest_get_route_for_post_type_items('agent'),
+                'fallback' => __('Agent', 'rebroker'),
+            ]);
         }
     }
 

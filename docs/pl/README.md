@@ -12,13 +12,24 @@ Jeśli Modern wymaga starej wtyczki, zaktualizuj motyw przed przejściem na publ
 
 ## Pierwsza oferta
 
-1. W **Rebroker → Agenci** dodaj profil. Sprawdź, które dane kontaktowe możesz opublikować.
+1. W **Rebroker → Agenci** dodaj profil, sprawdź dane kontaktowe i opublikuj go. Tylko opublikowany profil pojawi się na liście **Agent prowadzący**. Jeśli dodajesz agenta z edytora oferty, otworzy się nowa karta. Po publikacji wróć do oferty i wybierz agenta.
 2. W **Rebroker → Oferty** utwórz ofertę, wybierz agenta, uzupełnij lokalizację, cenę, walutę i metraż oraz dodaj zdjęcia. W przypadku inwestycji utwórz osobną ofertę dla każdego lokalu.
 3. Otwórz podgląd strony w swoim motywie. Sprawdź widok na telefonie, wielkość zdjęć, dokładność lokalizacji i odnośnik do kontaktu.
 
 Język panelu zależy od języka użytkownika WordPressa. W **Użytkownicy → Profil** wybierz polski lub angielski, jeśli język jest zainstalowany. Zmiana języka nie zmienia wartości zapisanych z CRM.
 
 Od wersji 2.2.1 Rebroker odświeża bezpośrednie odnośniki po aktywacji i aktualizacji z poprzednich wersji. Limit dziewięciu wpisów na stronę dotyczy tylko głównego archiwum agentów. Pozostałe archiwa zachowują własne ustawienia.
+
+## Zdjęcia i rzuty oferty
+
+1. W **Rebroker → Oferty** otwórz ofertę. Jeśli pola pod edytorem są zwinięte, rozwiń **Metaboksy**.
+2. W sekcji **Zdjęcia oferty** kliknij **Dodaj zdjęcia**. Prześlij kilka plików naraz lub wybierz zdjęcia wgrane wcześniej do tej oferty. Rzuty dodaj osobno przez **Dodaj rzuty**.
+3. Przeciągnij zdjęcia lub użyj strzałek. Jeśli oferta nie ma zdjęcia głównego, zostanie nim pierwsze zdjęcie. **Ustaw jako główne** przenosi wybrane zdjęcie na początek galerii.
+4. Zapisz lub opublikuj ofertę. **Usuń** wycofuje zdjęcie z galerii i pozostawia plik w bibliotece mediów.
+
+Modern korzysta z tych samych pól. Zachowasz dotychczasowe galerie bez migracji. Jeśli zdjęcia synchronizujesz z CRM, kolejny import może zastąpić ręczne zmiany.
+
+![Edytor oferty z kolejnością zdjęć, zdjęciem głównym i rzutami](../../.wordpress-org/screenshot-3-pl.png)
 
 ## Widoki ofert i agentów
 
@@ -28,9 +39,15 @@ Od wersji 2.2.1 Rebroker odświeża bezpośrednie odnośniki po aktywacji i aktu
 
 Opcjonalnie rozwiń **Zaawansowane — edytuj HTML**. Wybierz **Podgląd zmian**, a następnie **Zapisz HTML**. Zapis od razu zmieni aktywny widok. Aby przywrócić wybrany szablon, wybierz **Wczytaj domyślny HTML** i zapisz. [Zasady edycji](developers.md)
 
+W **Rebroker → Widoki strony** pod podglądem znajdziesz treść opcjonalnej stopki z linkami do Rebroker, Afisz Media i Sads.pl. Kliknij **Włącz stopkę z linkami**, aby pokazać ją w gotowych widokach pojedynczej oferty i profilu agenta. Domyślnie jest wyłączona. Przycisk **Wyłącz stopkę** usuwa ją z obu widoków. Ustawienie dotyczy bieżącego motywu.
+
+![Podgląd listy ofert z filtrami i przykładowymi nieruchomościami](../../.wordpress-org/screenshot-4-pl.png)
+
 ## Eksport z CRM
 
-Ręczne dodawanie ofert pozostaje bezpłatne. W **Rebroker → Kokpit → Wypróbuj bezpłatnie** wybierz program i liczbę aktywnych ofert. Jeśli Twojego programu nie ma na liście, wybierz **Inny CRM**. Możesz też wybrać **Nie wiem**. Sprawdź dane kontaktowe, potwierdź zgodę na przekazanie danych i wyślij zapytanie. Zgłoszenie jest bezpłatne i nie wymaga rejestracji w Rebroker.
+Ręczne dodawanie ofert pozostaje bezpłatne. Jeśli chcesz połączyć CRM, pod polem kodu aktywacyjnego kliknij **Wyślij zapytanie**. Otworzy się formularz.
+
+W **Rebroker → Kokpit → Wypróbuj bezpłatnie** wybierz program i liczbę aktywnych ofert. Jeśli Twojego programu nie ma na liście, wybierz **Inny CRM**. Możesz też wybrać **Nie wiem**. Sprawdź dane kontaktowe, potwierdź zgodę na przekazanie danych i wyślij zapytanie. Zgłoszenie jest bezpłatne i nie wymaga rejestracji w Rebroker.
 
 Na nowej stronie możesz bezpłatnie sprawdzić import do 5 ofert przez 14 dni. Po uzgodnieniu terminu z zespołem Rebroker wyślij pełny eksport z CRM. Oferty zostaną opublikowane na stronie. Kolejne paczki aktualizują te same oferty. Po teście synchronizacja się zatrzyma, a wpisy pozostaną na stronie. Po zakupie abonamentu kliknij **Sprawdź połączenie** i wyślij ponownie pełny eksport. Zachowaj istniejące połączenie.
 
@@ -54,7 +71,7 @@ Afisz Media potwierdzi zgodność eksportu i cenę. Po akceptacji pomożemy skon
 
 [Sprawdź format eksportu](https://rebroker.pl/automatyczne-importy-ofert-do-wordpress/) w swojej wersji i konfiguracji programu. Jeśli Twojego CRM nie ma na liście, podaj nam dostępny format eksportu. Zakres pól, zdjęć i informacji o wycofaniu oferty zależy od eksportu.
 
-1. W **Rebroker → Kokpit → Mam kod aktywacyjny do importu z CRM** sprawdź adres strony. Wpisz jednorazowy kod od Afisz Media w ciągu 24 godzin od jego wystawienia. Zapoznaj się z uprawnieniami i zatwierdź połączenie. Wtyczka tworzy osobne konto **Integrator Rebroker** i hasło aplikacji. Nie musisz przekazywać hasła administratora.
+1. W **Rebroker → Kokpit → Kod aktywacyjny do importu z CRM** sprawdź adres strony. Wpisz jednorazowy kod od Afisz Media w ciągu 24 godzin od jego wystawienia. Zapoznaj się z uprawnieniami i zatwierdź połączenie. Wtyczka tworzy osobne konto **Integrator Rebroker** i hasło aplikacji. Nie musisz przekazywać hasła administratora.
 2. Po teście połączenia Afisz Media przekaże adres hosta i dane do eksportu. Wprowadź je wyłącznie w konfiguracji CRM. Do importu potrzebujesz aktywnego planu i eksportu.
 3. CRM wysyła paczki według ustalonego harmonogramu. Serwery Rebroker odbierają je na dedykowanej przestrzeni dyskowej, uruchamiają skrypty rozpakowujące i konwertujące dane, a następnie przesyłają zmiany przez uwierzytelnione połączenie HTTPS do REST API WordPressa. WordPress pobiera zdjęcia do biblioteki mediów.
 4. Na stronie testowej sprawdź przykładową ofertę, zmianę ceny, powiązanie z agentem, galerię i wycofanie oferty. Dopiero wtedy włącz pełny eksport.

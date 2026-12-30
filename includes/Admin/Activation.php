@@ -263,7 +263,7 @@ final class Activation
         }
     }
 
-    public function render(): void
+    public function render(bool $showInquiry = true): void
     {
         $state = get_option(self::OPTION);
         $action = admin_url('admin.php?page=' . RebrokerPage::SLUG . '#rb-connection');
@@ -275,22 +275,36 @@ final class Activation
                 <p class="rb-sent" role="status"><?php echo esc_html($this->notice); ?></p>
             <?php endif; ?>
             <?php if (!$state) : ?>
-                <details <?php echo $this->error ? 'open' : ''; ?>>
-                    <summary><?php esc_html_e('I have an activation code for CRM imports', 'rebroker'); ?></summary>
-                    <form method="post" action="<?php echo esc_url($action); ?>">
-                        <?php wp_nonce_field(self::NONCE, 'rb_activation_nonce'); ?>
-                        <p><?php esc_html_e('Enter the one-time code from Rebroker within 24 hours for this site.', 'rebroker'); ?>
-                            <strong><?php echo esc_html($this->url()); ?></strong></p>
-                        <label for="rb-code"><?php esc_html_e('Activation code', 'rebroker'); ?></label>
-                        <input id="rb-code" name="rb_code" type="text" autocomplete="off" spellcheck="false" maxlength="40" required>
+                <form class="rb-activate" method="post" action="<?php echo esc_url($action); ?>">
+                    <?php wp_nonce_field(self::NONCE, 'rb_activation_nonce'); ?>
+                    <div class="rb-code-row">
+                        <div>
+                            <h2>
+                                <span class="dashicons dashicons-admin-network" aria-hidden="true"></span>
+                                <label for="rb-code"><?php esc_html_e('Activation code for CRM imports', 'rebroker'); ?></label>
+                            </h2>
+                            <p id="rb-code-help"><?php esc_html_e('The code is valid for 24 hours. Check that it was issued for this address.', 'rebroker'); ?>
+                                <strong><?php echo esc_html($this->url()); ?></strong></p>
+                        </div>
+                        <div>
+                            <input id="rb-code" name="rb_code" type="text" autocomplete="off" spellcheck="false" maxlength="40"
+                                placeholder="<?php esc_attr_e('Enter or paste your code', 'rebroker'); ?>" aria-describedby="rb-code-help" required>
+                            <?php if ($showInquiry) : ?>
+                                <p class="rb-code-request"><?php esc_html_e('No activation code?', 'rebroker'); ?>
+                                    <a class="rb-link" href="#rb-form"><?php esc_html_e('Send inquiry', 'rebroker'); ?></a>
+                                </p>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                    <div class="rb-code-confirm">
                         <label class="rb-consent">
                             <input type="checkbox" name="rb_agree" value="1" required>
                             <span><?php esc_html_e('I authorize Rebroker to verify the code and site address at app.rebroker.pl, create a dedicated Rebroker Integrator account and send its username and application password to that service. It can publish, edit and permanently delete listings, agents and imported photos.', 'rebroker'); ?>
                             <a href="https://rebroker.pl/polityka-prywatnosci/" rel="noreferrer"><?php esc_html_e('Privacy policy', 'rebroker'); ?></a></span>
                         </label>
                         <button class="button button-primary" name="rb_action" value="activate"><?php esc_html_e('Connect to Rebroker', 'rebroker'); ?></button>
-                    </form>
-                </details>
+                    </div>
+                </form>
             <?php else : ?>
                 <h2><?php echo esc_html(match ($state['status']) {
                     'connected' => __('Rebroker connected', 'rebroker'),

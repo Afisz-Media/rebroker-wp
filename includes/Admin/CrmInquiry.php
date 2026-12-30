@@ -64,6 +64,11 @@ final class CrmInquiry
         return self::ACTION . '_' . get_current_user_id();
     }
 
+    public function wasSent(): bool
+    {
+        return (bool) get_transient($this->sentKey());
+    }
+
     /** Called on load of the Rebroker dashboard, before any HTML is sent. */
     public function handle(): void
     {
@@ -88,7 +93,7 @@ final class CrmInquiry
 
     private function submit(array $input): bool|\WP_Error
     {
-        if (get_transient($this->sentKey())) {
+        if ($this->wasSent()) {
             return true;
         }
 
@@ -191,7 +196,7 @@ final class CrmInquiry
                 <strong><?php esc_html_e('Free trial · 5 listings for 14 days', 'rebroker'); ?></strong>
                 <p><?php esc_html_e('Send a full CRM export. We will sync up to five sample listings, including photos and agents. After 14 days, updates stop and the listings stay on your site. No automatic charges.', 'rebroker'); ?></p>
             </div>
-            <?php if (get_transient($this->sentKey())) : ?>
+            <?php if ($this->wasSent()) : ?>
                 <div class="rb-sent" role="status">
                     <strong><?php esc_html_e('WordPress accepted your inquiry for sending.', 'rebroker'); ?></strong>
                     <p><?php esc_html_e('We will check your CRM export and contact you to confirm pricing, setup and the first test import.', 'rebroker'); ?></p>
@@ -199,7 +204,11 @@ final class CrmInquiry
                 </div>
             <?php else : ?>
                 <details class="rb-request" <?php echo $this->error ? 'open' : ''; ?>>
-                    <summary class="button button-primary"><?php esc_html_e('Try for free', 'rebroker'); ?> <span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></summary>
+                    <summary class="button button-primary">
+                        <span class="rb-open-form"><?php esc_html_e('Try for free', 'rebroker'); ?></span>
+                        <span class="rb-close-form"><?php esc_html_e('Collapse form', 'rebroker'); ?></span>
+                        <span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
+                    </summary>
                     <?php $this->renderForm(); ?>
                 </details>
                 <p class="rb-note"><?php esc_html_e('Free inquiry, no registration or commitment. We will check your CRM and help you set up the first import.', 'rebroker'); ?></p>
@@ -218,9 +227,9 @@ final class CrmInquiry
             'phone' => '', 'crm' => '', 'range' => '', 'other' => '', 'message' => '',
         ];
         ?>
-        <form class="rb-inquiry" action="<?php echo esc_url(admin_url('admin.php?page=' . RebrokerPage::SLUG . '#rb-form')); ?>" method="post" id="rb-form">
+        <form class="rb-inquiry" action="<?php echo esc_url(admin_url('admin.php?page=' . RebrokerPage::SLUG . '#rb-form')); ?>" method="post" id="rb-form" aria-labelledby="rb-inquiry-title">
             <?php wp_nonce_field(self::ACTION, 'rb_nonce', false); ?>
-            <h3><?php esc_html_e('Tell us about your CRM', 'rebroker'); ?></h3>
+            <h3 id="rb-inquiry-title" tabindex="-1"><?php esc_html_e('Tell us about your CRM', 'rebroker'); ?></h3>
             <p><?php esc_html_e('We will confirm the available export format and price. Once you approve, we will help connect WordPress and test a listing.', 'rebroker'); ?></p>
             <?php if ($this->error) : ?>
                 <p class="rb-error" role="alert"><?php echo esc_html($this->error); ?></p>
