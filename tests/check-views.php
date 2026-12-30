@@ -151,7 +151,36 @@ $assert(str_contains($dashboard(), 'rb-agent-required'), 'draft agent treated as
 wp_publish_post($agent);
 $assert(str_contains($dashboard(), 'post-new.php?post_type=oferta'), 'no next step after publishing agent');
 $offer = $insert('oferta', 'Test {{price}}', ['idAgent' => $agent, 'price' => '123', 'cityName' => 'Gdynia',
-    'idCategory' => 'Domy', 'idAdType' => 'sprzedaż', 'floor' => '0', 'street' => 'Hidden street']);
+    'idCategory' => 'Domy', 'idAdType' => 'sprzedaż', 'floor' => '0', 'quarterName' => 'Chwarzno',
+    'communeName' => 'Gdynia', 'districtName' => 'Gdynia', 'street' => 'Chwarznieńska']);
+$address = 'Gdynia, Chwarzno, Chwarznieńska';
+$assert(\Rebroker\rebroker_get_offer_location_for_admin_column(get_post($offer)) === $address, 'admin location');
+foreach ([
+    [['cityName' => 'Rzeszów', 'districtName' => 'Rzeszów', 'communeName' => 'Rzeszów',
+        'street' => 'Stanisława Jabłońskiego'], 'Rzeszów, Stanisława Jabłońskiego'],
+    [['cityName' => 'Rzeszów', 'districtName' => 'Rzeszów'], 'Rzeszów'],
+    [['cityName' => ' Łódź ', 'quarterName' => 'ŁÓDŹ', 'street' => " ul.  Nowa\u{00a0}"], 'Łódź, ul. Nowa'],
+    [['cityName' => 'Kraków', 'district' => 'Centrum', 'quarterName' => '–'], 'Kraków, Centrum'],
+    [['cityName' => 'Kraków', 'quarterName' => 'Wola', 'street' => 'Wola Park'], 'Kraków, Wola, Wola Park'],
+    [['communeName' => 'Wieliczka', 'districtName' => 'wielicki'], 'Wieliczka'],
+    [['districtName' => 'wielicki'], 'wielicki'],
+    [['street' => '3 Maja', 'inaccurateLocation' => '0'], '3 Maja'],
+    [['cityName' => [], 'street' => '  ', 'districtName' => '-'], ''],
+] as [$fields, $expected]) {
+    $assert(\Rebroker\rebroker_offer_location($fields) === $expected, 'location ' . $expected);
+}
+$renderer = new Renderer();
+foreach (['offer', 'offers'] as $view) {
+    $renderListing = static fn($fields) => $renderer->render($view, Templates::original($view), [['title' => 'Test'] + $fields]);
+    $plot = $renderListing(['street' => 'A & B', 'idCategory' => 'Działki', 'areaPlot' => '780']);
+    $assert(str_contains($plot, 'A &amp; B') && str_contains($plot, '780 m²'), 'street escaping or plot area');
+    $house = $renderListing(['idCategory' => 'Domy', 'areaPlot' => '780']);
+    $assert(!str_contains($house, '780 m²') && !str_contains($house, 'rbv-muted'), 'wrong area or empty location');
+    foreach (['tak', '1', 'true', 'unknown', ['tak']] as $flag) {
+        $masked = $renderListing(['cityName' => 'Łódź', 'street' => 'Hidden street', 'inaccurateLocation' => $flag]);
+        $assert(!str_contains($masked, 'Hidden street') && str_contains($masked, '>Łódź<'), 'approximate location ' . $view);
+    }
+}
 $finished = $dashboard();
 $assert(!str_contains($finished, 'id="rb-start"') && !str_contains($finished, 'rb-views-warning')
     && str_contains($finished, 'page=rebroker-views'), 'completed setup or active views still showing a warning');
@@ -161,7 +190,7 @@ $assert(str_contains($disabled, 'rb-views-warning') && str_contains($disabled, '
     && strpos($disabled, 'id="rb-code"') < strpos($disabled, 'class="rb-grid"'), 'missing actions after publishing');
 Templates::configure($all, true, true);
 $second = $insert('oferta', 'Other listing', ['cityName' => 'Sopot']);
-$secret = $insert('oferta', 'Protected', ['idAgent' => $agent, 'price' => '999'], 'locked');
+$secret = $insert('oferta', 'Protected', ['idAgent' => $agent, 'price' => '999', 'street' => 'Hidden street'], 'locked');
 $query = static function ($args) {
     $GLOBALS['wp_query'] = $GLOBALS['wp_the_query'] = new WP_Query();
     $GLOBALS['wp_query']->query($args);
@@ -198,13 +227,16 @@ foreach (['idCategory' => 'Domy', 'idAdType' => 'sprzedaż'] as $name => $select
     unset($_GET[$name]);
 }
 [$real, $demo] = (new Renderer())->preview('offers', Templates::load('offers'));
-$assert(!$demo && str_contains($real, '123 PLN') && !str_contains($real, 'Protected'), 'public preview data');
+$assert(!$demo && str_contains($real, $address) && str_contains($real, '123 PLN') && !str_contains($real, 'Protected'), 'public preview data');
 
 foreach (['oferta' => $offer, 'agent' => $agent] as $type => $id) {
     foreach ([[], ['p' => $id]] as $extra) {
         $assert($query(['post_type' => $type] + $extra) === $site, 'missing route ' . $type);
         $html = Frontend::content();
         $assert(!str_contains($html, 'Protected') && !str_contains($html, 'Hidden street'), 'private data');
+        if ($type === 'oferta' || $extra) {
+            $assert(substr_count($html, $address) === 1, 'missing or repeated street on ' . $type);
+        }
         $assert(substr_count($html, 'class="rbv-credits"') === 1, 'unexpected footer count on ' . $type);
         if ($extra) {
             foreach (['rebroker.pl' => 'Rebroker', 'afiszmedia.pl' => 'Afisz Media', 'sads.pl' => 'Sads.pl'] as $domain => $brand) {

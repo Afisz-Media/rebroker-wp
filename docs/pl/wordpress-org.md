@@ -88,6 +88,10 @@ Podczas importu zdjęcia na żądanie uprawnionej integracji serwer witryny pobi
 
 # Historia zmian
 
+## 2.6.1
+
+* Gotowe widoki pokazują ulicę na stronie oferty, liście i profilu agenta. Przy lokalizacji przybliżonej ulica pozostaje ukryta. Usunięto powtórzenia nazw miejscowości. Dla działek bez powierzchni całkowitej pojawia się powierzchnia działki.
+
 ## 2.6.0
 
 * Wybieraj osobno widoki ofert i agentów lub włącz komplet ze stopką albo bez niej. Wcześniejsza zgoda na stopkę obejmuje tylko strony szczegółów.
