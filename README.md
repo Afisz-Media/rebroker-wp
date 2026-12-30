@@ -6,7 +6,7 @@ Publish real estate listings, photos and agent profiles on your own WordPress si
 
 **Rebroker works on its own.** You can manage listings, agents and photos in WordPress without a Rebroker account, a CRM or additional plugins.
 
-In **Rebroker → Site views**, click **Enable ready-made views** to display a filterable listing archive, listing details, an agent directory and agent profiles. Rebroker Modern keeps its own layouts.
+In **Rebroker → Site views**, select a filterable listing archive, listing details, an agent directory or agent profiles and click **Save view settings**. You can enable all four together. The public footer is optional and off by default. Rebroker Modern keeps its own layouts.
 
 [![Download plugin (ZIP)](.github/download.svg)](https://github.com/Afisz-Media/rebroker-wp/releases/latest/download/rebroker.zip)
 

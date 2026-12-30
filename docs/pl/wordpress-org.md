@@ -41,7 +41,7 @@ Wymagane jest PHP 8.0 lub nowsze. Zalecamy wspieraną wersję PHP (8.3 lub nowsz
 
 ## Czy potrzebuję konkretnego motywu lub CRM?
 
-Nie. Oferty i agentów możesz dodawać w edytorze WordPressa. Aby użyć wbudowanych szablonów, wybierz **Rebroker → Widoki strony → Włącz gotowe widoki**. Rebroker Modern zachowa własne widoki.
+Nie. Oferty i agentów możesz dodawać w edytorze WordPressa. Aby użyć wbudowanych szablonów, otwórz **Rebroker → Widoki strony**, wybierz widoki i kliknij **Zapisz ustawienia widoków**. Rebroker Modern zachowa własne widoki.
 
 ## Jak uruchomić import ofert przez Rebroker API?
 
@@ -87,6 +87,10 @@ Podczas importu zdjęcia na żądanie uprawnionej integracji serwer witryny pobi
 4. Przed włączeniem widoków sprawdzisz wygląd listy ofert na komputerze i telefonie.
 
 # Historia zmian
+
+## 2.6.0
+
+* Wybieraj osobno widoki ofert i agentów lub włącz komplet ze stopką albo bez niej. Wcześniejsza zgoda na stopkę obejmuje tylko strony szczegółów.
 
 ## 2.5.6
 

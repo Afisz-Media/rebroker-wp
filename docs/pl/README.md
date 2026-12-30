@@ -34,12 +34,12 @@ Modern korzysta z tych samych pól. Zachowasz dotychczasowe galerie bez migracji
 ## Widoki ofert i agentów
 
 1. W **Rebroker → Widoki strony** sprawdź cztery podglądy na komputerze i telefonie. Podgląd pokazuje opublikowane wpisy lub przykłady, gdy lista jest pusta. Pomija style motywu oraz funkcje interaktywne.
-2. Upewnij się, że możesz opublikować telefony i adresy e-mail agentów. Kliknij **Włącz gotowe widoki**. Pod tymi samymi adresami pojawią się listy i strony szczegółów. Wtyczka nie tworzy dodatkowych stron. Linki **Zobacz oferty** i **Zobacz agentów** możesz dodać do menu witryny.
+2. Upewnij się, że możesz opublikować telefony i adresy e-mail agentów. Wybierz poszczególne widoki lub komplet czterech. Kliknij **Zapisz ustawienia widoków**. Niezaznaczone widoki obsługuje motyw. Pod tymi samymi adresami pojawią się listy i strony szczegółów. Wtyczka nie tworzy dodatkowych stron. Linki **Zobacz oferty** i **Zobacz agentów** możesz dodać do menu witryny.
 3. Aby cofnąć zmianę, kliknij **Wróć do widoków motywu**. WordPress zachowa treść i własne wersje HTML. Ustawienia są osobne dla każdego motywu. Rebroker Modern oraz jego motywy potomne nadal korzystają z własnych szablonów.
 
 Opcjonalnie rozwiń **Zaawansowane — edytuj HTML**. Wybierz **Podgląd zmian**, a następnie **Zapisz HTML**. Zapis od razu zmieni aktywny widok. Aby przywrócić wybrany szablon, wybierz **Wczytaj domyślny HTML** i zapisz. [Zasady edycji](developers.md)
 
-W **Rebroker → Widoki strony** pod podglądem znajdziesz treść opcjonalnej stopki z linkami do Rebroker, Afisz Media i Sads.pl. Kliknij **Włącz stopkę z linkami**, aby pokazać ją w gotowych widokach pojedynczej oferty i profilu agenta. Domyślnie jest wyłączona. Przycisk **Wyłącz stopkę** usuwa ją z obu widoków. Ustawienie dotyczy bieżącego motywu.
+Stopka jest dobrowolna i domyślnie wyłączona. Przycisk **Zaznacz wszystkie widoki** wybiera cztery widoki bez stopki. Aby wesprzeć wtyczkę, wybierz wariant ze stopką i linkami do Rebroker, Afisz Media i Sads.pl. Sprawdź podgląd tekstu i zapisz ustawienia. W każdej chwili możesz odznaczyć stopkę i zapisać zmiany. Zgoda udzielona przed wersją 2.6 obejmuje tylko strony szczegółów, dopóki samodzielnie nie włączysz stopki na listach.
 
 ![Podgląd listy ofert z filtrami i przykładowymi nieruchomościami](../../.wordpress-org/screenshot-4-pl.png)
 

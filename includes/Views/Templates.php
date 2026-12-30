@@ -27,9 +27,22 @@ final class Templates
         return is_array($settings) ? $settings : [];
     }
 
-    public static function enabled(): bool
+    public static function selected(): array
     {
-        return !empty(self::settings()['enabled']) && !self::modern();
+        $settings = self::settings();
+        if (empty($settings['enabled']) || self::modern()) {
+            return [];
+        }
+        // Older versions only stored an on/off switch for all four templates.
+        $views = $settings['views'] ?? array_keys(self::TYPES);
+        return is_array($views) ? array_values(array_filter(array_keys(self::TYPES),
+            static fn($view) => in_array($view, $views, true))) : [];
+    }
+
+    public static function enabled(?string $view = null): bool
+    {
+        $selected = self::selected();
+        return $view === null ? (bool) $selected : in_array($view, $selected, true);
     }
 
     private static function persist(array $settings): bool
@@ -40,29 +53,29 @@ final class Templates
         return update_option(self::option(), $settings, false) && self::settings() === $settings;
     }
 
-    public static function enable(bool $enabled): bool
+    public static function configure(array $views, bool $credits, bool $includeLists): bool
     {
         if (self::modern()) {
             return false;
         }
-        $settings = self::settings();
-        $settings['enabled'] = $enabled;
-        return self::persist($settings);
-    }
-
-    public static function showCredits(): bool
-    {
-        return !self::modern() && (self::settings()['credits'] ?? false) === true;
-    }
-
-    public static function setCredits(bool $show): bool
-    {
-        if (self::modern()) {
+        $selected = array_values(array_filter(array_keys(self::TYPES), static fn($view) => in_array($view, $views, true)));
+        if (count($views) !== count($selected)) {
             return false;
         }
         $settings = self::settings();
-        $settings['credits'] = $show;
+        $settings['views'] = $selected;
+        $settings['enabled'] = (bool) $selected;
+        $settings['credits'] = $credits && $settings['enabled'];
+        $settings['credits_lists'] = $settings['credits'] && $includeLists;
         return self::persist($settings);
+    }
+
+    public static function showCredits(string $view = 'offer'): bool
+    {
+        $settings = self::settings();
+        // Pre-2.6 consent covered detail pages only.
+        return !self::modern() && ($settings['credits'] ?? false) === true
+            && (!str_ends_with($view, 's') || ($settings['credits_lists'] ?? false) === true);
     }
 
     public static function original(string $view): string

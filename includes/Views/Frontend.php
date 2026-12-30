@@ -31,7 +31,8 @@ final class Frontend
 
     public function filter(\WP_Query $query): void
     {
-        if (!$query->is_main_query() || !$query->is_post_type_archive() || !self::view($query) || !Templates::enabled()) {
+        if (!$query->is_main_query() || !$query->is_post_type_archive()
+            || !Templates::enabled(self::view($query))) {
             return;
         }
         $query->set('has_password', false);
@@ -44,7 +45,7 @@ final class Frontend
     public function template($template)
     {
         $view = self::view($GLOBALS['wp_query']);
-        if (!$view || !Templates::enabled() || (is_singular() && post_password_required(get_queried_object()))) {
+        if (!$view || !Templates::enabled($view) || (is_singular() && post_password_required(get_queried_object()))) {
             return $template;
         }
         wp_enqueue_style('rebroker-views', REBROKER_PLUGIN_URL . 'assets/css/views.css', [], REBROKER_VERSION);

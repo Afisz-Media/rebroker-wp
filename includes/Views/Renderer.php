@@ -298,9 +298,9 @@ final class Renderer
             }
             $values['{{description}}'] = $description ? '<div class="rbv-description">' . $description . '</div>' : '';
             $body = strtr($html, $values);
-            if (Templates::showCredits()) {
-                $body .= '<footer class="rbv-credits">' . self::creditLine() . '</footer>';
-            }
+        }
+        if (Templates::showCredits($view)) {
+            $body .= '<footer class="rbv-credits">' . self::creditLine() . '</footer>';
         }
         return '<main class="rbv">' . $body . '</main>';
     }

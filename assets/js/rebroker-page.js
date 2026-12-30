@@ -36,3 +36,39 @@
     window.addEventListener('pageshow', refresh);
     refresh();
 })();
+
+(() => {
+    const picker = document.querySelector('#rb-view-editor .rb-picker');
+    if (!picker) return;
+
+    const presets = picker.querySelector('.rb-presets');
+    const buttons = presets.querySelectorAll('[data-rb-bundle]');
+    const views = Array.from(picker.querySelectorAll('.rb-view-options input'));
+    const footer = picker.querySelector('[name="rb_footer"]');
+    const lists = picker.querySelector('[name="rb_footer_lists"][type="checkbox"]');
+
+    function refresh() {
+        const all = views.every(view => view.checked);
+        if (lists) {
+            if (!footer.checked) lists.checked = false;
+            lists.disabled = !footer.checked;
+        }
+        buttons.forEach(button => {
+            const matches = button.dataset.rbBundle === 'support'
+                ? footer.checked && (!lists || lists.checked)
+                : !footer.checked;
+            button.setAttribute('aria-pressed', String(all && matches));
+        });
+    }
+
+    buttons.forEach(button => button.addEventListener('click', () => {
+        views.forEach(view => { view.checked = true; });
+        footer.checked = button.dataset.rbBundle === 'support';
+        if (lists) lists.checked = footer.checked;
+        refresh();
+    }));
+    picker.addEventListener('change', refresh);
+    window.addEventListener('pageshow', refresh);
+    refresh();
+    presets.hidden = false;
+})();

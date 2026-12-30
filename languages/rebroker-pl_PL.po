@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-29 12:00+0000\n"
 "POT-Creation-Date: 2026-12-28T12:20:36+00:00\n"
-"Project-Id-Version: Rebroker 2.5.6\n"
+"Project-Id-Version: Rebroker 2.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rebroker\n"
 "Language: pl_PL\n"
 "X-Domain: rebroker\n"
@@ -1304,23 +1304,53 @@ msgstr "Zapytaj o zakup Modern"
 msgid "This page was created with the %1$s plugin by %2$s, which builds websites and develops %3$s software for real estate agencies."
 msgstr "Strona powstała z pomocą wtyczki %1$s firmy %2$s, która tworzy strony internetowe i oprogramowanie %3$s dla biur nieruchomości."
 
-msgid "Optional footer on listing and agent pages"
-msgstr "Opcjonalna stopka na stronie oferty i w profilu agenta"
+msgid "Select at least one view or switch back to theme views."
+msgstr "Wybierz przynajmniej jeden widok lub wróć do widoków motywu."
 
-msgid "Disable footer"
-msgstr "Wyłącz stopkę"
+msgid "View settings saved."
+msgstr "Zapisano ustawienia widoków."
 
-msgid "Enable footer with links"
-msgstr "Włącz stopkę z linkami"
+msgid "View settings saved. Check the unfinished HTML. The preview shows the saved template."
+msgstr "Zapisano ustawienia widoków. Sprawdź niedokończony kod HTML. Podgląd pokazuje zapisany szablon."
 
-msgid "The following text and links appear only in the ready-made views, below individual listings and agent profiles."
-msgstr "Po włączeniu stopki poniższy tekst i linki pojawią się pod pojedynczą ofertą i profilem agenta, tylko w gotowych widokach Rebroker."
+msgid "View settings saved. Your HTML changes are still a draft."
+msgstr "Zapisano ustawienia widoków. Zmiany w kodzie HTML pozostają w wersji roboczej."
 
-msgid "Footer setting saved. Check the unfinished HTML in the editor. The preview shows the saved template."
-msgstr "Ustawienie stopki zostało zapisane. Sprawdź niedokończony kod HTML w edytorze. Podgląd pokazuje zapisany szablon."
+msgid "Active Rebroker views: %s of 4. Your theme handles the rest."
+msgstr "Włączone widoki Rebroker: %s z 4. Pozostałe obsługuje motyw."
 
-msgid "Footer setting saved. Your HTML changes are still a draft."
-msgstr "Ustawienie stopki zostało zapisane. Zmiany w kodzie HTML pozostają w wersji roboczej."
+msgid "Choose ready-made views"
+msgstr "Wybierz gotowe widoki"
 
-msgid "Could not save the footer setting. Please try again."
-msgstr "Nie udało się zapisać ustawienia stopki. Spróbuj ponownie."
+msgid "Change views and footer"
+msgstr "Zmień widoki i stopkę"
+
+msgid "Recommended: all four views"
+msgstr "Polecamy komplet czterech widoków"
+
+msgid "Select all views"
+msgstr "Zaznacz wszystkie widoki"
+
+msgid "No footer or promotional links"
+msgstr "Bez stopki i linków promocyjnych"
+
+msgid "Select all views and enable the footer"
+msgstr "Zaznacz wszystkie widoki i włącz stopkę"
+
+msgid "Public links to Rebroker, Afisz Media and Sads.pl"
+msgstr "Publiczne linki do Rebroker, Afisz Media i Sads.pl"
+
+msgid "Choose which views Rebroker displays"
+msgstr "Wybierz widoki Rebroker"
+
+msgid "Show the footer with links on listing and agent detail pages"
+msgstr "Pokaż stopkę z linkami pod ofertą i profilem agenta"
+
+msgid "Support Rebroker by showing the footer with links on the selected views"
+msgstr "Chcę wesprzeć rozwój Rebroker i pokazać stopkę z linkami w wybranych widokach"
+
+msgid "Also show the footer on listing and agent lists"
+msgstr "Pokaż stopkę również na listach ofert i agentów"
+
+msgid "Save view settings"
+msgstr "Zapisz ustawienia widoków"

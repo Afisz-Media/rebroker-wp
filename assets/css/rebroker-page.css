@@ -726,3 +726,78 @@
     text-align: center;
     text-wrap: balance;
 }
+
+.rebroker-page .rb-picker {
+    margin-top: 16px;
+    padding: 18px;
+    color: var(--rb-ink);
+    background: #fff;
+    border: 1px solid #d6dde5;
+    border-radius: 10px;
+}
+.rebroker-page .rb-picker-title,
+.rebroker-page .rb-picker legend {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0;
+    margin-bottom: 10px;
+}
+.rebroker-page .rb-picker .dashicons {
+    position: static;
+    color: var(--rb-accent);
+    font-size: 20px;
+}
+.rebroker-page .rb-picker .dashicons-star-filled { color: #a45b00; }
+.rebroker-page .rb-picker .dashicons-heart { color: #b42454; }
+.rebroker-page .rb-options,
+.rebroker-page .rb-view-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+.rebroker-page .rb-preset {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: start;
+    color: var(--rb-ink);
+    background: #fff;
+    font: inherit;
+    line-height: 1.5;
+    cursor: pointer;
+    padding: 12px 14px;
+    border: 1px solid #b9c9da;
+    border-radius: 8px;
+}
+.rebroker-page .rb-preset strong { font-size: 14px; }
+.rebroker-page .rb-preset small { display: block; font-size: 13px; color: var(--rb-muted); }
+.rebroker-page .rb-preset:is(:hover, [aria-pressed=true]) {
+    background: #f1f7fe;
+    border-color: var(--rb-accent);
+}
+.rebroker-page .rb-preset[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--rb-accent); }
+.rebroker-page .rb-preset:focus-visible { outline: 2px solid var(--rb-accent); outline-offset: 3px; }
+.rebroker-page .rb-view-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rebroker-page .rb-picker label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.rebroker-page .rb-picker input[type=checkbox] { margin: 0; flex: none; }
+.rebroker-page .rb-footer-option { border-top: 1px solid #d6dde5; padding-top: 12px; }
+.rebroker-page #rb-credits .rb-credit-sample { color: var(--rb-muted); margin: 8px 0 16px; }
+.rebroker-page .rb-picker .rb-actions { justify-content: flex-start; }
+@media (max-width: 1000px) {
+    .rebroker-page .rb-view-options { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+    .rebroker-page .rb-options { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+    .rebroker-page .rb-picker { padding: 12px; }
+    .rebroker-page .rb-view-options { grid-template-columns: 1fr; }
+}
