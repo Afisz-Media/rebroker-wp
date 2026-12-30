@@ -45,7 +45,7 @@ Nie. Oferty i agentów możesz dodawać w edytorze WordPressa. Aby użyć wbudow
 
 ## Jak uruchomić import ofert przez Rebroker API?
 
-Wybierz Rebroker → Kokpit → Zapytaj o podłączenie CRM. Podaj nazwę programu i liczbę aktywnych ofert. Formularz pokaże wymaganą opłatę roczną i jej równowartość miesięczną. Potwierdzimy format eksportu i cenę. Po akceptacji pomożemy uruchomić import. W sekcji Rebroker → Kokpit → Mam kod aktywacyjny do importu z CRM wpisz kod od Rebroker w ciągu 24 godzin. Sprawdź adres i potwierdź uprawnienia. Wtyczka przygotuje konto z rolą Integrator Rebroker i hasłem aplikacji. Wymagana jest pojedyncza witryna HTTPS z obsługą haseł aplikacji i REST API pod /wp-json/.
+Wybierz Rebroker → Kokpit → Zapytaj o podłączenie CRM. Podaj nazwę programu i liczbę aktywnych ofert. Formularz pokaże wymaganą opłatę roczną i jej równowartość miesięczną. Potwierdzimy format eksportu i cenę. Po akceptacji pomożemy uruchomić import. W sekcji Rebroker → Kokpit → Kod aktywacyjny do importu z CRM wpisz kod od Rebroker w ciągu 24 godzin. Sprawdź adres i potwierdź uprawnienia. Wtyczka przygotuje konto z rolą Integrator Rebroker i hasłem aplikacji. Wymagana jest pojedyncza witryna HTTPS z obsługą haseł aplikacji i REST API pod /wp-json/.
 
 Powierz tę rolę wyłącznie zaufanej integracji. Pozwala publikować, edytować i usuwać oferty oraz profile agentów innych użytkowników. Pierwszy import sprawdź na stronie testowej. Wtyczka nie odpytuje CRM o zmiany.
 
@@ -77,10 +77,32 @@ Podczas importu zdjęcia na żądanie uprawnionej integracji serwer witryny pobi
 
 # Zrzuty ekranu
 
-1. Kokpit z ofertami, agentami i informacją o uruchomieniu automatycznego importu z CRM.
+1. W kokpicie możesz włączyć gotowe widoki, dodać agenta i wpisać kod aktywacyjny importu z CRM.
 2. Administrator może oddzielnie ustawić sposób usuwania ofert i agentów.
+3. W edytorze oferty zmienisz kolejność zdjęć, wybierzesz zdjęcie główne i dodasz rzuty.
+4. Przed włączeniem widoków sprawdzisz wygląd listy ofert na komputerze i telefonie.
 
 # Historia zmian
+
+## 2.5.5
+
+* Przełączanie stopki zachowuje niezapisany kod HTML. Gotowe widoki respektują kolejność zdjęć i wyświetlają publiczne zdjęcia ze starszych galerii Modern. Poprawiono zwijanie sekcji ofert i agentów.
+
+## 2.5.4
+
+* Rozszerzono opis motywu Modern. Dodano opcjonalną stopkę z linkami do Rebroker, Afisz Media i Sads.pl na stronach ofert i agentów. Domyślnie jest wyłączona.
+
+## 2.5.3
+
+* Dodano ostrzeżenie o braku agenta, odnośnik do formularza CRM i prezentację motywu Modern. Poprawiono czytelność pól edytora, podglądów i widoków mobilnych.
+
+## 2.5.2
+
+* W kokpicie od razu widać pole na kod aktywacyjny do importu z CRM oraz ostrzeżenie, gdy gotowe widoki ofert i agentów są wyłączone.
+
+## 2.5.1
+
+* W edytorze oferty możesz dodawać zdjęcia i rzuty, zmieniać ich kolejność i wybierać zdjęcie główne. Dotychczasowe galerie Rebroker Modern działają bez zmian w motywie.
 
 ## 2.5.0
 

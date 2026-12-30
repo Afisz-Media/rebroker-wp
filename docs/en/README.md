@@ -12,13 +12,24 @@ If Modern requires the legacy plugin, update the theme before switching to the p
 
 ## Publish your first listing
 
-1. Under **Rebroker → Agents**, add a profile. Check which contact details should be public.
+1. Under **Rebroker → Agents**, add a profile, check the contact details and publish it. Only published agents can be selected. If you add an agent from the listing editor, a new tab opens. After publishing, return to the listing and select the agent.
 2. In **Rebroker → Listings**, add a property, select the agent and enter the location, price, currency, area and photos. For a development, create a listing for each unit.
 3. Preview the page in your theme. Check mobile layouts, image sizes, map precision and the contact link.
 
 The editor follows the WordPress user language. Choose Polish or English under **Users → Profile** if the language is installed. Changing the language leaves stored CRM values unchanged.
 
 As of 2.2.1, Rebroker refreshes permalinks after activation and upgrades from earlier versions. The nine-post page size applies only to the main agent archive. Other archives keep their own settings.
+
+## Listing photos and floor plans
+
+1. Open a listing under **Rebroker → Listings**. Expand **Meta Boxes** below the editor if needed.
+2. In **Listing photos**, click **Add photos**. Upload several files at once or select images previously uploaded to this listing. Use **Add floor plans** for plans.
+3. Drag images or use the arrows to reorder them. The first photo becomes the featured image if none is set. **Set as featured** moves the selected photo to the start of the gallery.
+4. Save or publish the listing. **Remove** takes the image out of the gallery and leaves the file in the Media Library.
+
+Modern uses the same fields. Existing galleries work without migration. If you sync photos from a CRM, the next import can replace manual changes.
+
+![Listing editor with gallery order, featured image and floor plans](../../.wordpress-org/screenshot-3.png)
 
 ## Listing and agent views
 
@@ -28,9 +39,15 @@ As of 2.2.1, Rebroker refreshes permalinks after activation and upgrades from ea
 
 Optionally open **Advanced: edit HTML**. Use **Preview changes** and **Save HTML**. Saving updates active views immediately. To reset the selected template, choose **Load default HTML** and save. [Editing rules](developers.md)
 
+Under **Rebroker → Site views**, review the optional footer linking to Rebroker, Afisz Media and Sads.pl below the preview. Choose **Enable footer with links** to show it on individual listings and agent profiles in the ready-made views. It is off by default. Choose **Disable footer** to remove it from both views. The setting applies to the current theme.
+
+![Desktop preview of the listings page with sample properties and filters](../../.wordpress-org/screenshot-4.png)
+
 ## CRM exports
 
-Manual publishing is free. Open **Rebroker → Dashboard → Try for free**. Choose your CRM and active listing count, review the contact details and confirm before sending. Select **Other CRM** to enter a program name or **I am not sure** if needed. The inquiry is free and requires no Rebroker account.
+Manual publishing is free. To connect a CRM, click **Send inquiry** below the activation code field to open the form.
+
+Open **Rebroker → Dashboard → Try for free**. Choose your CRM and active listing count, review the contact details and confirm before sending. Select **Other CRM** to enter a program name or **I am not sure** if needed. The inquiry is free and requires no Rebroker account.
 
 Request a free 14-day trial for a new site. Once Rebroker confirms the start date, send a full CRM export. Up to five sample listings will be published on your site. Further exports update those same listings. When the trial ends, updates stop and the posts stay on your site. After upgrading, choose Check connection and send a fresh full export from the CRM. Keep the existing connection.
 
@@ -54,7 +71,7 @@ Afisz Media will confirm export compatibility and pricing, then help configure a
 
 [Check export compatibility](https://rebroker.pl/automatyczne-importy-ofert-do-wordpress/) for the specific CRM plan and configuration. If your program is missing, let us know which format it can export. Availability of fields, photos and withdrawal notices depends on the export.
 
-1. Check your site URL under **Rebroker → Dashboard → I have an activation code for CRM imports**. Enter the one-time code from Afisz Media within 24 hours of issue. Review the permissions and confirm. The plugin creates a dedicated **Rebroker Integrator** account and an application password. Keep your administrator password private.
+1. Check your site URL under **Rebroker → Dashboard → Activation code for CRM imports**. Enter the one-time code from Afisz Media within 24 hours of issue. Review the permissions and confirm. The plugin creates a dedicated **Rebroker Integrator** account and an application password. Keep your administrator password private.
 2. After verification, Afisz Media supplies the host and credentials for the CRM export. Use those details only in the CRM export settings. Imports require an active plan and an export.
 3. Your CRM sends export packages on its schedule. Rebroker servers receive them on dedicated storage, run the unpacking and conversion scripts and send authenticated HTTPS requests to the WordPress REST API. WordPress downloads the photos into its Media Library.
 4. Check a sample listing, an updated price, the assigned agent, the gallery and a withdrawal on a test site before enabling the full export.

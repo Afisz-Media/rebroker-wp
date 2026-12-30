@@ -43,6 +43,8 @@ Install the tools pinned in `composer.lock` with `composer install --no-scripts`
 
 For details, run `vendor/bin/phpcs --standard=WordPress -s includes/Plugin.php`. Review each finding and explain any narrow, line-specific exception. Add new code directories to `phpcs.xml.dist` and `lint:style`.
 
+GitHub Actions uses Gitleaks 8.30.1 to check the full Git history and the release ZIP. A finding stops the build. Before pushing, run `gitleaks git --redact=100 --max-decode-depth=2 --log-opts="--all --full-history" .` and `gitleaks dir --redact=100 --max-decode-depth=2 --max-archive-depth=1 dist/wordpress-org/rebroker.zip`. Update the pinned Linux archive checksum when changing versions.
+
 The [quality workflow](.github/workflows/quality.yml) runs on pull requests, pushes to `main`, manual runs and before release. It checks PHP syntax, dependencies and coding rules. Tool failures, audit failures, required rule violations and Plugin Check errors block publication. Review warnings in the logs and the successful run's `plugin-check.json` artifact.
 
 Write plugin code compatible with PHP 8.0. The development tools run on PHP 8.4 in CI. CI builds the ZIP twice, compares checksums and tests the same package on every PHP minor version from 8.0 to 8.6 with disposable WordPress and MySQL. The 8.4 job also runs Plugin Check. Until the first directory release, it tests migrations from 2.1.0 and 2.2.0. The required `quality` check depends on all of these jobs.

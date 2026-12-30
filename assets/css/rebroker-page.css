@@ -446,12 +446,69 @@
     margin-top: 18px;
 }
 
+.rebroker-page .rb-connection .rb-activate {
+    margin: 0;
+}
+
+.rebroker-page :is(.rb-code-row, .rb-code-confirm) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 40%);
+    gap: 12px 24px;
+    align-items: center;
+}
+
+.rebroker-page .rb-code-row h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 19px;
+}
+
+.rebroker-page .rb-code-row .dashicons {
+    color: var(--rb-accent);
+}
+
+.rebroker-page #rb-code-help {
+    margin: 6px 0 0;
+}
+
 .rebroker-page #rb-code {
-    display: block;
-    margin-top: 6px;
-    width: min(100%, 360px);
-    min-height: 38px;
-    font: 15px monospace;
+    width: 100%;
+    margin: 0;
+    min-height: 46px;
+    padding: 6px 14px;
+    font: 16px monospace;
+    border: 2px solid var(--rb-accent);
+    border-radius: 8px;
+    background: #f5f9ff;
+    scroll-margin-top: 180px;
+}
+
+.rebroker-page #rb-code::placeholder {
+    font: 15px system-ui, sans-serif;
+    color: #4b617c;
+}
+
+.rebroker-page .rb-code-confirm {
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-top: 1px solid #d6dde5;
+    padding-top: 14px;
+    margin-top: 14px;
+}
+
+.rebroker-page .rb-code-confirm .rb-consent {
+    margin: 0;
+    font-size: 13px;
+}
+
+@media (max-width: 782px) {
+    .rebroker-page :is(.rb-code-row, .rb-code-confirm) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wp-core-ui .rebroker-page .rb-code-confirm .button {
+        min-height: 44px;
+    }
 }
 
 .rebroker-page .rb-trial {
@@ -477,7 +534,47 @@
     margin-top: var(--rb-gap);
 }
 .rebroker-page .rb-views p { margin: 10px 0 0; color: var(--rb-muted); }
-.rebroker-page .rb-view-links { display: flex; gap: 20px; margin-top: 12px; }
+.rebroker-page .rb-views-copy {
+    flex: 1 1 430px;
+}
+
+.rebroker-page .rb-views-warning {
+    background: #fff8e6;
+    border-color: #edbe60;
+    border-inline-start: 5px solid #d88a05;
+}
+
+.rebroker-page .rb-views-warning .rb-views-copy {
+    padding-inline-start: 34px;
+    position: relative;
+}
+
+.rebroker-page .rb-views-warning .dashicons {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 1px;
+    font-size: 24px;
+    color: #a45b00;
+}
+
+.rebroker-page .rb-views-warning h2 {
+    color: #633b00;
+    font-size: 19px;
+}
+
+.rebroker-page .rb-views-warning p {
+    color: #584321;
+    margin-top: 6px;
+}
+
+@media (max-width: 520px) {
+    .wp-core-ui .rebroker-page .rb-views .rb-actions .button {
+        flex-basis: 100%;
+        white-space: normal;
+    }
+}
+
+.rebroker-page .rb-view-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
 .rebroker-page .rb-views summary { cursor: pointer; font-weight: 600; }
 .rebroker-page .rb-views textarea { margin: 14px 0; line-height: 1.5; }
 .rebroker-page .rb-view-preview label { margin-right: 16px; }
@@ -518,4 +615,114 @@
 @media (max-width: 600px) {
     .rebroker-page .rb-setup .rb-views p { margin-left: 0; }
     .rebroker-page .rb-task .button { width: 100%; }
+}
+
+.rebroker-page .rb-code-request {
+    margin: 6px 0 0;
+}
+
+.rebroker-page .rb-code-request .rb-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.rebroker-page .rb-agent-required {
+    display: block;
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #b32d2e;
+}
+
+.rebroker-page .rb-request[open] .rb-open-form,
+.rebroker-page .rb-request:not([open]) .rb-close-form {
+    display: none;
+}
+
+.rebroker-page .rb-modern {
+    padding: var(--rb-pad);
+    margin-top: var(--rb-gap);
+    gap: 16px 24px;
+    background: #f5f9ff;
+    border-color: #c4d6ee;
+}
+
+.rebroker-page .rb-modern p {
+    margin-bottom: 0;
+}
+
+.rebroker-page .rb-modern .rb-actions {
+    gap: 12px 20px;
+}
+
+.rebroker-page .rb-view-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: var(--rb-gap);
+}
+
+.rebroker-page .rb-view-tabs .nav-tab {
+    margin: 0;
+    border-radius: 6px 6px 0 0;
+    padding: 8px 14px;
+}
+
+.rebroker-page .rb-view-tabs .nav-tab-active {
+    background: #fff;
+    color: #154f83;
+    box-shadow: inset 0 3px var(--rb-accent);
+}
+
+.rebroker-page .rb-view-preview label {
+    display: inline-block;
+    padding-block: 8px;
+    font-size: 14px;
+}
+
+.rebroker-page .rb-views code {
+    overflow-wrap: anywhere;
+}
+
+.rebroker-page .rb-view-links a {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .rebroker-page .rb-view-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding-bottom: 8px;
+    }
+
+    .rebroker-page .rb-view-tabs .nav-tab {
+        border: 1px solid #c3c4c7;
+        border-radius: 6px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .rebroker-page .rb-modern .rb-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .wp-core-ui .rebroker-page .rb-modern .rb-actions .button {
+        flex: auto;
+    }
+}
+
+.rebroker-page #rb-credits {
+    scroll-margin-top: 60px;
+}
+
+.rebroker-page #rb-credits .rb-credit-sample {
+    padding: 14px var(--rb-pad);
+    border-radius: 8px;
+    background: #f4f7fa;
+    font-size: 13px;
+    text-align: center;
+    text-wrap: balance;
 }

@@ -38,8 +38,8 @@ foreach (['en_US' => 'Listings', 'pl_PL' => 'Oferty'] as $locale => $label) {
     $assert(str_contains($html, 'Rebroker API') && str_contains($html, $contact) && str_contains($html, $pricing),
         "Missing Rebroker import information for $locale");
     $terms = $locale === 'pl_PL'
-        ? ['Wypróbuj bezpłatnie', '5 ofert na 14 dni', '16,67 zł netto miesięcznie', 'Wymagana płatność roczna', '200 zł netto rocznie', 'i wiele innych', 'Wyślij zapytanie']
-        : ['Try for free', '5 listings for 14 days', '16.67 PLN net per month', 'Annual payment required', '200 PLN net per year', 'and many more', 'Send inquiry'];
+        ? ['Wypróbuj bezpłatnie', '5 ofert na 14 dni', '16,67 zł netto miesięcznie', 'Wymagana płatność roczna', '200 zł netto rocznie', 'i wiele innych', 'Nie masz kodu aktywacyjnego?', 'Wyślij zapytanie', 'Zapytaj o zakup Modern']
+        : ['Try for free', '5 listings for 14 days', '16.67 PLN net per month', 'Annual payment required', '200 PLN net per year', 'and many more', 'No activation code?', 'Send inquiry', 'Ask about buying Modern'];
     foreach ($terms as $term) {
         $assert(str_contains($html, $term), "Missing inquiry text for $locale: $term");
     }

@@ -50,6 +50,21 @@ final class Templates
         return self::persist($settings);
     }
 
+    public static function showCredits(): bool
+    {
+        return !self::modern() && (self::settings()['credits'] ?? false) === true;
+    }
+
+    public static function setCredits(bool $show): bool
+    {
+        if (self::modern()) {
+            return false;
+        }
+        $settings = self::settings();
+        $settings['credits'] = $show;
+        return self::persist($settings);
+    }
+
     public static function original(string $view): string
     {
         if (!isset(self::TYPES[$view])) {

@@ -52,7 +52,9 @@ final class RebrokerPage
         <div class="notice notice-success is-dismissible">
             <p><strong><?php esc_html_e('Welcome to Rebroker!', 'rebroker'); ?></strong>
             <?php esc_html_e('Publish listings for free without an account or activation code.', 'rebroker'); ?></p>
-            <p><a class="button button-primary" href="<?php echo esc_url(admin_url('admin.php?page=' . self::SLUG)); ?>"><?php esc_html_e('Start setup', 'rebroker'); ?></a></p>
+            <p><a class="button button-primary" href="<?php echo esc_url(admin_url('admin.php?page=' . self::SLUG)); ?>"><?php esc_html_e('Start setup', 'rebroker'); ?></a>
+                <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=' . self::SLUG . '#rb-code')); ?>"><?php esc_html_e('Enter activation code', 'rebroker'); ?></a>
+            </p>
         </div>
         <?php
     }
@@ -124,18 +126,15 @@ final class RebrokerPage
     {
         ?>
         <section class="rb-setup" aria-labelledby="rb-start">
-            <h2 id="rb-start"><?php esc_html_e('Welcome to Rebroker!', 'rebroker'); ?></h2>
-            <p><?php esc_html_e('Publish listings for free without an account or activation code.', 'rebroker'); ?>
-                <a href="#rb-connection"><?php esc_html_e('Using a CRM? Go to automatic imports.', 'rebroker'); ?></a>
-            </p>
-            <?php ViewsPage::panel(true, true); ?>
+            <h2 id="rb-start"><?php esc_html_e('Add listings manually', 'rebroker'); ?></h2>
+            <p><?php esc_html_e('Publish listings for free without an account or activation code.', 'rebroker'); ?></p>
             <div class="rb-panel rb-views">
                 <?php foreach (['agent' => $hasAgent, 'oferta' => $hasListing] as $type => $done) : ?>
                     <?php $agent = $type === 'agent'; ?>
                     <div class="rb-header rb-task">
                         <div>
                             <h2>
-                                <span class="rb-step"><?php echo $done ? '✓' : ($agent ? '2' : '3'); ?></span>
+                                <span class="rb-step"><?php echo $done ? '✓' : ($agent ? '1' : '2'); ?></span>
                                 <?php if ($agent) : ?>
                                     <?php echo $done ? esc_html__('Agent published', 'rebroker') : esc_html__('Add your first agent', 'rebroker'); ?>
                                 <?php else : ?>
@@ -168,7 +167,9 @@ final class RebrokerPage
 
         $hasAgent = (bool) wp_count_posts('agent')->publish;
         $hasListing = (bool) wp_count_posts('oferta')->publish;
-        $setup = !ViewsPage::outdated() && !$this->activation->hasConnection() && (!$hasAgent || !$hasListing);
+        $connected = $this->activation->hasConnection();
+        $showWarning = ViewsPage::needsSetup();
+        $setup = !ViewsPage::outdated() && !$connected && (!$hasAgent || !$hasListing);
         $types = [
             'oferta' => [__('Listings', 'rebroker'), 'admin-home', __('Add listing', 'rebroker')],
             'agent' => [__('Agents', 'rebroker'), 'groups', __('Add agent', 'rebroker')],
@@ -177,7 +178,8 @@ final class RebrokerPage
         <div class="wrap rebroker-page">
             <div class="rb-header">
                 <h1>Rebroker <span class="rb-version"><?php echo esc_html(REBROKER_VERSION); ?></span></h1>
-                <?php if (!$setup) : ?>\n                <div class="rb-actions">
+                <?php if (!$setup) : ?>
+                <div class="rb-actions">
                     <?php foreach ($types as $type => [, , $add]) : ?>
                         <?php if (current_user_can(get_post_type_object($type)->cap->create_posts)) : ?>
                             <a class="button <?php echo $type === 'oferta' ? 'button-primary' : ''; ?>" href="<?php echo esc_url(admin_url('post-new.php?post_type=' . $type)); ?>">
@@ -192,9 +194,17 @@ final class RebrokerPage
                 <?php endif; ?>
             </div>
             <hr class="wp-header-end">
-            <?php if ($setup) : ?>
-                <?php $this->setup($hasAgent, $hasListing); ?>
-            <?php endif; ?>
+            <?php
+            if ($showWarning) {
+                ViewsPage::panel();
+            }
+            if (!$connected) {
+                $this->activation->render(!$this->inquiry->wasSent());
+            }
+            if ($setup) {
+                $this->setup($hasAgent, $hasListing);
+            }
+            ?>
 
             <div class="rb-grid">
                 <?php foreach ($types as $type => [$label, $icon]) : ?>
@@ -220,6 +230,9 @@ final class RebrokerPage
                                     ?>
                                 </span>
                             </span>
+                            <?php if ($type === 'oferta' && !$hasAgent) : ?>
+                                <span class="rb-agent-required"><?php esc_html_e('Publish an agent first.', 'rebroker'); ?></span>
+                            <?php endif; ?>
                         </span>
                         <span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
                     </a>
@@ -227,13 +240,15 @@ final class RebrokerPage
             </div>
 
             <?php
-            if (!$setup) {
+            if (!$showWarning) {
                 ViewsPage::panel();
             }
-            $this->activation->render();
-            if (!$this->activation->hasConnection()) {
+            if ($connected) {
+                $this->activation->render();
+            } else {
                 $this->inquiry->render();
             }
+            ViewsPage::modernOffer();
             ?>
         </div>
         <?php

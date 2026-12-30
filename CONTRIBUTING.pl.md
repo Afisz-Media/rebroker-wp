@@ -52,6 +52,8 @@ W kopii roboczej uruchom `composer install --no-scripts`. Composer zainstaluje w
 
 Szczegóły uwag dla wybranego pliku wyświetlisz np. poleceniem `vendor/bin/phpcs --standard=WordPress -s includes/Plugin.php`. Przed wprowadzeniem wyjątku sprawdź zgłoszenie. Ogranicz wyjątek do konkretnej reguły i wiersza, podając przyczynę w komentarzu. Nowe katalogi z kodem wtyczki uwzględnij w `phpcs.xml.dist` i `lint:style`.
 
+GitHub Actions sprawdza historię Git i paczkę wydania narzędziem Gitleaks 8.30.1. Wykrycie sekretu zatrzymuje budowę paczki. Przed wysłaniem zmian uruchom `gitleaks git --redact=100 --max-decode-depth=2 --log-opts="--all --full-history" .` oraz `gitleaks dir --redact=100 --max-decode-depth=2 --max-archive-depth=1 dist/wordpress-org/rebroker.zip`. Przy zmianie wersji narzędzia zaktualizuj sumę kontrolną archiwum dla Linuksa.
+
 GitHub Actions uruchamia [kontrolę jakości](.github/workflows/quality.yml) dla pull requestów, zmian na `main` oraz przed budową wydania. Możesz ją też uruchomić ręcznie. Sprawdza składnię wszystkich plików PHP w Git i wykonuje powyższe kontrole. Uwagi dotyczące stylu nie zatrzymują wydania. Błędy narzędzi, audytu, składni i obowiązkowych reguł zatrzymują proces.
 
 Kod wtyczki musi działać na PHP 8.0. Narzędzia deweloperskie w CI działają na PHP 8.4. Każdy przebieg buduje ZIP dwa razy, porównuje sumy kontrolne i testuje tę samą paczkę na każdej wersji PHP od 8.0 do 8.6 w jednorazowym WordPressie z MySQL. Zadanie dla PHP 8.4 uruchamia też Plugin Check i do pierwszego wydania w katalogu sprawdza migracje z 2.1.0 i 2.2.0. Wymagana kontrola `quality` zależy od powodzenia wszystkich tych zadań.

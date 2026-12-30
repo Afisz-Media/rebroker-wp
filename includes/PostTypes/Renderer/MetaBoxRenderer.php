@@ -182,7 +182,7 @@ class MetaBoxRenderer
                     '<option value="%s"%s>%s</option>',
                     esc_attr((string)$agent->ID),
                     selected($field['value'], (string)$agent->ID, false),
-                    esc_html(get_the_title($agent))
+                    esc_html(get_the_title($agent) ?: __('Agent', 'rebroker') . ' #' . $agent->ID)
                 );
             }
         }

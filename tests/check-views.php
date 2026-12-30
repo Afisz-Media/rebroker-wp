@@ -13,12 +13,22 @@ $assert = static function ($ok, $what) {
     }
 };
 $assert(!Templates::enabled(), 'views took over an existing theme');
+$assert(!Templates::showCredits(), 'public links enabled without consent');
 $dashboard = static function () {
     ob_start();
     (new Rebroker\Admin\RebrokerPage())->render();
     return ob_get_clean();
 };
 $start = $dashboard();
+$assert(str_contains($start, 'href="#rb-form"') && substr_count($start, 'id="rb-form"') === 1,
+    'missing activation inquiry or duplicate form');
+$assert(str_contains($start, 'href="https://modern.rebroker.pl/"') && str_contains($start, 'rb-agent-required'),
+    'missing Modern demo or first agent reminder');
+$assert(substr_count($start, 'id="rb-code"') === 1 && str_contains($start, 'for="rb-code"')
+    && strpos($start, 'id="rb-code"') < strpos($start, 'id="rb-start"')
+    && !str_contains(explode('id="rb-code"', $start)[0], '<details'), 'activation code hidden during setup');
+$assert(str_contains($start, 'rb-views-warning') && str_contains($start, 'value="enable"')
+    && strpos($start, 'rb-views-warning') < strpos($start, 'id="rb-code"'), 'missing setup warning');
 $assert(str_contains($start, 'id="rb-start"') && str_contains($start, 'post-new.php?post_type=agent')
     && !str_contains($start, 'post-new.php?post_type=oferta'), 'first step must lead to an agent');
 foreach (['offers', 'agents'] as $list) {
@@ -32,7 +42,7 @@ foreach (Templates::TYPES as $view => $type) {
     $html = Templates::load($view);
     $assert(Templates::valid($view, $html), 'invalid bundled ' . $view);
     [$sample, $demo] = (new Renderer())->preview($view, $html);
-    $assert($demo && !str_contains($sample, '{{') && str_contains($sample, 'rbv'), 'sample ' . $view);
+    $assert($demo && !str_contains($sample, 'rbv-credits') && !str_contains($sample, '{{') && str_contains($sample, 'rbv'), 'sample ' . $view);
     $assert(!wp_count_posts($type)->publish, 'demo created posts');
 }
 foreach (['<script>alert(1)</script>', '<div class="{{price}}"></div>', '{{unknown}}', '<div>', '<img onerror="x">', '<?php echo 1; ?>', '{{#items}}', str_repeat('a', 20001)] as $bad) {
@@ -51,10 +61,30 @@ ob_start();
 $page->render();
 $preview = ob_get_clean();
 $assert(str_contains($preview, '<iframe sandbox=""') && str_contains($preview, 'assets/css/views.css') && str_contains($preview, 'custom') && Templates::load('offer') === $original, 'preview saved or missing');
+$assert(str_contains($preview, 'form="rb-view-editor"') && str_contains($preview, 'id="rb-view-editor"'), 'footer button disconnected from editor');
+$_REQUEST['rb_credits_nonce'] = wp_create_nonce('rebroker_views_' . get_stylesheet() . '_offer_credits');
+foreach (['show_credits' => $draft, 'hide_credits' => '</textarea><script>broken()</script>'] as $action => $text) {
+    $_POST['rb_action'] = $action;
+    $_POST['rb_html'] = wp_slash($text);
+    $toggle = new ViewsPage();
+    $toggle->handle();
+    ob_start();
+    $toggle->render();
+    $response = ob_get_clean();
+    $assert(Templates::showCredits() === ($action === 'show_credits') && Templates::load('offer') === $original
+        && str_contains($response, esc_textarea($text) . '</textarea>') && !str_contains($response, '<script>broken()'),
+        'footer toggle lost, published or exposed the HTML draft');
+}
+unset($_REQUEST['rb_credits_nonce']);
+$_POST['rb_html'] = wp_slash($draft);
 $_POST['rb_action'] = 'save';
 wp_set_current_user(0);
 $page->handle();
 $assert(Templates::load('offer') === $original, 'anonymous edit');
+$_POST['rb_action'] = 'show_credits';
+$page->handle();
+$assert(!Templates::showCredits(), 'anonymous footer change');
+$_POST['rb_action'] = 'save';
 wp_set_current_user(1);
 $hook = 'pre_update_option_rebroker_views_' . md5(get_stylesheet());
 $block = static fn($new, $old) => $old;
@@ -65,13 +95,16 @@ ob_start();
 $failed->render();
 $error = ob_get_clean();
 $assert(str_contains($error, 'notice-error') && str_contains($error, 'custom')
-    && Templates::load('offer') === $original && !Templates::enable(true), 'blocked writes reported as saved');
+    && Templates::load('offer') === $original && !Templates::enable(true) && !Templates::setCredits(true), 'blocked writes reported as saved');
 remove_filter($hook, $block);
 $page->handle();
 $assert(Templates::load('offer') === $draft && Templates::save('offer', $draft), 'admin save and unchanged save');
 $_POST['rb_action'] = 'restore';
 $page->handle();
 $assert(Templates::load('offer') === $draft, 'loading default changed site');
+$assert(Templates::setCredits(true) && Templates::load('offer') === $draft, 'footer overwrote custom HTML');
+[$custom] = (new Renderer())->preview('offer', $draft);
+$assert(str_contains($custom, 'rbv-credits') && str_contains($custom, 'custom'), 'missing custom preview footer');
 unset($_GET['view'], $_REQUEST['_wpnonce'], $_POST['rb_action'], $_POST['rb_html']);
 Templates::enable(true);
 Templates::enable(false);
@@ -81,22 +114,37 @@ $assert(Templates::load('offer') === $original, 'restore');
 Templates::enable(true);
 $modern = static fn() => 'rebroker-modern-theme';
 add_filter('template', $modern);
-$assert(!Templates::enabled(), 'Modern parent theme overridden');
+$assert(!Templates::enabled() && !Templates::showCredits() && !Templates::setCredits(true), 'Modern parent theme overridden');
+$modernDashboard = $dashboard();
+$assert(!str_contains($modernDashboard, 'rb-modern-title'), 'Modern advertised to its own users');
+$assert(!str_contains($modernDashboard, 'rb-views-warning') && !str_contains($modernDashboard, 'value="enable"')
+    && str_contains($modernDashboard, 'id="rb-code"'), 'Modern dashboard prompted to replace theme views');
 remove_filter('template', $modern);
 $other = static fn() => 'another-theme';
 add_filter('stylesheet', $other);
-$assert(!Templates::enabled(), 'configuration leaked to another theme');
+$assert(!Templates::enabled() && !Templates::showCredits(), 'configuration leaked to another theme');
 remove_filter('stylesheet', $other);
-$assert(Templates::enabled(), 'theme switch lost configuration');
+$assert(Templates::enabled() && Templates::showCredits(), 'theme switch lost configuration');
 $insert = static function ($type, $title, $meta = [], $password = '') {
     return wp_insert_post(['post_type' => $type, 'post_title' => $title, 'post_status' => 'publish',
         'meta_input' => $meta, 'post_password' => $password, 'post_content' => 'Visible description']);
 };
 $agent = $insert('agent', 'Agent Test', ['phone' => '+48 111 222 333', 'email' => 'person@example.test']);
+$assert(!str_contains($dashboard(), 'rb-agent-required'), 'agent warning remains after publication');
+wp_update_post(['ID' => $agent, 'post_status' => 'draft']);
+$assert(str_contains($dashboard(), 'rb-agent-required'), 'draft agent treated as published');
+wp_publish_post($agent);
 $assert(str_contains($dashboard(), 'post-new.php?post_type=oferta'), 'no next step after publishing agent');
 $offer = $insert('oferta', 'Test {{price}}', ['idAgent' => $agent, 'price' => '123', 'cityName' => 'Gdynia',
     'idCategory' => 'Domy', 'idAdType' => 'sprzedaż', 'floor' => '0', 'street' => 'Hidden street']);
-$assert(!str_contains($dashboard(), 'id="rb-start"'), 'completed setup still shown');
+$finished = $dashboard();
+$assert(!str_contains($finished, 'id="rb-start"') && !str_contains($finished, 'rb-views-warning')
+    && str_contains($finished, 'value="disable"'), 'completed setup or active views still showing a warning');
+Templates::enable(false);
+$disabled = $dashboard();
+$assert(str_contains($disabled, 'rb-views-warning') && str_contains($disabled, 'id="rb-code"')
+    && strpos($disabled, 'id="rb-code"') < strpos($disabled, 'class="rb-grid"'), 'missing actions after publishing');
+Templates::enable(true);
 $second = $insert('oferta', 'Other listing', ['cityName' => 'Sopot']);
 $secret = $insert('oferta', 'Protected', ['idAgent' => $agent, 'price' => '999'], 'locked');
 $query = static function ($args) {
@@ -127,13 +175,22 @@ foreach (['oferta' => $offer, 'agent' => $agent] as $type => $id) {
         $assert($query(['post_type' => $type] + $extra) === $site, 'missing route ' . $type);
         $html = Frontend::content();
         $assert(!str_contains($html, 'Protected') && !str_contains($html, 'Hidden street'), 'private data');
+        $assert(substr_count($html, 'class="rbv-credits"') === ($extra ? 1 : 0), 'unexpected footer count on ' . $type);
         if ($extra) {
+            foreach (['rebroker.pl' => 'Rebroker', 'afiszmedia.pl' => 'Afisz Media', 'sads.pl' => 'Sads.pl'] as $domain => $brand) {
+                $assert(str_contains($html, 'href="https://' . $domain . '/"') && str_contains($html, '>' . $brand . '</a>'), 'missing footer link ' . $brand);
+            }
             $assert(str_contains($html, 'Visible description') && str_contains($html, 'person@example.test')
                 && str_contains($html, '123 PLN') && str_contains($html, '<dd>0</dd>'), 'missing details on ' . $type);
         } else {
             $assert(str_contains($html, get_permalink($id)), 'missing detail link');
         }
     }
+}
+$assert(Templates::setCredits(false) && Templates::enabled(), 'disabling footer disabled views');
+foreach (['oferta' => $offer, 'agent' => $agent] as $type => $id) {
+    $query(['post_type' => $type, 'p' => $id]);
+    $assert(!str_contains(Frontend::content(), 'rbv-credits'), 'footer visible after opt-out');
 }
 wp_update_post(['ID' => $agent, 'post_password' => 'protected']);
 $query(['post_type' => 'oferta', 'p' => $offer]);

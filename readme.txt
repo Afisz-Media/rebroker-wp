@@ -4,7 +4,7 @@ Tags: real estate, property, listings, agents, crm
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.5.0
+Stable tag: 2.5.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,7 +55,7 @@ No. Use the WordPress editor to manage listings and agents. For built-in templat
 
 = How do I start importing listings with Rebroker API? =
 
-Choose Rebroker > Dashboard > Try for free, select your CRM and listing count and review the required annual fee and its monthly equivalent. We will confirm compatibility and pricing and help you set up the first import once you approve. Open Rebroker > Dashboard > I have an activation code for CRM imports. Enter the code from Rebroker within 24 hours, check the address and confirm access. The plugin sets up a dedicated Rebroker Integrator account and application password. Pairing requires a single HTTPS site with application passwords and REST at /wp-json/.
+Choose Rebroker > Dashboard > Try for free, select your CRM and listing count and review the required annual fee and its monthly equivalent. We will confirm compatibility and pricing and help you set up the first import once you approve. Open Rebroker > Dashboard > Activation code for CRM imports. Enter the code from Rebroker within 24 hours, check the address and confirm access. The plugin sets up a dedicated Rebroker Integrator account and application password. Pairing requires a single HTTPS site with application passwords and REST at /wp-json/.
 
 Only grant this role to a trusted integration. It can publish, edit and delete other users’ listings and agent profiles. Check the first import on a staging site. Rebroker does not poll the CRM.
 
@@ -87,10 +87,32 @@ When an authorized integration requests an image import, your server fetches the
 
 == Screenshots ==
 
-1. The dashboard shows listings, agents and how to request automatic CRM imports.
+1. The dashboard shows how to enable ready-made views, add an agent and enter a CRM activation code.
 2. Administrators can configure deletion separately for listings and agents.
+3. Reorder listing photos, select a featured image and add floor plans.
+4. Preview the listings page on desktop or mobile before enabling it.
 
 == Changelog ==
+
+= 2.5.5 =
+
+* Keep unsaved HTML when switching the footer on or off. Respect gallery order and show public images from older Modern galleries. Fix collapsing listing and agent sections.
+
+= 2.5.4 =
+
+* Expand the Modern theme description. Add an optional footer linking to Rebroker, Afisz Media and Sads.pl on single listing and agent pages. The footer is off by default.
+
+= 2.5.3 =
+
+* Highlight missing agent profiles and improve the listing editor, view previews and mobile layouts. Open the CRM inquiry from the activation panel and explore the optional Modern theme.
+
+= 2.5.2 =
+
+* Show the CRM activation code field on the dashboard and highlight when ready-made listing and agent views are off.
+
+= 2.5.1 =
+
+* Add listing photos and floor plans, reorder images and choose the featured photo in the listing editor. Existing Rebroker Modern galleries keep working.
 
 = 2.5.0 =
 

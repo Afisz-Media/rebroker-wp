@@ -63,6 +63,11 @@ try {
     $accept = true;
     $html = $send($fields);
     $check(str_contains($html, 'rb-sent') && !str_contains($html, '<form'), 'Missing confirmation.');
+    ob_start();
+    (new Rebroker\Admin\RebrokerPage())->render();
+    $dashboard = ob_get_clean();
+    $check(!str_contains($dashboard, 'href="#rb-form"') && str_contains($dashboard, 'id="rb-code"'),
+        'Dashboard has a dead form link after sending an inquiry.');
     $send($fields);
     $check(count($messages) === 2, 'Repeated inquiry sent.');
     $message = $messages[1];

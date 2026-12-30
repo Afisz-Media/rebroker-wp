@@ -15,6 +15,10 @@ $expected = [
     'screenshot-2.png' => null,
     'screenshot-1-pl.png' => null,
     'screenshot-2-pl.png' => null,
+    'screenshot-3.png' => null,
+    'screenshot-3-pl.png' => null,
+    'screenshot-4.png' => null,
+    'screenshot-4-pl.png' => null,
 ];
 $dir = dirname(__DIR__) . '/.wordpress-org';
 $actual = array_diff(scandir($dir), ['.', '..']);

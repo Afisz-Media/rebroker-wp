@@ -24,7 +24,21 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: Sprawdź historię Git pod kątem sekretów
+        env:
+          GITLEAKS_VERSION: '8.30.1'
+          GITLEAKS_SHA256: '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb'
+        run: |
+          set -euo pipefail
+          file="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$file" -o "$RUNNER_TEMP/$file"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$file" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact=100 --max-decode-depth=2 --log-opts="--all --full-history" .
 
       - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
@@ -56,6 +70,7 @@ jobs:
           sha256sum dist/wordpress-org/rebroker.zip > "$RUNNER_TEMP/zip.sha256"
           bash build-plugin.sh
           sha256sum --check "$RUNNER_TEMP/zip.sha256"
+          "$RUNNER_TEMP/gitleaks" dir --redact=100 --max-decode-depth=2 --max-archive-depth=1 dist/wordpress-org/rebroker.zip
           php tests/check-assets.php
 
       # Keep the read-only token out of WordPress and the plugin tests.
